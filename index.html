@@ -451,22 +451,119 @@ tr.incomplete-row { opacity:0.6; }
 .bar-label { font-size:0.65rem; color:var(--text-dim); direction:ltr; text-align:center; white-space:nowrap; }
 .bar-value { font-size:0.65rem; font-weight:700; direction:ltr; }
 
-/* Heatmap */
-.heatmap-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
-.heatmap-cell {
-  aspect-ratio:1; border-radius:8px; display:flex; align-items:center; justify-content:center;
-  font-size:0.65rem; color:var(--text); background:var(--glass-bg); border:1px solid var(--glass-border);
+/* ===== Heatmap جدید (شبیه عکس) ===== */
+.yearly-heatmap-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
 }
-.heatmap-cell.level-0 { background:rgba(255,255,255,0.03); }
-.heatmap-cell.level-1-profit { background:rgba(74,222,128,0.2); }
-.heatmap-cell.level-2-profit { background:rgba(74,222,128,0.4); }
-.heatmap-cell.level-3-profit { background:rgba(74,222,128,0.65); color:#050505; font-weight:700; }
-.heatmap-cell.level-1-loss { background:rgba(248,113,113,0.2); }
-.heatmap-cell.level-2-loss { background:rgba(248,113,113,0.4); }
-.heatmap-cell.level-3-loss { background:rgba(248,113,113,0.65); color:#050505; font-weight:700; }
-.heatmap-header {
-  display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:8px;
-  text-align:center; color:var(--text-dim); font-size:0.7rem; font-weight:600;
+@media (max-width: 768px) {
+  .yearly-heatmap-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+.heatmap-month-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 10px;
+}
+.heatmap-month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.heatmap-month-name {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--gold-light);
+}
+.heatmap-month-value {
+  font-size: 0.7rem;
+  font-weight: 700;
+  direction: ltr;
+}
+.heatmap-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+.heatmap-day-box {
+  aspect-ratio: 1;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.03);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  color: rgba(255,255,255,0.3);
+}
+.heatmap-day-box:hover { transform: scale(1.15); z-index: 5; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
+.heatmap-day-box.win-1 { background: rgba(16, 185, 129, 0.3); border-color: rgba(16, 185, 129, 0.5); }
+.heatmap-day-box.win-2 { background: rgba(16, 185, 129, 0.6); border-color: rgba(16, 185, 129, 0.8); }
+.heatmap-day-box.win-3 { background: rgba(16, 185, 129, 0.9); border-color: #10b981; }
+.heatmap-day-box.loss-1 { background: rgba(239, 68, 68, 0.3); border-color: rgba(239, 68, 68, 0.5); }
+.heatmap-day-box.loss-2 { background: rgba(239, 68, 68, 0.6); border-color: rgba(239, 68, 68, 0.8); }
+.heatmap-day-box.loss-3 { background: rgba(239, 68, 68, 0.9); border-color: #ef4444; }
+.heatmap-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+.heatmap-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.heatmap-legend-box {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+/* ===== مودال روزانه ===== */
+.daily-trades-list { display: flex; flex-direction: column; gap: 12px; }
+.daily-trade-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.daily-trade-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.daily-trade-symbol {
+  font-weight: 800;
+  color: var(--gold-light);
+  font-size: 1rem;
+  direction: ltr;
+}
+.daily-trade-pnl {
+  font-weight: 800;
+  font-size: 0.9rem;
+  direction: ltr;
+}
+.daily-trade-img {
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--gold-dim);
+  cursor: zoom-in;
 }
 
 /* Badges */
@@ -620,7 +717,7 @@ tr.incomplete-row { opacity:0.6; }
 <!-- App Shell -->
 <div id="app-shell" class="app-shell hidden">
 
-  <!-- ============ صفحه اصلی (جدید) ============ -->
+  <!-- ============ صفحه اصلی ============ -->
   <section id="page-home" class="page">
     <div class="menu-brand">
       <svg viewBox="0 0 200 200" style="width:42px;height:42px;">
@@ -852,15 +949,24 @@ tr.incomplete-row { opacity:0.6; }
         <div class="bars-chart" id="bars-chart"></div>
       </div>
 
+      <!-- Heatmap جدید شبیه عکس -->
       <div class="glass-card">
-        <h2 class="section-title">🔥 Heatmap ماهانه</h2>
-        <div id="heatmap-container"></div>
-      </div>
-
-      <div class="glass-card">
-        <h2 class="section-title">📅 تقویم سود/ضرر</h2>
-        <div class="calendar-header"><button onclick="changeMonth(-1)">‹</button><div class="calendar-title" id="calendar-title"></div><button onclick="changeMonth(1)">›</button></div>
-        <div class="calendar-grid" id="calendar-grid"></div>
+        <h2 class="section-title">🔥 Heatmap سالانه <span style="font-size:0.7rem;color:var(--text-dim);font-weight:400;">(روی روزها کلیک کن)</span></h2>
+        <div class="yearly-heatmap-wrapper" id="yearly-heatmap"></div>
+        <div class="heatmap-legend">
+          <div class="heatmap-legend-item">
+            <div class="heatmap-legend-box" style="background:rgba(16,185,129,0.9);"></div>
+            <span>روز برنده</span>
+          </div>
+          <div class="heatmap-legend-item">
+            <div class="heatmap-legend-box" style="background:rgba(239,68,68,0.9);"></div>
+            <span>روز بازنده</span>
+          </div>
+          <div class="heatmap-legend-item">
+            <div class="heatmap-legend-box" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);"></div>
+            <span>بدون معامله</span>
+          </div>
+        </div>
       </div>
 
       <div class="glass-card">
@@ -905,16 +1011,16 @@ tr.incomplete-row { opacity:0.6; }
             <svg viewBox="0 0 24 24"><path d="M21.9 4.3l-3 14.1c-.2 1-.8 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7.6 12.2 3 10.8c-1-.3-1-1 .2-1.5l17.6-6.8c.8-.3 1.5.2 1.1 1.8z"/></svg>
             ثبت‌نام منتور
           </a>
-          <a href="https://t.me/iamwiizard" target="_blank" rel="noopener" class="mentor-btn support">
+          <a href="https://t.me/suppDJT" target="_blank" rel="noopener" class="mentor-btn support">
             <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-            پشتیبانی
+            پشتیبانی (@suppDJT)
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ Bottom Nav (۵ آیتم) ============ -->
+  <!-- ============ Bottom Nav ============ -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
@@ -1027,6 +1133,15 @@ tr.incomplete-row { opacity:0.6; }
   </div>
 </div>
 
+<!-- مودال روزانه Heatmap -->
+<div id="daily-trades-modal" class="modal hidden">
+  <div class="glass-card modal-card" style="max-width:500px;" onclick="event.stopPropagation()">
+    <h3 id="daily-trades-title" style="margin-bottom:16px;">📅 معاملات روز</h3>
+    <div class="daily-trades-list" id="daily-trades-list"></div>
+    <button onclick="document.getElementById('daily-trades-modal').classList.add('hidden')" class="btn-secondary" style="margin-top:16px;">بستن</button>
+  </div>
+</div>
+
 <div id="share-modal" class="modal hidden">
   <div class="glass-card modal-card" style="max-width:460px;" onclick="event.stopPropagation()">
     <h3>📤 خروجی PDF</h3>
@@ -1043,7 +1158,6 @@ tr.incomplete-row { opacity:0.6; }
     </div>
     <button id="generate-share-btn" class="btn-gold">📄 ساخت PDF حرفه‌ای</button>
     <button id="close-share-btn" class="btn-secondary">بستن</button>
-    <p style="color:var(--text-dim);font-size:0.75rem;margin-top:12px;text-align:center;line-height:1.5;">شامل: لوگو، آمار کلی، نمودار رشد، دونات، لیست معاملات و تصاویر پوزیشن‌ها</p>
   </div>
 </div>
 
@@ -1177,7 +1291,7 @@ function switchTab(tab) {
 }
 
 /* =====================================================
-   Crypto Price Fetch (CoinGecko - free, no key)
+   Crypto Price Fetch
    ===================================================== */
 async function fetchCryptoPrices() {
   try {
@@ -1468,116 +1582,109 @@ function renderBarsChart() {
   }).join('');
 }
 
-function renderHeatmap() {
-  const container = document.getElementById('heatmap-container');
+/* =====================================================
+   Heatmap سالانه جدید (شبیه عکس)
+   ===================================================== */
+function renderYearlyHeatmap() {
+  const container = document.getElementById('yearly-heatmap');
   if (!container) return;
+
   const trades = getCompleteTrades();
-  const now = new Date();
-  const year = now.getFullYear(), month = now.getMonth();
-  const daysInMonth = new Date(year, month+1, 0).getDate();
-  const firstDay = new Date(year, month, 1).getDay();
-  const dayPnl = {};
-  trades.forEach(t => {
-    if (!t.date) return;
-    const [y, m, d] = t.date.split('-').map(Number);
-    if (y === year && m === month+1) dayPnl[d] = (dayPnl[d] || 0) + Number(t.pnl);
-  });
-  const maxV = Math.max(...Object.values(dayPnl).map(Math.abs), 1);
-  const wd = ['ش','ی','د','س','چ','پ','ج'];
-  let html = '<div class="heatmap-header">' + wd.map(d => `<div>${d}</div>`).join('') + '</div>';
-  html += '<div class="heatmap-grid">';
-  for (let i = 0; i < firstDay; i++) html += '<div></div>';
-  for (let d = 1; d <= daysInMonth; d++) {
-    const pnl = dayPnl[d] || 0;
-    let lvl = 'level-0';
-    if (pnl > 0) {
-      const r = pnl / maxV;
-      lvl = r < 0.33 ? 'level-1-profit' : r < 0.66 ? 'level-2-profit' : 'level-3-profit';
-    } else if (pnl < 0) {
-      const r = Math.abs(pnl) / maxV;
-      lvl = r < 0.33 ? 'level-1-loss' : r < 0.66 ? 'level-2-loss' : 'level-3-loss';
+  const currentYear = new Date().getFullYear();
+  const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const monthNamesFa = ['ژانویه','فوریه','مارس','آپریل','می','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
+  
+  let html = '';
+
+  for (let m = 0; m < 12; m++) {
+    const daysInMonth = new Date(currentYear, m + 1, 0).getDate();
+    const monthTrades = trades.filter(t => {
+      if (!t.date) return false;
+      const [y, mm] = t.date.split('-').map(Number);
+      return y === currentYear && mm === m + 1;
+    });
+
+    const monthPnl = monthTrades.reduce((s, t) => s + Number(t.pnl), 0);
+    const monthPnlText = monthPnl === 0 ? '' : (monthPnl > 0 ? '+' : '') + '$' + monthPnl.toFixed(0);
+    const pnlColor = monthPnl > 0 ? 'var(--profit)' : monthPnl < 0 ? 'var(--loss)' : 'var(--text-dim)';
+
+    let daysHtml = '';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dateStr = `${currentYear}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const dayTrades = trades.filter(t => t.date === dateStr);
+      const dayPnl = dayTrades.reduce((s, t) => s + Number(t.pnl), 0);
+      
+      let cls = 'heatmap-day-box';
+      let title = `${monthNamesFa[m]} ${d}`;
+      
+      if (dayTrades.length > 0) {
+        // محاسبه شدت رنگ بر اساس PnL نسبت به میانگین
+        const absPnl = Math.abs(dayPnl);
+        if (dayPnl > 0) {
+          cls += absPnl > 100 ? ' win-3' : absPnl > 30 ? ' win-2' : ' win-1';
+          title += ` | +$${dayPnl.toFixed(0)}`;
+        } else if (dayPnl < 0) {
+          cls += absPnl > 100 ? ' loss-3' : absPnl > 30 ? ' loss-2' : ' loss-1';
+          title += ` | -$${Math.abs(dayPnl).toFixed(0)}`;
+        }
+      }
+
+      daysHtml += `<div class="${cls}" title="${title}" onclick="openDailyTrades('${dateStr}')">${d}</div>`;
     }
-    html += `<div class="heatmap-cell ${lvl}" title="${pnl !== 0 ? '$'+pnl.toFixed(0) : 'بدون معامله'}">${d}</div>`;
+
+    html += `
+      <div class="heatmap-month-card">
+        <div class="heatmap-month-header">
+          <div class="heatmap-month-name">${monthNames[m]}</div>
+          <div class="heatmap-month-value" style="color:${pnlColor};">${monthPnlText}</div>
+        </div>
+        <div class="heatmap-days-grid">
+          ${daysHtml}
+        </div>
+      </div>
+    `;
   }
-  html += '</div>';
+
   container.innerHTML = html;
 }
 
-let calendarMonth = new Date().getMonth();
-let calendarYear = new Date().getFullYear();
+/* =====================================================
+   مودال معاملات روزانه
+   ===================================================== */
+function openDailyTrades(dateStr) {
+  const trades = getCompleteTrades().filter(t => t.date === dateStr);
+  const modal = document.getElementById('daily-trades-modal');
+  const title = document.getElementById('daily-trades-title');
+  const list = document.getElementById('daily-trades-list');
 
-function changeMonth(dir) {
-  calendarMonth += dir;
-  if (calendarMonth > 11) { calendarMonth = 0; calendarYear++; }
-  else if (calendarMonth < 0) { calendarMonth = 11; calendarYear--; }
-  renderCalendar();
-}
+  const [y, m, d] = dateStr.split('-');
+  title.textContent = `📅 معاملات ${d}/${m}/${y}`;
 
-function renderCalendar() {
-  const title = document.getElementById('calendar-title');
-  const grid = document.getElementById('calendar-grid');
-  if (!title || !grid) return;
-  const mn = ['ژانویه','فوریه','مارس','آپریل','می','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
-  title.textContent = mn[calendarMonth] + ' ' + calendarYear;
-  const dim = new Date(calendarYear, calendarMonth+1, 0).getDate();
-  const fd = new Date(calendarYear, calendarMonth, 1).getDay();
-  const today = new Date();
-  const todayStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
-  const trades = getCompleteTrades();
-  const dayPnl = {};
-  trades.forEach(t => {
-    if (!t.date) return;
-    const [y, m, d] = t.date.split('-').map(Number);
-    if (y === calendarYear && m === calendarMonth+1) dayPnl[d] = (dayPnl[d] || 0) + Number(t.pnl);
-  });
-  const wd = ['ش','ی','د','س','چ','پ','ج'];
-  let html = wd.map(d => `<div class="calendar-day-header">${d}</div>`).join('');
-  for (let i = 0; i < fd; i++) html += '<div class="calendar-day empty"></div>';
-  for (let d = 1; d <= dim; d++) {
-    const dateStr = `${calendarYear}-${String(calendarMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const pnl = dayPnl[d] || 0;
-    let cls = 'calendar-day';
-    if (dateStr === todayStr) cls += ' today';
-    if (pnl > 0) cls += ' profit-day';
-    else if (pnl < 0) cls += ' loss-day';
-    const pt = pnl !== 0 ? `<div class="day-pnl" style="color:${pnl>0?'var(--profit)':'var(--loss)'}">${pnl>0?'+':''}$${Math.abs(pnl).toFixed(0)}</div>` : '';
-    html += `<div class="${cls}"><div class="day-num">${d}</div>${pt}</div>`;
+  if (!trades.length) {
+    list.innerHTML = '<div class="empty-msg">در این روز معامله‌ای ثبت نشده است 📭</div>';
+  } else {
+    list.innerHTML = trades.map(t => {
+      const pnl = Number(t.pnl);
+      const isProfit = pnl >= 0;
+      const dirText = t.direction === 'buy' ? 'BUY 🟢' : t.direction === 'sell' ? 'SELL 🔴' : '—';
+      return `
+        <div class="daily-trade-card" onclick="showTradeDetail('${t.id}')" style="cursor:pointer;">
+          <div class="daily-trade-header">
+            <div class="daily-trade-symbol">${t.symbol || '—'}</div>
+            <div class="daily-trade-pnl ${isProfit ? 'profit' : 'loss'}">${isProfit ? '+' : ''}$${pnl.toFixed(2)}</div>
+          </div>
+          <div style="display:flex; gap:8px; font-size:0.75rem; color:var(--text-dim); direction:rtl;">
+            <span>${dirText}</span>
+            <span>|</span>
+            <span>لاتیج: ${t.lot || '—'}</span>
+          </div>
+          ${t.image ? `<img src="${t.image}" class="daily-trade-img" onclick="event.stopPropagation(); openLightbox('${t.image}')" alt="">` : ''}
+        </div>
+      `;
+    }).join('');
   }
-  grid.innerHTML = html;
-}
 
-function renderBadges() {
-  const c = document.getElementById('badges-grid');
-  if (!c) return;
-  const s = calcStats();
-  const p = calcProStats();
-  const badges = [
-    { e:'🎯', n:'اولین معامله', d:'اولین معامله', u:s.completeCount>=1 },
-    { e:'🔥', n:'۵ معامله', d:'۵ معامله کامل', u:s.completeCount>=5 },
-    { e:'💪', n:'۱۰ معامله', d:'۱۰ معامله کامل', u:s.completeCount>=10 },
-    { e:'🏆', n:'۲۵ معامله', d:'۲۵ معامله کامل', u:s.completeCount>=25 },
-    { e:'👑', n:'۵۰ معامله', d:'۵۰ معامله کامل', u:s.completeCount>=50 },
-    { e:'📈', n:'سودده', d:'سود کلی مثبت', u:s.totalPnl>0 },
-    { e:'🎖', n:'Win Rate 50%+', d:'نرخ برد بالای ۵۰٪', u:s.winrate>=50 && s.completeCount>0 },
-    { e:'⭐', n:'Win Rate 70%+', d:'نرخ برد بالای ۷۰٪', u:s.winrate>=70 && s.completeCount>0 },
-    { e:'🚀', n:'استریک ۳', d:'۳ برد پشت‌سرهم', u:p.maxWinStreak>=3 },
-    { e:'🌟', n:'استریک ۵', d:'۵ برد پشت‌سرهم', u:p.maxWinStreak>=5 }
-  ];
-  c.innerHTML = badges.map(b => `<div class="badge-item ${b.u ? 'unlocked' : 'locked'}">
-    <span class="badge-emoji">${b.e}</span>
-    <div class="badge-name">${b.n}</div>
-    <div class="badge-desc">${b.d}</div>
-  </div>`).join('');
-}
-
-function renderAll() {
-  renderStats();
-  renderTable();
-  renderChart();
-  renderBarsChart();
-  renderHeatmap();
-  renderCalendar();
-  renderBadges();
+  modal.classList.remove('hidden');
 }
 
 /* =====================================================
@@ -1653,6 +1760,7 @@ document.getElementById('trade-form').addEventListener('submit', (e) => {
 let currentDetailTradeId = null;
 
 function showTradeDetail(id) {
+  document.getElementById('daily-trades-modal').classList.add('hidden');
   const t = getTrades().find(x => x.id === id);
   if (!t) return;
   currentDetailTradeId = id;
@@ -2034,6 +2142,15 @@ function openSettingsModal() {
   const s = getSettings();
   if (s) document.getElementById('settings-balance').value = s.initialBalance;
   document.getElementById('settings-modal').classList.remove('hidden');
+}
+
+function renderAll() {
+  renderStats();
+  renderTable();
+  renderChart();
+  renderBarsChart();
+  renderYearlyHeatmap(); // تابع جدید
+  renderBadges();
 }
 </script>
 </body>
