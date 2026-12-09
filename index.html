@@ -160,6 +160,79 @@ html, body { min-height:100vh; color:var(--text); background:var(--bg-1); overfl
 .video-btn.disabled svg { fill:var(--text-dim); }
 .video-btn:active { transform:scale(0.97); }
 
+/* ===== تحلیل (Analysis) ===== */
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.analysis-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+.analysis-card:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.analysis-img-wrapper {
+  width: 100%;
+  height: 200px;
+  background: rgba(0,0,0,0.2);
+  position: relative;
+}
+.analysis-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.analysis-symbol-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0,0,0,0.7);
+  color: var(--gold-bright);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  direction: ltr;
+  border: 1px solid var(--gold-dim);
+  backdrop-filter: blur(4px);
+}
+.analysis-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+}
+.analysis-footer {
+  padding: 16px;
+  text-align: center;
+}
+.analysis-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+  color: #1a1204;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 4px 16px var(--gold-glow);
+}
+.analysis-btn svg { width: 18px; height: 18px; fill: #1a1204; }
+
 /* ===== ورودی‌ها ===== */
 .input-group { text-align:right; margin-bottom:16px; }
 .input-group label { display:block; font-size:0.8rem; color:var(--gold-light); margin-bottom:6px; font-weight:600; }
@@ -298,18 +371,16 @@ tr.incomplete-row { opacity:0.6; }
 .calendar-day .day-num { font-weight:700; }
 .calendar-day .day-pnl { font-size:0.55rem; direction:ltr; margin-top:1px; }
 
-/* منتور / تحلیل */
-.mentor-card, .analysis-card { text-align:center; padding:30px 20px; }
-.mentor-icon, .analysis-icon { font-size:3rem; margin-bottom:16px; filter:drop-shadow(0 0 12px var(--gold-glow)); }
-.mentor-card h3, .analysis-card h3 { font-size:1.1rem; margin-bottom:8px; color:var(--gold-light); }
-.mentor-card p, .analysis-card p { color:var(--text-dim); font-size:0.85rem; margin-bottom:24px; line-height:1.6; }
+/* منتور */
+.mentor-card { text-align:center; padding:30px 20px; }
+.mentor-icon { font-size:3rem; margin-bottom:16px; filter:drop-shadow(0 0 12px var(--gold-glow)); }
+.mentor-card h3 { font-size:1.1rem; margin-bottom:8px; color:var(--gold-light); }
+.mentor-card p { color:var(--text-dim); font-size:0.85rem; margin-bottom:24px; line-height:1.6; }
 .mentor-buttons { display:flex; flex-direction:column; gap:12px; }
 .mentor-btn { display:flex; align-items:center; justify-content:center; gap:10px; padding:16px; border-radius:14px; font-weight:700; font-size:0.95rem; cursor:pointer; text-decoration:none; transition:all 0.3s ease; border:none; }
 .mentor-btn.register { background:linear-gradient(135deg,var(--gold),var(--gold-bright)); color:#1a1204; box-shadow:0 8px 24px var(--gold-glow); }
 .mentor-btn.support { background:linear-gradient(135deg,#8a6a1c,var(--gold)); color:#fff; box-shadow:0 8px 24px rgba(212,175,55,0.3); }
 .mentor-btn svg { width:20px; height:20px; fill:currentColor; }
-.analysis-btn { display:inline-flex; align-items:center; gap:10px; padding:14px 28px; background:linear-gradient(135deg,var(--gold),var(--gold-bright)); color:#1a1204; text-decoration:none; border-radius:14px; font-weight:800; font-size:0.95rem; box-shadow:0 8px 24px var(--gold-glow); }
-.analysis-btn svg { width:20px; height:20px; fill:#1a1204; }
 
 /* PDF Render Area */
 #pdf-render-area { position:fixed; left:-99999px; top:0; width:800px; background:#050505; }
@@ -348,7 +419,7 @@ tr.incomplete-row { opacity:0.6; }
 
 <!-- Splash -->
 <section id="splash-screen" class="splash-screen">
-  <img class="splash-logo" src="logo.png" alt="DJT Logo">
+  <img class="splash-logo" src="./logo.png" alt="DJT Logo">
   <div class="splash-title">DJT</div>
   <div class="splash-sub">Trading Community</div>
 </section>
@@ -356,7 +427,7 @@ tr.incomplete-row { opacity:0.6; }
 <!-- Welcome -->
 <section id="welcome-screen" class="welcome-screen hidden">
   <div class="glass-card welcome-card">
-    <img class="welcome-logo" src="logo.png" alt="DJT Logo">
+    <img class="welcome-logo" src="./logo.png" alt="DJT Logo">
     <h1 class="welcome-title"><span class="djt">DJT</span> <span class="journal">Journal</span></h1>
     <p class="welcome-sub">به جمع تریدرهای حرفه‌ای خوش آمدید ✨<br>ژورنال، آموزش‌ها و تحلیل‌های اختصاصی</p>
     <div class="user-greeting" id="user-greeting"></div>
@@ -370,7 +441,7 @@ tr.incomplete-row { opacity:0.6; }
   <!-- صفحه اصلی -->
   <section id="page-home" class="page">
     <div class="menu-brand">
-      <img src="logo.png" style="width:42px; height:42px; object-fit:contain; filter:drop-shadow(0 0 10px var(--gold-glow));" alt="DJT Logo">
+      <img src="./logo.png" style="width:42px; height:42px; object-fit:contain; filter:drop-shadow(0 0 10px var(--gold-glow));" alt="DJT Logo">
       <div class="text"><span class="djt">DJT</span><span class="journal">Journal</span></div>
     </div>
 
@@ -555,15 +626,19 @@ tr.incomplete-row { opacity:0.6; }
     <div class="page-content"><div id="video-list" style="display:flex;flex-direction:column;gap:12px;"></div></div>
   </section>
 
-  <!-- تحلیل -->
+  <!-- تحلیل (Analysis) -->
   <section id="page-analysis" class="page hidden">
     <div class="page-header"><h2 class="page-title">📊 تحلیل‌ها</h2></div>
     <div class="page-content">
-      <div class="glass-card analysis-card">
-        <div class="analysis-icon">📈</div>
-        <h3>تحلیل‌های اختصاصی DJT</h3>
-        <p>آخرین تحلیل‌های بازار فارکس و کریپتو رو توی کانال تلگرام ما ببین</p>
-        <a href="https://t.me/dowjones_trading" target="_blank" rel="noopener" class="analysis-btn">ورود به کانال تلگرام</a>
+      <div id="analysis-container" class="analysis-grid">
+        <!-- کارت‌ها به صورت داینامیک ساخته میشن -->
+      </div>
+      <div class="glass-card" style="text-align:center; padding:20px;">
+        <p style="color:var(--text-dim); font-size:0.85rem; margin-bottom:16px;">آخرین تحلیل‌های اختصاصی رو می‌تونی توی کانال تلگرام ما دنبال کنی</p>
+        <a href="https://t.me/dowjones_trading" target="_blank" rel="noopener" class="analysis-btn">
+          <svg viewBox="0 0 24 24"><path d="M21.9 4.3l-3 14.1c-.2 1-.8 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7.6 12.2 3 10.8c-1-.3-1-1 .2-1.5l17.6-6.8c.8-.3 1.5.2 1.1 1.8z"/></svg>
+          ورود به کانال تلگرام
+        </a>
       </div>
     </div>
   </section>
@@ -643,6 +718,70 @@ try {
 } catch (e) { console.warn(e); }
 
 /* =====================================================
+   لیست تحلیل‌ها (نام فایل‌های عکس در گیت‌هاب)
+   ===================================================== */
+const ANALYSES = [
+  { symbol: 'xau', name: 'طلا (XAUUSD)' },
+  { symbol: 'us30', name: 'داوجونز (US30)' },
+  { symbol: 'btc', name: 'بیت‌کوین (BTC)' },
+  { symbol: 'eurusd', name: 'یورو/دلار (EURUSD)' },
+  { symbol: 'gbpusd', name: 'پوند/دلار (GBPUSD)' },
+  { symbol: 'nasdaq', name: 'نزدک (NAS100)' },
+  { symbol: 'eth', name: 'اتریوم (ETH)' },
+  { symbol: 'usdjpy', name: 'دلار/ین (USDJPY)' }
+];
+
+function renderAnalyses() {
+  const container = document.getElementById('analysis-container');
+  if (!container) return;
+  container.innerHTML = ''; // پاک کردن قبلی‌ها
+
+  ANALYSES.forEach(item => {
+    // بررسی اینکه آیا عکس با پسوند jpg وجود دارد یا خیر
+    const imgSrc = `${item.symbol}.jpg`;
+    
+    const card = document.createElement('div');
+    card.className = 'analysis-card';
+    card.style.display = 'none'; // به صورت پیش‌فرض مخفی است تا عکس لود شود
+    
+    card.innerHTML = `
+      <div class="analysis-img-wrapper">
+        <div class="analysis-loading" id="loading-${item.symbol}">⏳ در حال دریافت...</div>
+        <div class="analysis-symbol-badge">${item.symbol.toUpperCase()}</div>
+        <img src="${imgSrc}" alt="${item.name}" onload="handleAnalysisImgLoad('${item.symbol}', this)" onerror="handleAnalysisImgError('${item.symbol}')">
+      </div>
+      <div class="analysis-footer">
+        <div style="font-size:0.9rem; font-weight:700; color:var(--gold-light); margin-bottom:8px;">${item.name}</div>
+      </div>
+    `;
+    
+    container.appendChild(card);
+  });
+
+  // اگر هیچ تحلیلی لود نشد (همه عکس‌ها خطا دادند)
+  setTimeout(() => {
+    const visibleCards = container.querySelectorAll('.analysis-card[style*="display: block"]');
+    if (visibleCards.length === 0) {
+      container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:var(--text-dim); padding:40px 20px;">📭 هنوز تحلیلی آپلود نشده است.</div>';
+    }
+  }, 1500);
+}
+
+window.handleAnalysisImgLoad = function(symbol, imgElement) {
+  const loadingEl = document.getElementById(`loading-${symbol}`);
+  if (loadingEl) loadingEl.style.display = 'none';
+  imgElement.style.display = 'block';
+  const card = imgElement.closest('.analysis-card');
+  if (card) card.style.display = 'flex';
+};
+
+window.handleAnalysisImgError = function(symbol) {
+  // اگر عکس نبود، کارت رو اصلاً نمایش نده تا ظاهر باگ‌دار نشه
+  const card = document.querySelector(`.analysis-card img[src$="${symbol}.jpg"]`)?.closest('.analysis-card');
+  if (card) card.remove();
+};
+
+/* =====================================================
    Videos
    ===================================================== */
 const VIDEOS = [
@@ -687,6 +826,8 @@ function getCompleteTrades() { return getTrades().filter(isTradeComplete); }
    ===================================================== */
 window.addEventListener('DOMContentLoaded', () => {
   renderVideos();
+  renderAnalyses(); // ساخت کارت‌های تحلیل
+  
   if (tgUser) {
     const name = tgUser.first_name || tgUser.username || 'دوست عزیز';
     document.getElementById('user-greeting').textContent = `👋 سلام ${name}`;
