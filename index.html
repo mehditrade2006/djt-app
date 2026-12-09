@@ -204,14 +204,6 @@ html, body { min-height:100vh; color:var(--text); background:var(--bg-1); overfl
   border: 1px solid var(--gold-dim);
   backdrop-filter: blur(4px);
 }
-.analysis-loading {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  color: var(--text-dim);
-  font-size: 0.8rem;
-}
 .analysis-footer {
   padding: 16px;
   text-align: center;
@@ -727,6 +719,7 @@ const ANALYSES = [
   { symbol: 'eurusd', name: 'یورو/دلار (EURUSD)' },
   { symbol: 'gbpusd', name: 'پوند/دلار (GBPUSD)' },
   { symbol: 'nasdaq', name: 'نزدک (NAS100)' },
+  { symbol: 'dxy', name: 'شاخص دلار (DXY)' },
   { symbol: 'eth', name: 'اتریوم (ETH)' },
   { symbol: 'usdjpy', name: 'دلار/ین (USDJPY)' }
 ];
@@ -734,50 +727,52 @@ const ANALYSES = [
 function renderAnalyses() {
   const container = document.getElementById('analysis-container');
   if (!container) return;
-  container.innerHTML = ''; // پاک کردن قبلی‌ها
+  
+  // پاک کردن محتوای قبلی
+  container.innerHTML = '';
+
+  let loadedCount = 0;
+  let cardsHTML = '';
 
   ANALYSES.forEach(item => {
-    // بررسی اینکه آیا عکس با پسوند jpg وجود دارد یا خیر
-    const imgSrc = `${item.symbol}.jpg`;
+    // استفاده از پارامتر تصادفی برای دور زدن کش مرورگر
+    const imgSrc = `./${item.symbol}.jpg?t=${Date.now()}`;
     
-    const card = document.createElement('div');
-    card.className = 'analysis-card';
-    card.style.display = 'none'; // به صورت پیش‌فرض مخفی است تا عکس لود شود
-    
-    card.innerHTML = `
-      <div class="analysis-img-wrapper">
-        <div class="analysis-loading" id="loading-${item.symbol}">⏳ در حال دریافت...</div>
-        <div class="analysis-symbol-badge">${item.symbol.toUpperCase()}</div>
-        <img src="${imgSrc}" alt="${item.name}" onload="handleAnalysisImgLoad('${item.symbol}', this)" onerror="handleAnalysisImgError('${item.symbol}')">
-      </div>
-      <div class="analysis-footer">
-        <div style="font-size:0.9rem; font-weight:700; color:var(--gold-light); margin-bottom:8px;">${item.name}</div>
+    // ما کارت رو با دیسپلی none می‌سازیم تا وقتی عکس لود شد نمایشش بدیم
+    cardsHTML += `
+      <div class="analysis-card" id="card-${item.symbol}" style="display: none;">
+        <div class="analysis-img-wrapper">
+          <div class="analysis-symbol-badge">${item.symbol.toUpperCase()}</div>
+          <img src="${imgSrc}" alt="${item.name}" 
+               onload="showAnalysisCard('${item.symbol}')" 
+               onerror="removeAnalysisCard('${item.symbol}')">
+        </div>
+        <div class="analysis-footer">
+          <div style="font-size:0.9rem; font-weight:700; color:var(--gold-light); margin-bottom:8px;">${item.name}</div>
+        </div>
       </div>
     `;
-    
-    container.appendChild(card);
   });
 
-  // اگر هیچ تحلیلی لود نشد (همه عکس‌ها خطا دادند)
+  container.innerHTML = cardsHTML;
+
+  // بعد از ۳ ثانیه اگر هیچ کارتی لود نشد، پیام خالی بودن رو نشون بده
   setTimeout(() => {
-    const visibleCards = container.querySelectorAll('.analysis-card[style*="display: block"]');
-    if (visibleCards.length === 0) {
+    if (container.querySelectorAll('.analysis-card[style*="display: flex"]').length === 0) {
       container.innerHTML = '<div style="grid-column: 1/-1; text-align:center; color:var(--text-dim); padding:40px 20px;">📭 هنوز تحلیلی آپلود نشده است.</div>';
     }
-  }, 1500);
+  }, 3000);
 }
 
-window.handleAnalysisImgLoad = function(symbol, imgElement) {
-  const loadingEl = document.getElementById(`loading-${symbol}`);
-  if (loadingEl) loadingEl.style.display = 'none';
-  imgElement.style.display = 'block';
-  const card = imgElement.closest('.analysis-card');
+// وقتی عکس با موفقیت لود شد
+window.showAnalysisCard = function(symbol) {
+  const card = document.getElementById(`card-${symbol}`);
   if (card) card.style.display = 'flex';
 };
 
-window.handleAnalysisImgError = function(symbol) {
-  // اگر عکس نبود، کارت رو اصلاً نمایش نده تا ظاهر باگ‌دار نشه
-  const card = document.querySelector(`.analysis-card img[src$="${symbol}.jpg"]`)?.closest('.analysis-card');
+// وقتی عکس پیدا نشد (آپلود نشده)
+window.removeAnalysisCard = function(symbol) {
+  const card = document.getElementById(`card-${symbol}`);
   if (card) card.remove();
 };
 
