@@ -60,150 +60,53 @@ html, body { min-height:100vh; color:var(--text); background:var(--bg-1); overfl
   padding:24px;
 }
 
-/* ===== Splash ===== */
+/* ===== Splash & Welcome ===== */
 .splash-screen {
   position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
   z-index:9999; background:radial-gradient(circle at 50% 40%, #1a1408, #050505 70%);
   transition:opacity 0.6s ease;
 }
-.splash-logo { width:140px; height:140px; animation:logoIn 1s cubic-bezier(0.16,1,0.3,1) both; }
-@keyframes logoIn {
-  from { opacity:0; transform:scale(0.5) rotate(-20deg); filter:blur(20px); }
-  to { opacity:1; transform:scale(1) rotate(0); filter:blur(0); }
-}
-.splash-title {
-  margin-top:20px; font-size:1.6rem; font-weight:800; letter-spacing:4px; direction:ltr;
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));
-  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-  animation:fadeIn 1s 0.5s both;
-}
+.splash-logo { width:140px; height:140px; object-fit:contain; animation:logoIn 1s cubic-bezier(0.16,1,0.3,1) both; filter: drop-shadow(0 0 20px rgba(212,175,55,0.6)); }
+@keyframes logoIn { from { opacity:0; transform:scale(0.5) rotate(-20deg); filter:blur(20px); } to { opacity:1; transform:scale(1) rotate(0); filter:blur(0); } }
+.splash-title { margin-top:20px; font-size:1.6rem; font-weight:800; letter-spacing:4px; direction:ltr; background:linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:fadeIn 1s 0.5s both; }
 .splash-sub { margin-top:6px; color:var(--text-dim); font-size:0.85rem; animation:fadeIn 1s 0.8s both; }
 @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
 
-/* ===== Welcome ===== */
 .welcome-screen { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
 .welcome-card { max-width:420px; width:100%; text-align:center; animation:cardIn 0.8s cubic-bezier(0.16,1,0.3,1) both; }
-@keyframes cardIn {
-  from { opacity:0; transform:translateY(30px) scale(0.95); }
-  to { opacity:1; transform:translateY(0) scale(1); }
-}
-.welcome-logo { width:100px; height:100px; margin-bottom:20px; filter:drop-shadow(0 0 20px var(--gold-glow)); }
+@keyframes cardIn { from { opacity:0; transform:translateY(30px) scale(0.95); } to { opacity:1; transform:translateY(0) scale(1); } }
+.welcome-logo { width:100px; height:100px; margin-bottom:20px; object-fit:contain; filter:drop-shadow(0 0 20px var(--gold-glow)); }
 .welcome-title { font-size:1.8rem; font-weight:800; margin-bottom:8px; direction:ltr; }
-.welcome-title .djt {
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));
-  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-}
+.welcome-title .djt { background:linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .welcome-title .journal { color:var(--text); font-weight:300; }
 .welcome-sub { color:var(--text-dim); font-size:0.95rem; margin-bottom:28px; line-height:1.7; }
-.user-greeting {
-  background:rgba(212,175,55,0.1); border:1px solid var(--gold-dim);
-  color:var(--gold-light); padding:10px 16px; border-radius:12px; font-size:0.85rem; margin-bottom:20px;
-}
+.user-greeting { background:rgba(212,175,55,0.1); border:1px solid var(--gold-dim); color:var(--gold-light); padding:10px 16px; border-radius:12px; font-size:0.85rem; margin-bottom:20px; }
 
 /* ===== دکمه‌ها ===== */
-.btn-primary {
-  width:100%; padding:15px;
-  background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 50%,var(--gold) 100%);
-  border:none; border-radius:14px; color:#1a1204; font-size:1rem; font-weight:800;
-  cursor:pointer; transition:all 0.3s ease; box-shadow:0 8px 24px var(--gold-dim);
-}
+.btn-primary { width:100%; padding:15px; background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 50%,var(--gold) 100%); border:none; border-radius:14px; color:#1a1204; font-size:1rem; font-weight:800; cursor:pointer; transition:all 0.3s ease; box-shadow:0 8px 24px var(--gold-dim); }
 .btn-primary:active { transform:scale(0.98); }
-.btn-secondary {
-  width:100%; padding:12px; background:var(--glass-bg);
-  border:1px solid var(--glass-border); border-radius:12px; color:var(--text);
-  font-size:0.95rem; cursor:pointer; transition:all 0.3s ease; margin-top:10px;
-}
-.btn-danger {
-  width:100%; padding:12px; background:rgba(248,113,113,0.12);
-  border:1px solid var(--loss); border-radius:12px; color:var(--loss);
-  font-size:0.95rem; font-weight:600; cursor:pointer; margin-top:10px;
-}
-.btn-gold {
-  width:100%; padding:15px;
-  background:linear-gradient(135deg,var(--gold),var(--gold-bright));
-  border:none; border-radius:14px; color:#1a1204; font-size:1rem; font-weight:800;
-  cursor:pointer; box-shadow:0 8px 24px var(--gold-glow);
-}
-.icon-btn {
-  width:42px; height:42px; background:var(--glass-bg);
-  border:1px solid var(--glass-border); border-radius:12px;
-  color:var(--gold-light); font-size:1.2rem; cursor:pointer;
-  display:flex; align-items:center; justify-content:center;
-  backdrop-filter:blur(10px); flex-shrink:0;
-}
+.btn-secondary { width:100%; padding:12px; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:12px; color:var(--text); font-size:0.95rem; cursor:pointer; transition:all 0.3s ease; margin-top:10px; }
+.btn-danger { width:100%; padding:12px; background:rgba(248,113,113,0.12); border:1px solid var(--loss); border-radius:12px; color:var(--loss); font-size:0.95rem; font-weight:600; cursor:pointer; margin-top:10px; }
+.btn-gold { width:100%; padding:15px; background:linear-gradient(135deg,var(--gold),var(--gold-bright)); border:none; border-radius:14px; color:#1a1204; font-size:1rem; font-weight:800; cursor:pointer; box-shadow:0 8px 24px var(--gold-glow); }
+.icon-btn { width:42px; height:42px; background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:12px; color:var(--gold-light); font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(10px); flex-shrink:0; }
 
 /* ===== App Shell ===== */
-.app-shell {
-  min-height:100vh;
-  padding-bottom:calc(var(--nav-height) + 24px + env(safe-area-inset-bottom, 0px));
-}
-
-/* ===== صفحات ===== */
-.page {
-  min-height:calc(100vh - var(--nav-height) - 24px);
-  padding:16px;
-  animation:fadeIn 0.4s both;
-}
-.page-header {
-  display:flex; align-items:center; gap:12px; margin-bottom:20px;
-  padding-bottom:16px; border-bottom:1px solid rgba(212,175,55,0.2);
-}
+.app-shell { min-height:100vh; padding-bottom:calc(var(--nav-height) + 24px + env(safe-area-inset-bottom, 0px)); }
+.page { min-height:calc(100vh - var(--nav-height) - 24px); padding:16px; animation:fadeIn 0.4s both; }
+.page-header { display:flex; align-items:center; gap:12px; margin-bottom:20px; padding-bottom:16px; border-bottom:1px solid rgba(212,175,55,0.2); }
 .page-title { font-size:1.15rem; font-weight:700; color:var(--gold-light); flex:1; }
 .page-content { max-width:1200px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
-.section-title {
-  font-size:1.05rem; font-weight:700; margin-bottom:16px;
-  padding-bottom:10px; border-bottom:1px solid rgba(212,175,55,0.25);
-  display:flex; align-items:center; gap:8px; color:var(--gold-light);
-}
+.section-title { font-size:1.05rem; font-weight:700; margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid rgba(212,175,55,0.25); display:flex; align-items:center; gap:8px; color:var(--gold-light); }
 
-/* ===== Bottom Nav (۵ آیتم) ===== */
-.bottom-nav {
-  position:fixed; bottom:0; left:0; right:0; z-index:900;
-  padding:8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
-  pointer-events:none;
-}
-.bottom-nav-inner {
-  max-width:700px; margin:0 auto;
-  display:grid; grid-template-columns:repeat(5,1fr); gap:2px;
-  padding:6px;
-  background:linear-gradient(180deg, rgba(20,20,20,0.85), rgba(5,5,5,0.95));
-  border:1px solid rgba(255,255,255,0.1);
-  border-radius:28px;
-  backdrop-filter:blur(28px) saturate(180%);
-  -webkit-backdrop-filter:blur(28px) saturate(180%);
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.14),
-    inset 0 -1px 0 rgba(0,0,0,0.5),
-    0 12px 40px rgba(0,0,0,0.7);
-  pointer-events:auto;
-  position:relative;
-}
-.bottom-nav-inner::before {
-  content:''; position:absolute; top:0; left:10%; right:10%; height:1px;
-  background:linear-gradient(90deg,transparent,var(--gold-glow),transparent);
-  opacity:0.8;
-}
-.nav-item {
-  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
-  padding:9px 2px; background:transparent; border:none; border-radius:16px;
-  cursor:pointer; position:relative;
-  transition:all 0.35s cubic-bezier(0.16,1,0.3,1);
-}
-.nav-item.active {
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255,223,126,0.3), transparent 70%),
-    linear-gradient(180deg, rgba(212,175,55,0.28), rgba(212,175,55,0.1));
-  border:1px solid var(--gold);
-  box-shadow: inset 0 0 20px rgba(255,223,126,0.2), 0 0 24px rgba(212,175,55,0.4);
-}
+/* ===== Bottom Nav ===== */
+.bottom-nav { position:fixed; bottom:0; left:0; right:0; z-index:900; padding:8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); pointer-events:none; }
+.bottom-nav-inner { max-width:700px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); gap:2px; padding:6px; background:linear-gradient(180deg, rgba(20,20,20,0.85), rgba(5,5,5,0.95)); border:1px solid rgba(255,255,255,0.1); border-radius:28px; backdrop-filter:blur(28px) saturate(180%); -webkit-backdrop-filter:blur(28px) saturate(180%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -1px 0 rgba(0,0,0,0.5), 0 12px 40px rgba(0,0,0,0.7); pointer-events:auto; position:relative; }
+.bottom-nav-inner::before { content:''; position:absolute; top:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--gold-glow),transparent); opacity:0.8; }
+.nav-item { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:9px 2px; background:transparent; border:none; border-radius:16px; cursor:pointer; position:relative; transition:all 0.35s cubic-bezier(0.16,1,0.3,1); }
+.nav-item.active { background:radial-gradient(circle at 50% 0%, rgba(255,223,126,0.3), transparent 70%), linear-gradient(180deg, rgba(212,175,55,0.28), rgba(212,175,55,0.1)); border:1px solid var(--gold); box-shadow: inset 0 0 20px rgba(255,223,126,0.2), 0 0 24px rgba(212,175,55,0.4); }
 .nav-item.active .nav-icon svg { fill:url(#goldGrad); stroke:url(#goldGrad); filter:drop-shadow(0 0 6px rgba(255,223,126,0.6)); }
 .nav-item.active .nav-label { color:var(--gold-bright); font-weight:800; }
-.nav-item::after {
-  content:''; position:absolute; bottom:4px; left:35%; right:35%; height:2px;
-  border-radius:2px; background:var(--gold-bright); opacity:0;
-  transform:scaleX(0.4); transition:all 0.3s ease;
-  box-shadow:0 0 10px var(--gold-bright);
-}
+.nav-item::after { content:''; position:absolute; bottom:4px; left:35%; right:35%; height:2px; border-radius:2px; background:var(--gold-bright); opacity:0; transform:scaleX(0.4); transition:all 0.3s ease; box-shadow:0 0 10px var(--gold-bright); }
 .nav-item.active::after { opacity:1; transform:scaleX(1); }
 .nav-icon { width:22px; height:22px; display:flex; align-items:center; justify-content:center; }
 .nav-icon svg { width:100%; height:100%; fill:rgba(245,245,245,0.8); stroke:rgba(245,245,245,0.8); stroke-width:1.5; }
@@ -211,36 +114,18 @@ html, body { min-height:100vh; color:var(--text); background:var(--bg-1); overfl
 .nav-item svg .no-stroke { stroke:none; }
 
 /* ===== صفحه اصلی ===== */
-.menu-brand {
-  display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:20px;
-  animation:fadeIn 0.6s both;
-}
+.menu-brand { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:20px; animation:fadeIn 0.6s both; }
 .menu-brand .text { font-size:1.2rem; font-weight:800; direction:ltr; }
-.menu-brand .text .djt {
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));
-  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-}
+.menu-brand .text .djt { background:linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .menu-brand .text .journal { color:var(--text); font-weight:300; }
 
 .menu-hero { text-align:center; margin-bottom:22px; animation:fadeIn 0.6s both; }
 .menu-hero h2 { font-size:1.4rem; margin-bottom:6px; }
-.menu-hero h2 .gold {
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));
-  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-}
+.menu-hero h2 .gold { background:linear-gradient(135deg,var(--gold),var(--gold-light)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 .menu-hero p { color:var(--text-dim); font-size:0.85rem; }
 
-/* ===== قیمت بازار ===== */
-.market-grid {
-  display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px;
-}
-.market-card {
-  background:linear-gradient(135deg, rgba(255,255,255,0.05), rgba(212,175,55,0.03));
-  border:1px solid var(--glass-border); border-radius:16px;
-  padding:14px 12px; text-align:center;
-  backdrop-filter:blur(14px);
-  transition:all 0.3s ease;
-}
+.market-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; }
+.market-card { background:linear-gradient(135deg, rgba(255,255,255,0.05), rgba(212,175,55,0.03)); border:1px solid var(--glass-border); border-radius:16px; padding:14px 12px; text-align:center; backdrop-filter:blur(14px); transition:all 0.3s ease; }
 .market-card .m-name { font-size:0.72rem; color:var(--text-dim); margin-bottom:6px; font-weight:600; }
 .market-card .m-price { font-size:1.05rem; font-weight:800; direction:ltr; color:var(--gold-light); }
 .market-card .m-change { font-size:0.7rem; margin-top:4px; direction:ltr; font-weight:700; }
@@ -249,19 +134,10 @@ html, body { min-height:100vh; color:var(--text); background:var(--bg-1); overfl
 .market-card .m-change.neutral { color:var(--text-dim); }
 .market-card .m-icon { font-size:1.2rem; margin-bottom:4px; }
 
-/* ===== اخبار ===== */
 .news-list { display:flex; flex-direction:column; gap:10px; }
-.news-item {
-  display:flex; align-items:center; gap:12px;
-  padding:12px 14px; background:rgba(255,255,255,0.03);
-  border:1px solid var(--glass-border); border-radius:14px;
-  text-decoration:none; color:var(--text);
-  transition:all 0.3s ease;
-}
+.news-item { display:flex; align-items:center; gap:12px; padding:12px 14px; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:14px; text-decoration:none; color:var(--text); transition:all 0.3s ease; }
 .news-item:active { transform:scale(0.99); border-color:var(--gold); }
-.news-item .n-impact {
-  width:6px; height:36px; border-radius:3px; flex-shrink:0;
-}
+.news-item .n-impact { width:6px; height:36px; border-radius:3px; flex-shrink:0; }
 .news-item .n-impact.high { background:var(--loss); }
 .news-item .n-impact.medium { background:var(--warning); }
 .news-item .n-impact.low { background:var(--profit); }
@@ -269,70 +145,32 @@ html, body { min-height:100vh; color:var(--text); background:var(--bg-1); overfl
 .news-item .n-title { font-size:0.85rem; font-weight:700; color:var(--text); margin-bottom:3px; }
 .news-item .n-meta { font-size:0.7rem; color:var(--text-dim); }
 .news-item .n-time { font-size:0.7rem; color:var(--gold-light); direction:ltr; flex-shrink:0; }
-
-.news-footer-btn {
-  display:block; text-align:center; margin-top:12px;
-  padding:10px; background:rgba(212,175,55,0.08);
-  border:1px solid var(--gold-dim); border-radius:12px;
-  color:var(--gold-light); font-size:0.8rem; font-weight:700;
-  text-decoration:none;
-}
+.news-footer-btn { display:block; text-align:center; margin-top:12px; padding:10px; background:rgba(212,175,55,0.08); border:1px solid var(--gold-dim); border-radius:12px; color:var(--gold-light); font-size:0.8rem; font-weight:700; text-decoration:none; }
 
 /* ===== ویدیو ===== */
-.video-card {
-  background:linear-gradient(135deg, rgba(255,255,255,0.06), rgba(212,175,55,0.03));
-  border:1px solid var(--glass-border); border-radius:18px; padding:16px;
-  display:flex; flex-direction:column; gap:12px;
-  animation:fadeIn 0.5s both; backdrop-filter:blur(14px);
-}
+.video-card { background:linear-gradient(135deg, rgba(255,255,255,0.06), rgba(212,175,55,0.03)); border:1px solid var(--glass-border); border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:12px; animation:fadeIn 0.5s both; backdrop-filter:blur(14px); }
 .video-header { display:flex; align-items:center; gap:12px; }
-.video-icon {
-  width:44px; height:44px; border-radius:12px; flex-shrink:0;
-  display:flex; align-items:center; justify-content:center;
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));
-  box-shadow:0 4px 16px var(--gold-dim);
-}
+.video-icon { width:44px; height:44px; border-radius:12px; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:linear-gradient(135deg,var(--gold),var(--gold-light)); box-shadow:0 4px 16px var(--gold-dim); }
 .video-icon svg { width:22px; height:22px; fill:#1a1204; }
 .video-title { flex:1; text-align:right; font-size:0.95rem; font-weight:700; line-height:1.4; }
-.video-btn {
-  padding:12px; border-radius:12px; color:white; font-size:0.85rem; font-weight:700;
-  text-decoration:none; text-align:center; display:flex; align-items:center; justify-content:center; gap:8px;
-  transition:all 0.3s ease; border:none; cursor:pointer;
-}
+.video-btn { padding:12px; border-radius:12px; color:white; font-size:0.85rem; font-weight:700; text-decoration:none; text-align:center; display:flex; align-items:center; justify-content:center; gap:8px; transition:all 0.3s ease; border:none; cursor:pointer; }
 .video-btn svg { width:18px; height:18px; fill:white; }
 .video-btn.youtube { background:linear-gradient(135deg,#ff0000,#cc0000); box-shadow:0 4px 12px rgba(255,0,0,0.4); }
-.video-btn.disabled {
-  background:var(--glass-bg); border:1px solid var(--glass-border);
-  color:var(--text-dim); opacity:0.4; pointer-events:none; box-shadow:none;
-}
+.video-btn.disabled { background:var(--glass-bg); border:1px solid var(--glass-border); color:var(--text-dim); opacity:0.4; pointer-events:none; box-shadow:none; }
 .video-btn.disabled svg { fill:var(--text-dim); }
 .video-btn:active { transform:scale(0.97); }
 
 /* ===== ورودی‌ها ===== */
 .input-group { text-align:right; margin-bottom:16px; }
 .input-group label { display:block; font-size:0.8rem; color:var(--gold-light); margin-bottom:6px; font-weight:600; }
-.input-group input, .input-group textarea, .input-group select {
-  width:100%; padding:12px 14px; background:rgba(0,0,0,0.35);
-  border:1px solid var(--glass-border); border-radius:12px;
-  color:var(--text); font-size:0.9rem; outline:none; font-family:inherit;
-  backdrop-filter:blur(8px);
-}
-.input-group input:focus, .input-group textarea:focus, .input-group select:focus {
-  border-color:var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,0.15);
-}
-.input-group input[type="number"],
-.input-group input[type="datetime-local"],
-.input-group input[type="date"],
-.input-group input#symbol { direction:ltr; text-align:left; }
+.input-group input, .input-group textarea, .input-group select { width:100%; padding:12px 14px; background:rgba(0,0,0,0.35); border:1px solid var(--glass-border); border-radius:12px; color:var(--text); font-size:0.9rem; outline:none; font-family:inherit; backdrop-filter:blur(8px); }
+.input-group input:focus, .input-group textarea:focus, .input-group select:focus { border-color:var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,0.15); }
+.input-group input[type="number"], .input-group input[type="datetime-local"], .input-group input[type="date"], .input-group input#symbol { direction:ltr; text-align:left; }
 .input-group select option { background:var(--bg-2); color:var(--text); }
 .form-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:12px; }
 
 /* ===== Drop Zone ===== */
-.drop-zone {
-  border:2px dashed var(--gold-dim); border-radius:14px; padding:22px;
-  text-align:center; cursor:pointer; background:rgba(212,175,55,0.04);
-  backdrop-filter:blur(8px);
-}
+.drop-zone { border:2px dashed var(--gold-dim); border-radius:14px; padding:22px; text-align:center; cursor:pointer; background:rgba(212,175,55,0.04); backdrop-filter:blur(8px); }
 .drop-zone.dragover { border-color:var(--gold); background:rgba(212,175,55,0.1); }
 .drop-icon { font-size:1.6rem; display:block; margin-bottom:6px; }
 .drop-zone p { color:var(--text-dim); font-size:0.8rem; }
@@ -342,10 +180,7 @@ html, body { min-height:100vh; color:var(--text); background:var(--bg-1); overfl
 /* ===== جدول ===== */
 .table-wrapper { overflow-x:auto; border-radius:12px; }
 table { width:100%; border-collapse:collapse; font-size:0.85rem; }
-table th {
-  padding:10px; text-align:right; color:var(--gold-light); font-weight:700; font-size:0.75rem;
-  border-bottom:1px solid rgba(212,175,55,0.3); white-space:nowrap;
-}
+table th { padding:10px; text-align:right; color:var(--gold-light); font-weight:700; font-size:0.75rem; border-bottom:1px solid rgba(212,175,55,0.3); white-space:nowrap; }
 table td { padding:10px; border-bottom:1px solid rgba(255,255,255,0.05); white-space:nowrap; }
 tr.incomplete-row { opacity:0.6; }
 .profit { color:var(--profit); font-weight:700; direction:ltr; }
@@ -354,15 +189,9 @@ tr.incomplete-row { opacity:0.6; }
 .badge-buy { background:rgba(74,222,128,0.15); color:var(--profit); }
 .badge-sell { background:rgba(248,113,113,0.15); color:var(--loss); }
 .badge-incomplete { background:rgba(245,158,11,0.15); color:var(--warning); margin-right:4px; }
-.thumb {
-  width:36px; height:36px; object-fit:cover; border-radius:6px;
-  cursor:pointer; border:1px solid var(--gold-dim);
-}
+.thumb { width:36px; height:36px; object-fit:cover; border-radius:6px; cursor:pointer; border:1px solid var(--gold-dim); }
 .empty-msg { text-align:center; padding:30px; color:var(--text-dim); font-size:0.9rem; }
-.action-btn {
-  padding:5px 8px; border-radius:6px; cursor:pointer; font-size:0.75rem;
-  border:1px solid; margin:0 1px; background:transparent;
-}
+.action-btn { padding:5px 8px; border-radius:6px; cursor:pointer; font-size:0.75rem; border:1px solid; margin:0 1px; background:transparent; }
 .action-btn.edit { border-color:var(--gold); color:var(--gold-light); }
 .action-btn.delete { border-color:var(--loss); color:var(--loss); }
 
@@ -371,26 +200,13 @@ tr.incomplete-row { opacity:0.6; }
 .chart-wrapper svg { width:100%; height:100%; }
 
 /* ===== مودال ===== */
-.modal {
-  position:fixed; inset:0; background:rgba(0,0,0,0.78);
-  backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center;
-  z-index:1000; padding:16px; animation:fadeIn 0.3s both;
-}
-.modal-card {
-  max-width:400px; width:100%; max-height:85vh; overflow-y:auto;
-  animation:cardIn 0.4s cubic-bezier(0.16,1,0.3,1) both;
-}
+.modal { position:fixed; inset:0; background:rgba(0,0,0,0.78); backdrop-filter:blur(8px); display:flex; align-items:center; justify-content:center; z-index:1000; padding:16px; animation:fadeIn 0.3s both; }
+.modal-card { max-width:400px; width:100%; max-height:85vh; overflow-y:auto; animation:cardIn 0.4s cubic-bezier(0.16,1,0.3,1) both; }
 .modal-card h3 { font-size:1.1rem; margin-bottom:16px; color:var(--gold-light); }
-.detail-row {
-  display:flex; justify-content:space-between; padding:10px 0;
-  border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.85rem;
-}
+.detail-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.85rem; }
 .detail-row:last-child { border-bottom:none; }
 .detail-label { color:var(--text-dim); font-weight:600; }
-.detail-value {
-  color:var(--text); text-align:left; direction:ltr;
-  max-width:60%; word-break:break-word;
-}
+.detail-value { color:var(--text); text-align:left; direction:ltr; max-width:60%; word-break:break-word; }
 .detail-value.rtl-text { direction:rtl; text-align:right; }
 .detail-value.profit { color:var(--profit); font-weight:700; }
 .detail-value.loss { color:var(--loss); font-weight:700; }
@@ -399,28 +215,14 @@ tr.incomplete-row { opacity:0.6; }
 
 /* ===== اشتراک ===== */
 .range-options { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
-.range-btn {
-  padding:14px; background:var(--glass-bg); border:2px solid var(--glass-border);
-  border-radius:14px; color:var(--text); font-size:0.85rem; cursor:pointer;
-  display:flex; flex-direction:column; align-items:center; gap:6px;
-}
-.range-btn.active {
-  border-color:var(--gold);
-  background:linear-gradient(135deg, rgba(212,175,55,0.15), rgba(245,215,110,0.08));
-}
+.range-btn { padding:14px; background:var(--glass-bg); border:2px solid var(--glass-border); border-radius:14px; color:var(--text); font-size:0.85rem; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.range-btn.active { border-color:var(--gold); background:linear-gradient(135deg, rgba(212,175,55,0.15), rgba(245,215,110,0.08)); }
 .range-icon { font-size:1.4rem; }
 
 /* ===== آمار ===== */
 .pro-stats-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-.pro-stat {
-  padding:14px 12px; background:rgba(255,255,255,0.03);
-  border:1px solid var(--glass-border); border-radius:14px;
-  text-align:center; backdrop-filter:blur(10px);
-}
-.pro-stat-label {
-  color:var(--text-dim); font-size:0.72rem; margin-bottom:6px;
-  display:flex; align-items:center; justify-content:center; gap:4px;
-}
+.pro-stat { padding:14px 12px; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:14px; text-align:center; backdrop-filter:blur(10px); }
+.pro-stat-label { color:var(--text-dim); font-size:0.72rem; margin-bottom:6px; display:flex; align-items:center; justify-content:center; gap:4px; }
 .pro-stat-value { font-size:1.15rem; font-weight:800; direction:ltr; }
 .pro-stat-value.profit { color:var(--profit); }
 .pro-stat-value.loss { color:var(--loss); }
@@ -436,14 +238,8 @@ tr.incomplete-row { opacity:0.6; }
 .legend-dot.loss { background:var(--loss); }
 
 /* Bars */
-.bars-chart {
-  display:flex; align-items:flex-end; gap:6px; height:180px;
-  padding:12px 4px; overflow-x:auto;
-}
-.bar-item {
-  display:flex; flex-direction:column; align-items:center; gap:4px;
-  min-width:40px; flex-shrink:0;
-}
+.bars-chart { display:flex; align-items:flex-end; gap:6px; height:180px; padding:12px 4px; overflow-x:auto; }
+.bar-item { display:flex; flex-direction:column; align-items:center; gap:4px; min-width:40px; flex-shrink:0; }
 .bar { width:32px; border-radius:6px 6px 0 0; }
 .bar.profit { background:linear-gradient(180deg,var(--profit),rgba(74,222,128,0.3)); }
 .bar.loss { background:linear-gradient(180deg,var(--loss),rgba(248,113,113,0.3)); }
@@ -451,59 +247,15 @@ tr.incomplete-row { opacity:0.6; }
 .bar-label { font-size:0.65rem; color:var(--text-dim); direction:ltr; text-align:center; white-space:nowrap; }
 .bar-value { font-size:0.65rem; font-weight:700; direction:ltr; }
 
-/* ===== Heatmap جدید (شبیه عکس) ===== */
-.yearly-heatmap-wrapper {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-bottom: 20px;
-}
-@media (max-width: 768px) {
-  .yearly-heatmap-wrapper {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-}
-.heatmap-month-card {
-  background: rgba(255,255,255,0.02);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  padding: 10px;
-}
-.heatmap-month-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-.heatmap-month-name {
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: var(--gold-light);
-}
-.heatmap-month-value {
-  font-size: 0.7rem;
-  font-weight: 700;
-  direction: ltr;
-}
-.heatmap-days-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 3px;
-}
-.heatmap-day-box {
-  aspect-ratio: 1;
-  border-radius: 4px;
-  border: 1px solid rgba(255,255,255,0.05);
-  background: rgba(255,255,255,0.03);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.55rem;
-  color: rgba(255,255,255,0.3);
-}
+/* Heatmap جدید */
+.yearly-heatmap-wrapper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+@media (max-width: 768px) { .yearly-heatmap-wrapper { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+.heatmap-month-card { background: rgba(255,255,255,0.02); border: 1px solid var(--glass-border); border-radius: 12px; padding: 10px; }
+.heatmap-month-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.heatmap-month-name { font-size: 0.8rem; font-weight: 800; color: var(--gold-light); }
+.heatmap-month-value { font-size: 0.7rem; font-weight: 700; direction: ltr; }
+.heatmap-days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.heatmap-day-box { aspect-ratio: 1; border-radius: 4px; border: 1px solid rgba(255,255,255,0.05); background: rgba(255,255,255,0.03); cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center; font-size: 0.55rem; color: rgba(255,255,255,0.3); }
 .heatmap-day-box:hover { transform: scale(1.15); z-index: 5; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
 .heatmap-day-box.win-1 { background: rgba(16, 185, 129, 0.3); border-color: rgba(16, 185, 129, 0.5); }
 .heatmap-day-box.win-2 { background: rgba(16, 185, 129, 0.6); border-color: rgba(16, 185, 129, 0.8); }
@@ -511,95 +263,34 @@ tr.incomplete-row { opacity:0.6; }
 .heatmap-day-box.loss-1 { background: rgba(239, 68, 68, 0.3); border-color: rgba(239, 68, 68, 0.5); }
 .heatmap-day-box.loss-2 { background: rgba(239, 68, 68, 0.6); border-color: rgba(239, 68, 68, 0.8); }
 .heatmap-day-box.loss-3 { background: rgba(239, 68, 68, 0.9); border-color: #ef4444; }
-.heatmap-legend {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 12px;
-  font-size: 0.7rem;
-  color: var(--text-dim);
-}
-.heatmap-legend-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.heatmap-legend-box {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
-}
+.heatmap-legend { display: flex; justify-content: center; gap: 16px; margin-top: 12px; font-size: 0.7rem; color: var(--text-dim); }
+.heatmap-legend-item { display: flex; align-items: center; gap: 6px; }
+.heatmap-legend-box { width: 12px; height: 12px; border-radius: 3px; }
 
-/* ===== مودال روزانه ===== */
+/* مودال روزانه */
 .daily-trades-list { display: flex; flex-direction: column; gap: 12px; }
-.daily-trade-card {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.daily-trade-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.daily-trade-symbol {
-  font-weight: 800;
-  color: var(--gold-light);
-  font-size: 1rem;
-  direction: ltr;
-}
-.daily-trade-pnl {
-  font-weight: 800;
-  font-size: 0.9rem;
-  direction: ltr;
-}
-.daily-trade-img {
-  width: 100%;
-  max-height: 200px;
-  object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--gold-dim);
-  cursor: zoom-in;
-}
+.daily-trade-card { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.daily-trade-header { display: flex; justify-content: space-between; align-items: center; }
+.daily-trade-symbol { font-weight: 800; color: var(--gold-light); font-size: 1rem; direction: ltr; }
+.daily-trade-pnl { font-weight: 800; font-size: 0.9rem; direction: ltr; }
+.daily-trade-img { width: 100%; max-height: 200px; object-fit: cover; border-radius: 8px; border: 1px solid var(--gold-dim); cursor: zoom-in; }
 
 /* Badges */
 .badges-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(100px,1fr)); gap:12px; }
-.badge-item {
-  padding:14px 8px; background:rgba(255,255,255,0.03);
-  border:1px solid var(--glass-border); border-radius:14px; text-align:center;
-}
+.badge-item { padding:14px 8px; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:14px; text-align:center; }
 .badge-item.locked { opacity:0.3; filter:grayscale(1); }
-.badge-item.unlocked {
-  border-color:var(--gold);
-  background:linear-gradient(135deg, rgba(212,175,55,0.12), rgba(245,215,110,0.05));
-  box-shadow:0 0 16px rgba(212,175,55,0.2);
-}
+.badge-item.unlocked { border-color:var(--gold); background:linear-gradient(135deg, rgba(212,175,55,0.12), rgba(245,215,110,0.05)); box-shadow:0 0 16px rgba(212,175,55,0.2); }
 .badge-item .badge-emoji { font-size:1.8rem; margin-bottom:6px; display:block; }
 .badge-item .badge-name { font-size:0.72rem; font-weight:700; color:var(--text); margin-bottom:2px; }
 .badge-item .badge-desc { font-size:0.62rem; color:var(--text-dim); line-height:1.3; }
 
 /* تقویم */
 .calendar-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
-.calendar-header button {
-  background:var(--glass-bg); border:1px solid var(--gold-dim);
-  border-radius:8px; padding:6px 12px; color:var(--gold-light);
-  font-size:0.9rem; cursor:pointer;
-}
+.calendar-header button { background:var(--glass-bg); border:1px solid var(--gold-dim); border-radius:8px; padding:6px 12px; color:var(--gold-light); font-size:0.9rem; cursor:pointer; }
 .calendar-title { font-size:1rem; font-weight:700; color:var(--gold-light); }
 .calendar-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
-.calendar-day-header {
-  text-align:center; color:var(--gold-light); font-size:0.7rem;
-  padding:6px 0; font-weight:600;
-}
-.calendar-day {
-  aspect-ratio:1; border-radius:8px; display:flex; flex-direction:column;
-  align-items:center; justify-content:center; font-size:0.75rem;
-  background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); padding:2px;
-}
+.calendar-day-header { text-align:center; color:var(--gold-light); font-size:0.7rem; padding:6px 0; font-weight:600; }
+.calendar-day { aspect-ratio:1; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:0.75rem; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); padding:2px; }
 .calendar-day.empty { background:transparent; border-color:transparent; }
 .calendar-day.today { border-color:var(--gold); border-width:2px; }
 .calendar-day.profit-day { background:rgba(74,222,128,0.15); border-color:rgba(74,222,128,0.35); }
@@ -613,32 +304,17 @@ tr.incomplete-row { opacity:0.6; }
 .mentor-card h3, .analysis-card h3 { font-size:1.1rem; margin-bottom:8px; color:var(--gold-light); }
 .mentor-card p, .analysis-card p { color:var(--text-dim); font-size:0.85rem; margin-bottom:24px; line-height:1.6; }
 .mentor-buttons { display:flex; flex-direction:column; gap:12px; }
-.mentor-btn {
-  display:flex; align-items:center; justify-content:center; gap:10px;
-  padding:16px; border-radius:14px; font-weight:700; font-size:0.95rem;
-  cursor:pointer; text-decoration:none; transition:all 0.3s ease; border:none;
-}
-.mentor-btn.register {
-  background:linear-gradient(135deg,var(--gold),var(--gold-bright));
-  color:#1a1204; box-shadow:0 8px 24px var(--gold-glow);
-}
-.mentor-btn.support {
-  background:linear-gradient(135deg,#8a6a1c,var(--gold));
-  color:#fff; box-shadow:0 8px 24px rgba(212,175,55,0.3);
-}
+.mentor-btn { display:flex; align-items:center; justify-content:center; gap:10px; padding:16px; border-radius:14px; font-weight:700; font-size:0.95rem; cursor:pointer; text-decoration:none; transition:all 0.3s ease; border:none; }
+.mentor-btn.register { background:linear-gradient(135deg,var(--gold),var(--gold-bright)); color:#1a1204; box-shadow:0 8px 24px var(--gold-glow); }
+.mentor-btn.support { background:linear-gradient(135deg,#8a6a1c,var(--gold)); color:#fff; box-shadow:0 8px 24px rgba(212,175,55,0.3); }
 .mentor-btn svg { width:20px; height:20px; fill:currentColor; }
-.analysis-btn {
-  display:inline-flex; align-items:center; gap:10px; padding:14px 28px;
-  background:linear-gradient(135deg,var(--gold),var(--gold-bright));
-  color:#1a1204; text-decoration:none; border-radius:14px;
-  font-weight:800; font-size:0.95rem; box-shadow:0 8px 24px var(--gold-glow);
-}
+.analysis-btn { display:inline-flex; align-items:center; gap:10px; padding:14px 28px; background:linear-gradient(135deg,var(--gold),var(--gold-bright)); color:#1a1204; text-decoration:none; border-radius:14px; font-weight:800; font-size:0.95rem; box-shadow:0 8px 24px var(--gold-glow); }
 .analysis-btn svg { width:20px; height:20px; fill:#1a1204; }
 
-/* ===== PDF Render Area ===== */
+/* PDF Render Area */
 #pdf-render-area { position:fixed; left:-99999px; top:0; width:800px; background:#050505; }
 
-/* ===== کمکی ===== */
+/* کمکی */
 .hidden { display:none !important; }
 
 @media (max-width:600px) {
@@ -672,20 +348,7 @@ tr.incomplete-row { opacity:0.6; }
 
 <!-- Splash -->
 <section id="splash-screen" class="splash-screen">
-  <svg class="splash-logo" viewBox="0 0 200 200">
-    <defs>
-      <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#d4af37"/>
-        <stop offset="100%" stop-color="#ffdf7e"/>
-      </linearGradient>
-      <radialGradient id="grad2" cx="50%" cy="50%">
-        <stop offset="0%" stop-color="#1a1408"/>
-        <stop offset="100%" stop-color="#050505"/>
-      </radialGradient>
-    </defs>
-    <circle cx="100" cy="100" r="95" fill="url(#grad2)" stroke="url(#grad1)" stroke-width="3"/>
-    <text x="100" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="900" fill="#ffffff">DJT</text>
-  </svg>
+  <img class="splash-logo" src="logo.png" alt="DJT Logo">
   <div class="splash-title">DJT</div>
   <div class="splash-sub">Trading Community</div>
 </section>
@@ -693,20 +356,7 @@ tr.incomplete-row { opacity:0.6; }
 <!-- Welcome -->
 <section id="welcome-screen" class="welcome-screen hidden">
   <div class="glass-card welcome-card">
-    <svg class="welcome-logo" viewBox="0 0 200 200">
-      <defs>
-        <linearGradient id="wgrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#d4af37"/>
-          <stop offset="100%" stop-color="#ffdf7e"/>
-        </linearGradient>
-        <radialGradient id="wgrad2" cx="50%" cy="50%">
-          <stop offset="0%" stop-color="#1a1408"/>
-          <stop offset="100%" stop-color="#050505"/>
-        </radialGradient>
-      </defs>
-      <circle cx="100" cy="100" r="95" fill="url(#wgrad2)" stroke="url(#wgrad1)" stroke-width="3"/>
-      <text x="100" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="900" fill="#ffffff">DJT</text>
-    </svg>
+    <img class="welcome-logo" src="logo.png" alt="DJT Logo">
     <h1 class="welcome-title"><span class="djt">DJT</span> <span class="journal">Journal</span></h1>
     <p class="welcome-sub">به جمع تریدرهای حرفه‌ای خوش آمدید ✨<br>ژورنال، آموزش‌ها و تحلیل‌های اختصاصی</p>
     <div class="user-greeting" id="user-greeting"></div>
@@ -717,23 +367,10 @@ tr.incomplete-row { opacity:0.6; }
 <!-- App Shell -->
 <div id="app-shell" class="app-shell hidden">
 
-  <!-- ============ صفحه اصلی ============ -->
+  <!-- صفحه اصلی -->
   <section id="page-home" class="page">
     <div class="menu-brand">
-      <svg viewBox="0 0 200 200" style="width:42px;height:42px;">
-        <defs>
-          <linearGradient id="hgrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#d4af37"/>
-            <stop offset="100%" stop-color="#ffdf7e"/>
-          </linearGradient>
-          <radialGradient id="hgrad2" cx="50%" cy="50%">
-            <stop offset="0%" stop-color="#1a1408"/>
-            <stop offset="100%" stop-color="#050505"/>
-          </radialGradient>
-        </defs>
-        <circle cx="100" cy="100" r="95" fill="url(#hgrad2)" stroke="url(#hgrad1)" stroke-width="4"/>
-        <text x="100" y="118" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="900" fill="#ffffff">DJT</text>
-      </svg>
+      <img src="logo.png" style="width:42px; height:42px; object-fit:contain; filter:drop-shadow(0 0 10px var(--gold-glow));" alt="DJT Logo">
       <div class="text"><span class="djt">DJT</span><span class="journal">Journal</span></div>
     </div>
 
@@ -742,99 +379,41 @@ tr.incomplete-row { opacity:0.6; }
       <p>به DJT Journal خوش آمدی</p>
     </div>
 
-    <!-- قیمت‌های بازار -->
     <div class="glass-card" style="margin-bottom:16px;">
       <h2 class="section-title" style="margin-bottom:12px;">📊 بازار لحظه‌ای</h2>
       <div class="market-grid" id="market-grid">
-        <div class="market-card">
-          <div class="m-icon">₿</div>
-          <div class="m-name">بیت‌کوین</div>
-          <div class="m-price" id="price-btc">--</div>
-          <div class="m-change neutral" id="change-btc">در حال دریافت...</div>
-        </div>
-        <div class="market-card">
-          <div class="m-icon">Ξ</div>
-          <div class="m-name">اتریوم</div>
-          <div class="m-price" id="price-eth">--</div>
-          <div class="m-change neutral" id="change-eth">در حال دریافت...</div>
-        </div>
-        <div class="market-card">
-          <div class="m-icon">📈</div>
-          <div class="m-name">داوجونز</div>
-          <div class="m-price" id="price-dji">50,420</div>
-          <div class="m-change down">-0.67%</div>
-        </div>
-        <div class="market-card">
-          <div class="m-icon">🥇</div>
-          <div class="m-name">طلا (انس)</div>
-          <div class="m-price" id="price-gold">$3,780</div>
-          <div class="m-change neutral">در انتظار Fed</div>
-        </div>
-        <div class="market-card">
-          <div class="m-icon">💻</div>
-          <div class="m-name">نزدک</div>
-          <div class="m-price" id="price-nasdaq">23,826</div>
-          <div class="m-change down">-1.49%</div>
-        </div>
-      </div>
-      <div style="text-align:center; margin-top:12px; color:var(--text-dim); font-size:0.65rem;">
-        بیت‌کوین و اتریوم: لحظه‌ای از CoinGecko | بقیه: آخرین داده (برای بروزرسانی کلیک کنید)
+        <div class="market-card"><div class="m-icon">₿</div><div class="m-name">بیت‌کوین</div><div class="m-price" id="price-btc">--</div><div class="m-change neutral" id="change-btc">در حال دریافت...</div></div>
+        <div class="market-card"><div class="m-icon">Ξ</div><div class="m-name">اتریوم</div><div class="m-price" id="price-eth">--</div><div class="m-change neutral" id="change-eth">در حال دریافت...</div></div>
+        <div class="market-card"><div class="m-icon">📈</div><div class="m-name">داوجونز</div><div class="m-price" id="price-dji">50,420</div><div class="m-change down">-0.67%</div></div>
+        <div class="market-card"><div class="m-icon">🥇</div><div class="m-name">طلا (انس)</div><div class="m-price" id="price-gold">$3,780</div><div class="m-change neutral">در انتظار Fed</div></div>
       </div>
       <button onclick="fetchCryptoPrices()" class="btn-secondary" style="margin-top:8px; font-size:0.8rem;">🔄 بروزرسانی قیمت‌ها</button>
     </div>
 
-    <!-- اخبار مهم -->
     <div class="glass-card">
       <h2 class="section-title" style="margin-bottom:12px;">📰 اخبار مهم فارکس</h2>
-      <div class="news-list" id="news-list">
+      <div class="news-list">
         <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" class="news-item">
           <div class="n-impact high"></div>
-          <div class="n-body">
-            <div class="n-title">FOMC — تصمیم نرخ بهره فدرال رزرو</div>
-            <div class="n-meta">بالاترین تاثیر | ایالات متحده</div>
-          </div>
+          <div class="n-body"><div class="n-title">FOMC — تصمیم نرخ بهره فدرال رزرو</div><div class="n-meta">بالاترین تاثیر | ایالات متحده</div></div>
           <div class="n-time">چهارشنبه</div>
         </a>
         <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" class="news-item">
           <div class="n-impact high"></div>
-          <div class="n-body">
-            <div class="n-title">CPI — شاخص قیمت مصرف‌کننده</div>
-            <div class="n-meta">بالاترین تاثیر | ایالات متحده</div>
-          </div>
+          <div class="n-body"><div class="n-title">CPI — شاخص قیمت مصرف‌کننده</div><div class="n-meta">بالاترین تاثیر | ایالات متحده</div></div>
           <div class="n-time">پنجشنبه</div>
         </a>
         <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" class="news-item">
           <div class="n-impact medium"></div>
-          <div class="n-body">
-            <div class="n-title">ADP Employment Change</div>
-            <div class="n-meta">تاثیر متوسط | ایالات متحده</div>
-          </div>
-          <div class="n-time">امروز</div>
-        </a>
-        <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" class="news-item">
-          <div class="n-impact medium"></div>
-          <div class="n-body">
-            <div class="n-title">RBNZ — تصمیم نرخ بهره نیوزلند</div>
-            <div class="n-meta">تاثیر متوسط | نیوزلند</div>
-          </div>
-          <div class="n-time">امروز</div>
-        </a>
-        <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" class="news-item">
-          <div class="n-impact low"></div>
-          <div class="n-body">
-            <div class="n-title">German Industrial Production</div>
-            <div class="n-meta">تاثیر کم | آلمان</div>
-          </div>
+          <div class="n-body"><div class="n-title">ADP Employment Change</div><div class="n-meta">تاثیر متوسط | ایالات متحده</div></div>
           <div class="n-time">امروز</div>
         </a>
       </div>
-      <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" class="news-footer-btn">
-        📅 مشاهده تقویم کامل Forex Factory
-      </a>
+      <a href="https://www.forexfactory.com/calendar" target="_blank" rel="noopener" class="news-footer-btn">📅 مشاهده تقویم کامل Forex Factory</a>
     </div>
   </section>
 
-  <!-- ============ ژورنال ============ -->
+  <!-- ژورنال -->
   <section id="page-journal" class="page hidden">
     <div class="page-header">
       <h2 class="page-title">📓 ژورنال معاملاتی</h2>
@@ -847,9 +426,7 @@ tr.incomplete-row { opacity:0.6; }
           <span style="background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">DJT</span>
           <span style="color:var(--text);font-weight:300;">JOURNAL</span>
         </h2>
-        <p style="color:var(--text-dim);font-size:0.9rem;margin-bottom:24px;line-height:1.7;">
-          به ژورنال معاملاتی خوش آمدید ✨<br>برای شروع، موجودی اولیه‌ت رو وارد کن
-        </p>
+        <p style="color:var(--text-dim);font-size:0.9rem;margin-bottom:24px;line-height:1.7;">به ژورنال معاملاتی خوش آمدید ✨<br>برای شروع، موجودی اولیه‌ت رو وارد کن</p>
         <div class="input-group" style="text-align:right;">
           <label for="journal-initial-balance">موجودی اولیه حساب (USD)</label>
           <input type="number" id="journal-initial-balance" placeholder="1000" min="0" step="0.01">
@@ -910,7 +487,7 @@ tr.incomplete-row { opacity:0.6; }
         <h2 class="section-title">➕ ثبت معامله جدید</h2>
         <form id="trade-form">
           <div class="form-grid">
-            <div class="input-group"><label for="symbol">نماد</label><input type="text" id="symbol" placeholder="EURUSD"></div>
+            <div class="input-group"><label for="symbol">نماد</label><input type="text" id="symbol" placeholder="XAUUSD"></div>
             <div class="input-group"><label for="direction">جهت</label><select id="direction"><option value="">انتخاب</option><option value="buy">Buy 🟢</option><option value="sell">Sell 🔴</option></select></div>
             <div class="input-group"><label for="entry-date">ورود</label><input type="datetime-local" id="entry-date"></div>
             <div class="input-group"><label for="exit-date">خروج</label><input type="datetime-local" id="exit-date"></div>
@@ -940,7 +517,7 @@ tr.incomplete-row { opacity:0.6; }
       </div>
 
       <div class="glass-card">
-        <h2 class="section-title">📈 نمودار رشد <span style="font-size:0.7rem;color:var(--text-dim);font-weight:400;">(معاملات کامل)</span></h2>
+        <h2 class="section-title">📈 نمودار رشد</h2>
         <div class="chart-wrapper"><svg id="growth-chart" viewBox="0 0 800 280" preserveAspectRatio="none"></svg></div>
       </div>
 
@@ -949,24 +526,20 @@ tr.incomplete-row { opacity:0.6; }
         <div class="bars-chart" id="bars-chart"></div>
       </div>
 
-      <!-- Heatmap جدید شبیه عکس -->
       <div class="glass-card">
         <h2 class="section-title">🔥 Heatmap سالانه <span style="font-size:0.7rem;color:var(--text-dim);font-weight:400;">(روی روزها کلیک کن)</span></h2>
         <div class="yearly-heatmap-wrapper" id="yearly-heatmap"></div>
         <div class="heatmap-legend">
-          <div class="heatmap-legend-item">
-            <div class="heatmap-legend-box" style="background:rgba(16,185,129,0.9);"></div>
-            <span>روز برنده</span>
-          </div>
-          <div class="heatmap-legend-item">
-            <div class="heatmap-legend-box" style="background:rgba(239,68,68,0.9);"></div>
-            <span>روز بازنده</span>
-          </div>
-          <div class="heatmap-legend-item">
-            <div class="heatmap-legend-box" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);"></div>
-            <span>بدون معامله</span>
-          </div>
+          <div class="heatmap-legend-item"><div class="heatmap-legend-box" style="background:rgba(16,185,129,0.9);"></div><span>روز برنده</span></div>
+          <div class="heatmap-legend-item"><div class="heatmap-legend-box" style="background:rgba(239,68,68,0.9);"></div><span>روز بازنده</span></div>
+          <div class="heatmap-legend-item"><div class="heatmap-legend-box" style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);"></div><span>بدون معامله</span></div>
         </div>
+      </div>
+
+      <div class="glass-card">
+        <h2 class="section-title">📅 تقویم سود/ضرر</h2>
+        <div class="calendar-header"><button onclick="changeMonth(-1)">‹</button><div class="calendar-title" id="calendar-title"></div><button onclick="changeMonth(1)">›</button></div>
+        <div class="calendar-grid" id="calendar-grid"></div>
       </div>
 
       <div class="glass-card">
@@ -976,13 +549,13 @@ tr.incomplete-row { opacity:0.6; }
     </div>
   </section>
 
-  <!-- ============ آموزش ============ -->
+  <!-- آموزش -->
   <section id="page-education" class="page hidden">
     <div class="page-header"><h2 class="page-title">🎥 آموزش‌ها</h2></div>
     <div class="page-content"><div id="video-list" style="display:flex;flex-direction:column;gap:12px;"></div></div>
   </section>
 
-  <!-- ============ تحلیل ============ -->
+  <!-- تحلیل -->
   <section id="page-analysis" class="page hidden">
     <div class="page-header"><h2 class="page-title">📊 تحلیل‌ها</h2></div>
     <div class="page-content">
@@ -990,15 +563,12 @@ tr.incomplete-row { opacity:0.6; }
         <div class="analysis-icon">📈</div>
         <h3>تحلیل‌های اختصاصی DJT</h3>
         <p>آخرین تحلیل‌های بازار فارکس و کریپتو رو توی کانال تلگرام ما ببین</p>
-        <a href="https://t.me/dowjones_trading" target="_blank" rel="noopener" class="analysis-btn">
-          <svg viewBox="0 0 24 24"><path d="M21.9 4.3l-3 14.1c-.2 1-.8 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7.6 12.2 3 10.8c-1-.3-1-1 .2-1.5l17.6-6.8c.8-.3 1.5.2 1.1 1.8z"/></svg>
-          ورود به کانال تلگرام
-        </a>
+        <a href="https://t.me/dowjones_trading" target="_blank" rel="noopener" class="analysis-btn">ورود به کانال تلگرام</a>
       </div>
     </div>
   </section>
 
-  <!-- ============ منتور ============ -->
+  <!-- منتور -->
   <section id="page-mentor" class="page hidden">
     <div class="page-header"><h2 class="page-title">🧑‍🏫 ثبت‌نام منتور</h2></div>
     <div class="page-content">
@@ -1007,73 +577,34 @@ tr.incomplete-row { opacity:0.6; }
         <h3>به تیم DJT بپیوند</h3>
         <p>اگه تریدر حرفه‌ای هستی و می‌خوای به عنوان منتور با ما همکاری کنی، از طریق دکمه‌های زیر اقدام کن</p>
         <div class="mentor-buttons">
-          <a href="https://t.me/Dowjonestradingbot" target="_blank" rel="noopener" class="mentor-btn register">
-            <svg viewBox="0 0 24 24"><path d="M21.9 4.3l-3 14.1c-.2 1-.8 1.2-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L7.6 12.2 3 10.8c-1-.3-1-1 .2-1.5l17.6-6.8c.8-.3 1.5.2 1.1 1.8z"/></svg>
-            ثبت‌نام منتور
-          </a>
-          <a href="https://t.me/suppDJT" target="_blank" rel="noopener" class="mentor-btn support">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-            پشتیبانی (@suppDJT)
-          </a>
+          <a href="https://t.me/Dowjonestradingbot" target="_blank" rel="noopener" class="mentor-btn register">ثبت‌نام منتور</a>
+          <a href="https://t.me/suppDJT" target="_blank" rel="noopener" class="mentor-btn support">پشتیبانی (@suppDJT)</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ Bottom Nav ============ -->
+  <!-- نوار پایین -->
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
-        <div class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M3 11l9-8 9 8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M5 10v10h14V10" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
+        <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-8 9 8" stroke-width="1.6"/><path d="M5 10v10h14V10" stroke-width="1.6"/></svg></div>
         <div class="nav-label">خانه</div>
       </button>
-
       <button class="nav-item" data-tab="journal" onclick="switchTab('journal')">
-        <div class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="3" width="14" height="18" rx="2" stroke-width="1.6"/>
-            <path d="M7 8h6M7 12h6M7 16h3" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M17 8v12M20 11v9M23 14v6" stroke-width="1.6" stroke-linecap="round" class="no-stroke" fill="currentColor"/>
-          </svg>
-        </div>
+        <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="14" height="18" rx="2" stroke-width="1.6"/><path d="M7 8h6M7 12h6M7 16h3" stroke-width="1.6"/></svg></div>
         <div class="nav-label">ژورنال</div>
       </button>
-
       <button class="nav-item" data-tab="education" onclick="switchTab('education')">
-        <div class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M12 4L2 9l10 5 10-5-10-5z" stroke-width="1.6" stroke-linejoin="round"/>
-            <path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M22 9v6" stroke-width="1.6" stroke-linecap="round"/>
-          </svg>
-        </div>
+        <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 4L2 9l10 5 10-5-10-5z" stroke-width="1.6"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" stroke-width="1.6"/></svg></div>
         <div class="nav-label">آموزش</div>
       </button>
-
       <button class="nav-item" data-tab="analysis" onclick="switchTab('analysis')">
-        <div class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none">
-            <path d="M3 3v18h18" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M7 15l4-4 3 3 5-6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M15 8h4v4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
+        <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M3 3v18h18" stroke-width="1.6"/><path d="M7 15l4-4 3 3 5-6" stroke-width="1.6"/></svg></div>
         <div class="nav-label">تحلیل</div>
       </button>
-
       <button class="nav-item" data-tab="mentor" onclick="switchTab('mentor')">
-        <div class="nav-icon">
-          <svg viewBox="0 0 24 24" fill="none">
-            <circle cx="11" cy="8" r="4" stroke-width="1.6"/>
-            <path d="M4 21v-1c0-3 3-5 7-5h2" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M18 13l1.2 2.5 2.8.4-2 2 .5 2.8L18 19.4l-2.5 1.3.5-2.8-2-2 2.8-.4L18 13z" class="no-stroke" fill="currentColor"/>
-          </svg>
-        </div>
+        <div class="nav-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="8" r="4" stroke-width="1.6"/><path d="M4 21v-1c0-3 3-5 7-5h2" stroke-width="1.6"/></svg></div>
         <div class="nav-label">منتور</div>
       </button>
     </div>
@@ -1091,76 +622,11 @@ tr.incomplete-row { opacity:0.6; }
   </div>
 </div>
 
-<div id="lightbox" class="modal hidden" style="cursor:zoom-out;">
-  <img id="lightbox-img" style="max-width:90%;max-height:90%;border-radius:16px;" alt="">
-</div>
-
-<div id="trade-detail-modal" class="modal hidden">
-  <div class="glass-card modal-card" onclick="event.stopPropagation()">
-    <h3 id="detail-title" style="margin-bottom:14px;">📄 جزئیات</h3>
-    <div id="detail-content"></div>
-    <div class="edit-actions">
-      <button id="edit-trade-btn" class="btn-primary" style="flex:1;">✏️ ویرایش</button>
-      <button id="close-detail-btn" class="btn-secondary" style="flex:1;margin-top:0;">بستن</button>
-    </div>
-  </div>
-</div>
-
-<div id="edit-modal" class="modal hidden">
-  <div class="glass-card modal-card" onclick="event.stopPropagation()">
-    <h3 style="margin-bottom:14px;">✏️ ویرایش معامله</h3>
-    <div class="form-grid">
-      <div class="input-group"><label for="edit-symbol">نماد</label><input type="text" id="edit-symbol"></div>
-      <div class="input-group"><label for="edit-direction">جهت</label><select id="edit-direction"><option value="">انتخاب</option><option value="buy">Buy</option><option value="sell">Sell</option></select></div>
-      <div class="input-group"><label for="edit-entry-date">ورود</label><input type="datetime-local" id="edit-entry-date"></div>
-      <div class="input-group"><label for="edit-exit-date">خروج</label><input type="datetime-local" id="edit-exit-date"></div>
-      <div class="input-group"><label for="edit-lot">لاتیج</label><input type="number" id="edit-lot" step="0.01"></div>
-      <div class="input-group"><label for="edit-pnl">سود / ضرر</label><input type="number" id="edit-pnl" step="0.01"></div>
-    </div>
-    <div class="input-group"><label for="edit-entry-reason">دلیل ورود</label><textarea id="edit-entry-reason" rows="2"></textarea></div>
-    <div class="input-group"><label for="edit-exit-reason">دلیل خروج</label><textarea id="edit-exit-reason" rows="2"></textarea></div>
-    <div class="input-group"><label for="edit-note">یادداشت</label><textarea id="edit-note" rows="2"></textarea></div>
-    <div class="input-group">
-      <label>عکس پوزیشن</label>
-      <div id="edit-drop-zone" class="drop-zone"><span class="drop-icon">📸</span><p>عکس جدید (خالی = حفظ قبلی)</p><input type="file" id="edit-image" accept="image/*" hidden></div>
-      <div id="edit-image-preview" class="image-preview"></div>
-      <button type="button" id="remove-image-btn" class="btn-danger" style="margin-top:10px;display:none;">🗑 حذف عکس</button>
-    </div>
-    <div class="edit-actions">
-      <button id="save-edit-btn" class="btn-primary" style="flex:1;">💾 ذخیره</button>
-      <button id="cancel-edit-btn" class="btn-secondary" style="flex:1;margin-top:0;">انصراف</button>
-    </div>
-  </div>
-</div>
-
-<!-- مودال روزانه Heatmap -->
-<div id="daily-trades-modal" class="modal hidden">
-  <div class="glass-card modal-card" style="max-width:500px;" onclick="event.stopPropagation()">
-    <h3 id="daily-trades-title" style="margin-bottom:16px;">📅 معاملات روز</h3>
-    <div class="daily-trades-list" id="daily-trades-list"></div>
-    <button onclick="document.getElementById('daily-trades-modal').classList.add('hidden')" class="btn-secondary" style="margin-top:16px;">بستن</button>
-  </div>
-</div>
-
-<div id="share-modal" class="modal hidden">
-  <div class="glass-card modal-card" style="max-width:460px;" onclick="event.stopPropagation()">
-    <h3>📤 خروجی PDF</h3>
-    <div class="input-group">
-      <label>بازه زمانی</label>
-      <div class="range-options">
-        <button type="button" class="range-btn active" data-range="all"><span class="range-icon">📊</span><span>کل تایم</span></button>
-        <button type="button" class="range-btn" data-range="custom"><span class="range-icon">📅</span><span>محدوده</span></button>
-      </div>
-    </div>
-    <div id="custom-range" class="hidden">
-      <div class="input-group"><label for="share-from">از تاریخ</label><input type="date" id="share-from"></div>
-      <div class="input-group"><label for="share-to">تا تاریخ</label><input type="date" id="share-to"></div>
-    </div>
-    <button id="generate-share-btn" class="btn-gold">📄 ساخت PDF حرفه‌ای</button>
-    <button id="close-share-btn" class="btn-secondary">بستن</button>
-  </div>
-</div>
-
+<div id="lightbox" class="modal hidden" style="cursor:zoom-out;"><img id="lightbox-img" style="max-width:90%;max-height:90%;border-radius:16px;" alt=""></div>
+<div id="trade-detail-modal" class="modal hidden"><div class="glass-card modal-card" onclick="event.stopPropagation()"><h3 id="detail-title" style="margin-bottom:14px;">📄 جزئیات</h3><div id="detail-content"></div><div class="edit-actions"><button id="edit-trade-btn" class="btn-primary" style="flex:1;">✏️ ویرایش</button><button id="close-detail-btn" class="btn-secondary" style="flex:1;margin-top:0;">بستن</button></div></div></div>
+<div id="edit-modal" class="modal hidden"><div class="glass-card modal-card" onclick="event.stopPropagation()"><h3 style="margin-bottom:14px;">✏️ ویرایش معامله</h3><div class="form-grid"><div class="input-group"><label>نماد</label><input type="text" id="edit-symbol"></div><div class="input-group"><label>جهت</label><select id="edit-direction"><option value="buy">Buy</option><option value="sell">Sell</option></select></div><div class="input-group"><label>ورود</label><input type="datetime-local" id="edit-entry-date"></div><div class="input-group"><label>خروج</label><input type="datetime-local" id="edit-exit-date"></div><div class="input-group"><label>لاتیج</label><input type="number" id="edit-lot" step="0.01"></div><div class="input-group"><label>سود / ضرر</label><input type="number" id="edit-pnl" step="0.01"></div></div><div class="input-group"><label>دلیل ورود</label><textarea id="edit-entry-reason" rows="2"></textarea></div><div class="input-group"><label>دلیل خروج</label><textarea id="edit-exit-reason" rows="2"></textarea></div><div class="input-group"><label>یادداشت</label><textarea id="edit-note" rows="2"></textarea></div><div class="edit-actions"><button id="save-edit-btn" class="btn-primary" style="flex:1;">💾 ذخیره</button><button id="cancel-edit-btn" class="btn-secondary" style="flex:1;margin-top:0;">انصراف</button></div></div></div>
+<div id="daily-trades-modal" class="modal hidden"><div class="glass-card modal-card" style="max-width:500px;" onclick="event.stopPropagation()"><h3 id="daily-trades-title" style="margin-bottom:16px;">📅 معاملات روز</h3><div class="daily-trades-list" id="daily-trades-list"></div><button onclick="document.getElementById('daily-trades-modal').classList.add('hidden')" class="btn-secondary" style="margin-top:16px;">بستن</button></div></div>
+<div id="share-modal" class="modal hidden"><div class="glass-card modal-card" style="max-width:460px;" onclick="event.stopPropagation()"><h3>📤 خروجی PDF</h3><div class="input-group"><label>بازه زمانی</label><div class="range-options"><button type="button" class="range-btn active" data-range="all">کل تایم</button><button type="button" class="range-btn" data-range="custom">محدوده</button></div></div><div id="custom-range" class="hidden"><div class="input-group"><label for="share-from">از تاریخ</label><input type="date" id="share-from"></div><div class="input-group"><label for="share-to">تا تاریخ</label><input type="date" id="share-to"></div></div><button id="generate-share-btn" class="btn-gold">📄 ساخت PDF حرفه‌ای</button><button id="close-share-btn" class="btn-secondary">بستن</button></div></div>
 <div id="pdf-render-area"></div>
 
 <script>
@@ -1177,41 +643,25 @@ try {
 } catch (e) { console.warn(e); }
 
 /* =====================================================
-   Videos (فقط یوتیوب)
+   Videos
    ===================================================== */
 const VIDEOS = [
   { id:1, title:'جلسه ۱ — ساختار مارکت', youtube:'https://youtu.be/t6cNOFSgPG0?si=_FR8jy0oq5fW3rzm' },
   { id:2, title:'جلسه ۲ — نقطه خروج و مشخصه ۱۲۳', youtube:'' },
   { id:3, title:'جلسه ۳ — فرکتال و شمارش + نحوه ترید با نود ۱', youtube:'https://youtu.be/-TcheumI9nI?si=BCaGcIBpfKT02RwV' },
-  { id:4, title:'جلسه ۳ — تشخیص نود و نحوه پیدا کردن سیمتری', youtube:'https://youtu.be/vuRnKQu18qc?si=hUaRzC0J5GkMcYFE' },
-  { id:5, title:'جلسه ۴ — ستاپ‌ها', youtube:'https://youtu.be/bO8HqllGBwQ?si=HgElTeK7eK9Gn49I' },
-  { id:6, title:'جلسه ۵ — مدیریت ریسک', youtube:'https://youtu.be/9XxLft672RE?si=wOlXx7pxIZ8TGq1r' },
-  { id:7, title:'جلسه ۶ — گلچین ستاپ‌ها', youtube:'https://youtu.be/it2RPeZEbSE?si=smhdEA1nIAeYtmdb' },
-  { id:8, title:'جلسه ۷ — تشخیص نود', youtube:'https://youtu.be/3-Iin6AqdIU?si=zamzRDW1XwlKVemk' },
-  { id:9, title:'جلسه ۸ — پاسخ به سوالات', youtube:'https://youtu.be/Yk67Dipa6T0?si=MIUrKRcWorNhYwyA' },
-  { id:10, title:'جلسه ۹ — بک تست و جمع‌بندی', youtube:'https://youtu.be/8GOzgqt3kuE?si=S8mFPb9QbgrytZgV' },
-  { id:11, title:'جلسه ۱۰ — بک‌تست، سیمتری، مدیریت پوزیشن و روانشناسی', youtube:'' },
-  { id:12, title:'جلسه ۱۱ — فرق نود و نویز', youtube:'https://youtu.be/lD6OyOp0JJE?si=eh38KXO7estF8QcI' },
-  { id:13, title:'جلسه ۱۲ — تشریح تحلیل‌های کانال + ایندکس', youtube:'' },
-  { id:14, title:'جلسه ۱۳ — نودشماری، سیمتری و ورود به معامله', youtube:'' },
-  { id:15, title:'جلسه ۱۴ — توضیح کامل جزوه + نکات لایو مارکت', youtube:'https://youtu.be/NsTHStFrB20?si=FY89Z50XxDrXLTr8' },
-  { id:16, title:'جلسه ۱۵ — لایو منتورشیپ', youtube:'https://youtu.be/ltNY1JSnnW8?si=3_gwyS7pt__v4B46' }
+  { id:4, title:'جلسه ۴ — تشخیص نود و سیمتری', youtube:'https://youtu.be/vuRnKQu18qc?si=hUaRzC0J5GkMcYFE' },
+  { id:5, title:'جلسه ۵ — ستاپ‌ها', youtube:'https://youtu.be/bO8HqllGBwQ?si=HgElTeK7eK9Gn49I' },
+  { id:6, title:'جلسه ۶ — مدیریت ریسک', youtube:'https://youtu.be/9XxLft672RE?si=wOlXx7pxIZ8TGq1r' }
 ];
 
 const YT_ICON = '<svg viewBox="0 0 24 24"><path d="M23.5 6.2c-.3-1-1.1-1.8-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5C1.6 4.4.8 5.2.5 6.2 0 8.1 0 12 0 12s0 3.9.5 5.8c.3 1 1.1 1.8 2.1 2.1 1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5c1-.3 1.8-1.1 2.1-2.1.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
-const PLAY_ICON = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
 
 function renderVideos() {
   const c = document.getElementById('video-list');
   if (!c) return;
-  c.innerHTML = VIDEOS.map((v, idx) => {
-    const btn = v.youtube
-      ? `<a href="${v.youtube}" target="_blank" rel="noopener" class="video-btn youtube">${YT_ICON}<span>تماشا در یوتیوب</span></a>`
-      : `<div class="video-btn youtube disabled">${YT_ICON}<span>به‌زودی...</span></div>`;
-    return `<div class="video-card" style="animation-delay:${idx*0.04}s;">
-      <div class="video-header"><div class="video-icon">${PLAY_ICON}</div><div class="video-title">${v.title}</div></div>
-      <div>${btn}</div>
-    </div>`;
+  c.innerHTML = VIDEOS.map(v => {
+    const btn = v.youtube ? `<a href="${v.youtube}" target="_blank" rel="noopener" class="video-btn youtube">${YT_ICON}<span>تماشا در یوتیوب</span></a>` : `<div class="video-btn youtube disabled">${YT_ICON}<span>به‌زودی...</span></div>`;
+    return `<div class="video-card"><div class="video-header"><div class="video-icon">▶</div><div class="video-title">${v.title}</div></div><div>${btn}</div></div>`;
   }).join('');
 }
 
@@ -1221,22 +671,14 @@ function renderVideos() {
 const STORAGE_KEY_SETTINGS = 'djt_settings';
 const STORAGE_KEY_TRADES = 'djt_trades';
 
-function getSettings() {
-  const s = localStorage.getItem(STORAGE_KEY_SETTINGS);
-  return s ? JSON.parse(s) : null;
-}
+function getSettings() { const s = localStorage.getItem(STORAGE_KEY_SETTINGS); return s ? JSON.parse(s) : null; }
 function saveSettings(s) { localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(s)); }
-function getTrades() {
-  const t = localStorage.getItem(STORAGE_KEY_TRADES);
-  return t ? JSON.parse(t) : [];
-}
+function getTrades() { const t = localStorage.getItem(STORAGE_KEY_TRADES); return t ? JSON.parse(t) : []; }
 function saveTrades(t) { localStorage.setItem(STORAGE_KEY_TRADES, JSON.stringify(t)); }
 
 function isTradeComplete(t) {
   if (!t) return false;
-  return t.symbol && t.symbol.toString().trim() !== ''
-    && t.pnl !== null && t.pnl !== undefined && t.pnl !== '' && !isNaN(Number(t.pnl))
-    && t.lot !== null && t.lot !== undefined && t.lot !== '' && !isNaN(Number(t.lot));
+  return t.symbol && t.symbol.toString().trim() !== '' && t.pnl !== null && t.pnl !== undefined && t.pnl !== '' && !isNaN(Number(t.pnl)) && t.lot !== null && t.lot !== undefined && t.lot !== '' && !isNaN(Number(t.lot));
 }
 function getCompleteTrades() { return getTrades().filter(isTradeComplete); }
 
@@ -1255,10 +697,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setTimeout(() => {
     const splash = document.getElementById('splash-screen');
     splash.style.opacity = '0';
-    setTimeout(() => {
-      splash.classList.add('hidden');
-      document.getElementById('welcome-screen').classList.remove('hidden');
-    }, 600);
+    setTimeout(() => { splash.classList.add('hidden'); document.getElementById('welcome-screen').classList.remove('hidden'); }, 600);
   }, 2000);
   fetchCryptoPrices();
 });
@@ -1272,33 +711,24 @@ document.getElementById('start-btn').addEventListener('click', () => {
 /* =====================================================
    Tab Switching
    ===================================================== */
-let currentTab = 'home';
-
 function switchTab(tab) {
   document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-
   const page = document.getElementById('page-' + tab);
   if (page) page.classList.remove('hidden');
-
   const navBtn = document.querySelector(`.nav-item[data-tab="${tab}"]`);
   if (navBtn) navBtn.classList.add('active');
-
-  currentTab = tab;
   window.scrollTo({ top: 0, behavior: 'smooth' });
-
   if (tab === 'journal') initJournalPage();
 }
 
 /* =====================================================
-   Crypto Price Fetch
+   Crypto
    ===================================================== */
 async function fetchCryptoPrices() {
   try {
     const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum&vs_currencies=usd&include_24hr_change=true');
-    if (!res.ok) throw new Error('API error');
     const data = await res.json();
-
     if (data.bitcoin) {
       document.getElementById('price-btc').textContent = '$' + data.bitcoin.usd.toLocaleString('en-US', {maximumFractionDigits:0});
       const ch = data.bitcoin.usd_24h_change || 0;
@@ -1313,11 +743,7 @@ async function fetchCryptoPrices() {
       chEl.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '%';
       chEl.className = 'm-change ' + (ch > 0 ? 'up' : ch < 0 ? 'down' : 'neutral');
     }
-  } catch (e) {
-    console.warn('Crypto fetch failed', e);
-    document.getElementById('change-btc').textContent = 'خطا در دریافت';
-    document.getElementById('change-eth').textContent = 'خطا در دریافت';
-  }
+  } catch (e) { console.warn(e); }
 }
 
 /* =====================================================
@@ -1332,9 +758,7 @@ function initJournalPage() {
   }
   document.getElementById('journal-welcome').classList.add('hidden');
   document.getElementById('journal-content').classList.remove('hidden');
-
-  const now = new Date();
-  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
   document.getElementById('entry-date').value = now.toISOString().slice(0, 16);
   renderAll();
 }
@@ -1342,44 +766,35 @@ function initJournalPage() {
 document.getElementById('journal-start-btn').addEventListener('click', () => {
   const input = document.getElementById('journal-initial-balance');
   const balance = parseFloat(input.value);
-  if (isNaN(balance) || balance <= 0) {
-    input.style.borderColor = 'var(--loss)';
-    input.focus();
-    return;
-  }
+  if (isNaN(balance) || balance <= 0) { input.style.borderColor = 'var(--loss)'; input.focus(); return; }
   const settings = { initialBalance: balance, currentBalance: balance, firstRun: false, currency: 'USD' };
-  saveSettings(settings);
-  saveTrades([]);
+  saveSettings(settings); saveTrades([]);
   document.getElementById('journal-welcome').classList.add('hidden');
   document.getElementById('journal-content').classList.remove('hidden');
-  const now = new Date();
-  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+  const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
   document.getElementById('entry-date').value = now.toISOString().slice(0, 16);
   renderAll();
 });
 
 /* =====================================================
-   محاسبات
+   Calculations
    ===================================================== */
-function calcStats(customTrades) {
+function calcStats() {
   const settings = getSettings() || { initialBalance: 1000 };
-  const trades = customTrades || getCompleteTrades();
+  const trades = getCompleteTrades();
   const totalPnl = trades.reduce((s, t) => s + Number(t.pnl), 0);
   const currentBalance = settings.initialBalance + totalPnl;
   const wins = trades.filter(t => Number(t.pnl) > 0);
   const losses = trades.filter(t => Number(t.pnl) < 0);
   let winrate = trades.length ? Math.round((wins.length / trades.length) * 100) : 0;
   if (isNaN(winrate)) winrate = 0;
-  return { completeTrades: trades, totalPnl, currentBalance, winrate,
-    initialBalance: settings.initialBalance, completeCount: trades.length, wins, losses };
+  return { completeTrades: trades, totalPnl, currentBalance, winrate, initialBalance: settings.initialBalance, completeCount: trades.length, wins, losses };
 }
 
-function calcProStats(customTrades) {
-  const stats = calcStats(customTrades);
+function calcProStats() {
+  const stats = calcStats();
   const trades = stats.completeTrades;
-  if (!trades.length) {
-    return { profitFactor:0, maxDrawdown:0, avgWin:0, avgLoss:0, bestTrade:0, worstTrade:0, maxWinStreak:0, winsCount:0, lossesCount:0 };
-  }
+  if (!trades.length) return { profitFactor:0, maxDrawdown:0, avgWin:0, avgLoss:0, bestTrade:0, worstTrade:0, maxWinStreak:0, winsCount:0, lossesCount:0 };
   const totalWin = stats.wins.reduce((s, t) => s + Number(t.pnl), 0);
   const totalLoss = Math.abs(stats.losses.reduce((s, t) => s + Number(t.pnl), 0));
   const profitFactor = totalLoss > 0 ? totalWin / totalLoss : (totalWin > 0 ? 999 : 0);
@@ -1388,19 +803,10 @@ function calcProStats(customTrades) {
   const bestTrade = Math.max(...trades.map(t => Number(t.pnl)));
   const worstTrade = Math.min(...trades.map(t => Number(t.pnl)));
   let peak = stats.initialBalance, balance = stats.initialBalance, maxDD = 0;
-  trades.forEach(t => {
-    balance += Number(t.pnl);
-    if (balance > peak) peak = balance;
-    const dd = peak - balance;
-    if (dd > maxDD) maxDD = dd;
-  });
+  trades.forEach(t => { balance += Number(t.pnl); if (balance > peak) peak = balance; const dd = peak - balance; if (dd > maxDD) maxDD = dd; });
   let streak = 0, maxStreak = 0;
-  trades.forEach(t => {
-    if (Number(t.pnl) > 0) { streak++; if (streak > maxStreak) maxStreak = streak; }
-    else streak = 0;
-  });
-  return { profitFactor, maxDrawdown:maxDD, avgWin, avgLoss, bestTrade, worstTrade, maxWinStreak:maxStreak,
-    winsCount:stats.wins.length, lossesCount:stats.losses.length };
+  trades.forEach(t => { if (Number(t.pnl) > 0) { streak++; if (streak > maxStreak) maxStreak = streak; } else streak = 0; });
+  return { profitFactor, maxDrawdown:maxDD, avgWin, avgLoss, bestTrade, worstTrade, maxWinStreak:maxStreak, winsCount:stats.wins.length, lossesCount:stats.losses.length };
 }
 
 /* =====================================================
@@ -1436,33 +842,21 @@ function renderDonut(wins, losses) {
   document.getElementById('donut-losses').textContent = losses;
   const total = wins + losses;
   const cx = 100, cy = 100, r = 70, sw = 28, C = 2 * Math.PI * r;
-  if (total === 0) {
-    svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(212,175,55,0.2)" stroke-width="${sw}"/>
-      <text x="${cx}" y="${cy+6}" text-anchor="middle" fill="#9a9a9a" font-size="14" font-family="sans-serif">داده‌ای نیست</text>`;
-    return;
-  }
+  if (total === 0) { svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(212,175,55,0.2)" stroke-width="${sw}"/><text x="${cx}" y="${cy+6}" text-anchor="middle" fill="#9a9a9a" font-size="14" font-family="sans-serif">داده‌ای نیست</text>`; return; }
   const winRatio = wins / total;
   const winLen = C * winRatio, lossLen = C - winLen;
-  svg.innerHTML = `
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f87171" stroke-width="${sw}" stroke-dasharray="${lossLen} ${C}" transform="rotate(-90 ${cx} ${cy})"/>
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ffdf7e" stroke-width="${sw}" stroke-dasharray="${winLen} ${C}" transform="rotate(-90 ${cx} ${cy})"/>
-    <text x="${cx}" y="${cy-4}" text-anchor="middle" fill="#f5f2ea" font-size="20" font-weight="800" font-family="sans-serif">${Math.round(winRatio*100)}%</text>
-    <text x="${cx}" y="${cy+16}" text-anchor="middle" fill="#9a9a9a" font-size="11" font-family="sans-serif">Win Rate</text>`;
+  svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f87171" stroke-width="${sw}" stroke-dasharray="${lossLen} ${C}" transform="rotate(-90 ${cx} ${cy})"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ffdf7e" stroke-width="${sw}" stroke-dasharray="${winLen} ${C}" transform="rotate(-90 ${cx} ${cy})"/><text x="${cx}" y="${cy-4}" text-anchor="middle" fill="#f5f2ea" font-size="20" font-weight="800" font-family="sans-serif">${Math.round(winRatio*100)}%</text><text x="${cx}" y="${cy+16}" text-anchor="middle" fill="#9a9a9a" font-size="11" font-family="sans-serif">Win Rate</text>`;
 }
 
 function renderTable() {
   const allTrades = getTrades();
   const tbody = document.getElementById('trades-body');
-  if (!allTrades.length) {
-    tbody.innerHTML = '<tr><td colspan="8" class="empty-msg">هنوز معامله‌ای ثبت نشده 📭</td></tr>';
-    return;
-  }
+  if (!allTrades.length) { tbody.innerHTML = '<tr><td colspan="8" class="empty-msg">هنوز معامله‌ای ثبت نشده 📭</td></tr>'; return; }
   const settings = getSettings() || { initialBalance: 1000 };
   const sorted = [...allTrades].reverse();
   let running = settings.initialBalance;
   const balancesMap = {};
   allTrades.forEach(t => { if (isTradeComplete(t)) running += Number(t.pnl); balancesMap[t.id] = running; });
-
   tbody.innerHTML = sorted.map(t => {
     const complete = isTradeComplete(t);
     const pnl = Number(t.pnl);
@@ -1472,87 +866,29 @@ function renderTable() {
     const dirClass = t.direction === 'buy' ? 'badge-buy' : t.direction === 'sell' ? 'badge-sell' : '';
     const dirText = t.direction === 'buy' ? 'Buy' : t.direction === 'sell' ? 'Sell' : '—';
     const bal = balancesMap[t.id] || settings.initialBalance;
-    const incompleteTag = complete ? '' : '<span class="badge badge-incomplete">ناقص</span>';
     const symbolText = t.symbol && t.symbol.trim() ? t.symbol : '—';
     const lotText = (t.lot !== null && t.lot !== undefined && t.lot !== '') ? t.lot : '—';
     const imgCell = t.image ? `<img src="${t.image}" class="thumb" onclick="event.stopPropagation(); openLightbox('${t.image}')" alt="">` : '<span style="color:var(--text-dim)">—</span>';
-    return `<tr class="${complete ? '' : 'incomplete-row'}" onclick="showTradeDetail('${t.id}')" style="cursor:pointer;">
-      <td style="direction:ltr;">${t.date || '—'}</td>
-      <td style="direction:ltr;font-weight:600;">${symbolText} ${incompleteTag}</td>
-      <td>${dirText !== '—' ? `<span class="badge ${dirClass}">${dirText}</span>` : '—'}</td>
-      <td style="direction:ltr;">${lotText}</td>
-      <td class="${pnlClass}">${pnlText}</td>
-      <td style="direction:ltr;">$${bal.toFixed(2)}</td>
-      <td>${imgCell}</td>
-      <td>
-        <button class="action-btn edit" onclick="event.stopPropagation(); openEditModal('${t.id}')">✏️</button>
-        <button class="action-btn delete" onclick="event.stopPropagation(); deleteTrade('${t.id}')">🗑</button>
-      </td>
-    </tr>`;
+    return `<tr class="${complete ? '' : 'incomplete-row'}" onclick="showTradeDetail('${t.id}')" style="cursor:pointer;"><td style="direction:ltr;">${t.date || '—'}</td><td style="direction:ltr;font-weight:600;">${symbolText}</td><td>${dirText !== '—' ? `<span class="badge ${dirClass}">${dirText}</span>` : '—'}</td><td style="direction:ltr;">${lotText}</td><td class="${pnlClass}">${pnlText}</td><td style="direction:ltr;">$${bal.toFixed(2)}</td><td>${imgCell}</td><td><button class="action-btn edit" onclick="event.stopPropagation(); openEditModal('${t.id}')">✏️</button><button class="action-btn delete" onclick="event.stopPropagation(); deleteTrade('${t.id}')">🗑</button></td></tr>`;
   }).join('');
 }
 
-function deleteTrade(id) {
-  if (!confirm('این معامله حذف بشه؟')) return;
-  let trades = getTrades().filter(t => t.id !== id);
-  saveTrades(trades);
-  renderAll();
-}
-
-function buildGrowthSVG(trades, initialBalance, W, H) {
-  W = W || 800; H = H || 280;
-  const pad = { top:20, right:20, bottom:30, left:60 };
-  const cw = W - pad.left - pad.right;
-  const ch = H - pad.top - pad.bottom;
-  const points = [{ balance: initialBalance }];
-  let running = initialBalance;
-  trades.forEach(t => { running += Number(t.pnl); points.push({ balance: running }); });
-  if (points.length === 1) {
-    return `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#9a9a9a" font-size="16">هنوز معامله‌ی کاملی نیست</text>`;
-  }
-  const values = points.map(p => p.balance);
-  const minV = Math.min(...values), maxV = Math.max(...values);
-  const range = maxV - minV || 1;
-  const yMin = minV - range * 0.1, yMax = maxV + range * 0.1;
-  const xStep = cw / (points.length - 1);
-  const toX = i => pad.left + i * xStep;
-  const toY = v => pad.top + ch - ((v - yMin) / (yMax - yMin)) * ch;
-  const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${toX(i)} ${toY(p.balance)}`).join(' ');
-  const areaPath = linePath + ` L ${toX(points.length-1)} ${pad.top+ch} L ${pad.left} ${pad.top+ch} Z`;
-  const isUp = values[values.length-1] >= values[0];
-  const c1 = isUp ? '#ffdf7e' : '#f87171';
-  const c2 = isUp ? '#d4af37' : '#f97316';
-  let grid = '';
-  for (let i = 0; i <= 4; i++) {
-    const y = pad.top + (ch/4)*i;
-    const val = yMax - ((yMax-yMin)/4)*i;
-    grid += `<line x1="${pad.left}" y1="${y}" x2="${W-pad.right}" y2="${y}" stroke="rgba(255,255,255,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
-      <text x="${pad.left-8}" y="${y+4}" text-anchor="end" fill="#9a9a9a" font-size="11">$${val.toFixed(0)}</text>`;
-  }
-  const dots = points.map((p, i) => `<circle cx="${toX(i)}" cy="${toY(p.balance)}" r="4" fill="${c1}" stroke="#050505" stroke-width="2"/>`).join('');
-  const gradId = 'ag' + Math.random().toString(36).slice(2,8);
-  const lineId = 'lg' + Math.random().toString(36).slice(2,8);
-  return `
-    <defs>
-      <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${c1}" stop-opacity="0.4"/>
-        <stop offset="100%" stop-color="${c1}" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="${lineId}" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="${c1}"/>
-        <stop offset="100%" stop-color="${c2}"/>
-      </linearGradient>
-    </defs>
-    ${grid}
-    <path d="${areaPath}" fill="url(#${gradId})"/>
-    <path d="${linePath}" fill="none" stroke="url(#${lineId})" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    ${dots}`;
-}
+function deleteTrade(id) { if (!confirm('این معامله حذف بشه؟')) return; let trades = getTrades().filter(t => t.id !== id); saveTrades(trades); renderAll(); }
 
 function renderChart() {
-  const s = calcStats();
+  const trades = getCompleteTrades();
+  const settings = getSettings() || { initialBalance: 1000 };
   const svg = document.getElementById('growth-chart');
-  svg.innerHTML = buildGrowthSVG(s.completeTrades, s.initialBalance, 800, 280);
+  if (!svg) return;
+  if (!trades.length) { svg.innerHTML = `<text x="400" y="140" text-anchor="middle" fill="var(--text-dim)" font-size="14">هنوز معامله‌ای نیست</text>`; return; }
+  let running = settings.initialBalance;
+  const points = [running];
+  trades.forEach(t => { running += Number(t.pnl); points.push(running); });
+  const minV = Math.min(...points), maxV = Math.max(...points);
+  const range = maxV - minV || 1;
+  const pathD = points.map((p, i) => { const x = (i / (points.length - 1)) * 800; const y = 280 - ((p - minV) / range) * 240 - 20; return `${i === 0 ? 'M' : 'L'} ${x} ${y}`; }).join(' ');
+  const areaD = pathD + ` L 800 280 L 0 280 Z`;
+  svg.innerHTML = `<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d4af37" stop-opacity="0.3"/><stop offset="100%" stop-color="#d4af37" stop-opacity="0"/></linearGradient></defs><path d="${areaD}" fill="url(#areaGrad)"/><path d="${pathD}" fill="none" stroke="#ffdf7e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
 }
 
 function renderBarsChart() {
@@ -1560,164 +896,102 @@ function renderBarsChart() {
   if (!container) return;
   const trades = getCompleteTrades();
   const days = [];
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date();
-    d.setDate(d.getDate() - i);
-    const dateStr = d.toISOString().split('T')[0];
-    const dayLabel = ['ی','د','س','چ','پ','ج','ش'][d.getDay()];
-    const dayPnl = trades.filter(t => t.date === dateStr).reduce((s,t) => s + Number(t.pnl), 0);
-    days.push({ label:dayLabel, pnl:dayPnl });
-  }
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const dateStr = d.toISOString().split('T')[0]; const dayLabel = ['ی','د','س','چ','پ','ج','ش'][d.getDay()]; const dayPnl = trades.filter(t => t.date === dateStr).reduce((s,t) => s + Number(t.pnl), 0); days.push({ label:dayLabel, pnl:dayPnl }); }
   const maxAbs = Math.max(...days.map(d => Math.abs(d.pnl)), 1);
-  container.innerHTML = days.map(d => {
-    const h = d.pnl === 0 ? 4 : Math.max(8, (Math.abs(d.pnl)/maxAbs)*130);
-    const cls = d.pnl > 0 ? 'profit' : d.pnl < 0 ? 'loss' : 'neutral';
-    const vText = d.pnl === 0 ? '—' : (d.pnl > 0 ? '+' : '') + '$' + d.pnl.toFixed(0);
-    const vColor = d.pnl > 0 ? 'var(--profit)' : d.pnl < 0 ? 'var(--loss)' : 'var(--text-dim)';
-    return `<div class="bar-item">
-      <div class="bar-value" style="color:${vColor};">${vText}</div>
-      <div class="bar ${cls}" style="height:${h}px;"></div>
-      <div class="bar-label">${d.label}</div>
-    </div>`;
-  }).join('');
+  container.innerHTML = days.map(d => { const h = d.pnl === 0 ? 4 : Math.max(8, (Math.abs(d.pnl)/maxAbs)*130); const cls = d.pnl > 0 ? 'profit' : d.pnl < 0 ? 'loss' : 'neutral'; const vText = d.pnl === 0 ? '—' : (d.pnl > 0 ? '+' : '') + '$' + d.pnl.toFixed(0); const vColor = d.pnl > 0 ? 'var(--profit)' : d.pnl < 0 ? 'var(--loss)' : 'var(--text-dim)'; return `<div class="bar-item"><div class="bar-value" style="color:${vColor};">${vText}</div><div class="bar ${cls}" style="height:${h}px;"></div><div class="bar-label">${d.label}</div></div>`; }).join('');
 }
 
-/* =====================================================
-   Heatmap سالانه جدید (شبیه عکس)
-   ===================================================== */
 function renderYearlyHeatmap() {
   const container = document.getElementById('yearly-heatmap');
   if (!container) return;
-
   const trades = getCompleteTrades();
   const currentYear = new Date().getFullYear();
   const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const monthNamesFa = ['ژانویه','فوریه','مارس','آپریل','می','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
-  
   let html = '';
-
   for (let m = 0; m < 12; m++) {
     const daysInMonth = new Date(currentYear, m + 1, 0).getDate();
-    const monthTrades = trades.filter(t => {
-      if (!t.date) return false;
-      const [y, mm] = t.date.split('-').map(Number);
-      return y === currentYear && mm === m + 1;
-    });
-
+    const monthTrades = trades.filter(t => { if (!t.date) return false; const [y, mm] = t.date.split('-').map(Number); return y === currentYear && mm === m + 1; });
     const monthPnl = monthTrades.reduce((s, t) => s + Number(t.pnl), 0);
     const monthPnlText = monthPnl === 0 ? '' : (monthPnl > 0 ? '+' : '') + '$' + monthPnl.toFixed(0);
     const pnlColor = monthPnl > 0 ? 'var(--profit)' : monthPnl < 0 ? 'var(--loss)' : 'var(--text-dim)';
-
     let daysHtml = '';
     for (let d = 1; d <= daysInMonth; d++) {
       const dateStr = `${currentYear}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
       const dayTrades = trades.filter(t => t.date === dateStr);
       const dayPnl = dayTrades.reduce((s, t) => s + Number(t.pnl), 0);
-      
       let cls = 'heatmap-day-box';
-      let title = `${monthNamesFa[m]} ${d}`;
-      
-      if (dayTrades.length > 0) {
-        // محاسبه شدت رنگ بر اساس PnL نسبت به میانگین
-        const absPnl = Math.abs(dayPnl);
-        if (dayPnl > 0) {
-          cls += absPnl > 100 ? ' win-3' : absPnl > 30 ? ' win-2' : ' win-1';
-          title += ` | +$${dayPnl.toFixed(0)}`;
-        } else if (dayPnl < 0) {
-          cls += absPnl > 100 ? ' loss-3' : absPnl > 30 ? ' loss-2' : ' loss-1';
-          title += ` | -$${Math.abs(dayPnl).toFixed(0)}`;
-        }
-      }
-
-      daysHtml += `<div class="${cls}" title="${title}" onclick="openDailyTrades('${dateStr}')">${d}</div>`;
+      if (dayTrades.length > 0) { const absPnl = Math.abs(dayPnl); if (dayPnl > 0) cls += absPnl > 100 ? ' win-3' : absPnl > 30 ? ' win-2' : ' win-1'; else if (dayPnl < 0) cls += absPnl > 100 ? ' loss-3' : absPnl > 30 ? ' loss-2' : ' loss-1'; }
+      daysHtml += `<div class="${cls}" onclick="openDailyTrades('${dateStr}')">${d}</div>`;
     }
-
-    html += `
-      <div class="heatmap-month-card">
-        <div class="heatmap-month-header">
-          <div class="heatmap-month-name">${monthNames[m]}</div>
-          <div class="heatmap-month-value" style="color:${pnlColor};">${monthPnlText}</div>
-        </div>
-        <div class="heatmap-days-grid">
-          ${daysHtml}
-        </div>
-      </div>
-    `;
+    html += `<div class="heatmap-month-card"><div class="heatmap-month-header"><div class="heatmap-month-name">${monthNames[m]}</div><div class="heatmap-month-value" style="color:${pnlColor};">${monthPnlText}</div></div><div class="heatmap-days-grid">${daysHtml}</div></div>`;
   }
-
   container.innerHTML = html;
 }
 
-/* =====================================================
-   مودال معاملات روزانه
-   ===================================================== */
-function openDailyTrades(dateStr) {
-  const trades = getCompleteTrades().filter(t => t.date === dateStr);
-  const modal = document.getElementById('daily-trades-modal');
-  const title = document.getElementById('daily-trades-title');
-  const list = document.getElementById('daily-trades-list');
-
-  const [y, m, d] = dateStr.split('-');
-  title.textContent = `📅 معاملات ${d}/${m}/${y}`;
-
-  if (!trades.length) {
-    list.innerHTML = '<div class="empty-msg">در این روز معامله‌ای ثبت نشده است 📭</div>';
-  } else {
-    list.innerHTML = trades.map(t => {
-      const pnl = Number(t.pnl);
-      const isProfit = pnl >= 0;
-      const dirText = t.direction === 'buy' ? 'BUY 🟢' : t.direction === 'sell' ? 'SELL 🔴' : '—';
-      return `
-        <div class="daily-trade-card" onclick="showTradeDetail('${t.id}')" style="cursor:pointer;">
-          <div class="daily-trade-header">
-            <div class="daily-trade-symbol">${t.symbol || '—'}</div>
-            <div class="daily-trade-pnl ${isProfit ? 'profit' : 'loss'}">${isProfit ? '+' : ''}$${pnl.toFixed(2)}</div>
-          </div>
-          <div style="display:flex; gap:8px; font-size:0.75rem; color:var(--text-dim); direction:rtl;">
-            <span>${dirText}</span>
-            <span>|</span>
-            <span>لاتیج: ${t.lot || '—'}</span>
-          </div>
-          ${t.image ? `<img src="${t.image}" class="daily-trade-img" onclick="event.stopPropagation(); openLightbox('${t.image}')" alt="">` : ''}
-        </div>
-      `;
-    }).join('');
+function renderCalendar() {
+  const title = document.getElementById('calendar-title');
+  const grid = document.getElementById('calendar-grid');
+  if (!title || !grid) return;
+  const mn = ['ژانویه','فوریه','مارس','آپریل','می','ژوئن','ژوئیه','اوت','سپتامبر','اکتبر','نوامبر','دسامبر'];
+  title.textContent = mn[calendarMonth] + ' ' + calendarYear;
+  const dim = new Date(calendarYear, calendarMonth+1, 0).getDate();
+  const fd = new Date(calendarYear, calendarMonth, 1).getDay();
+  const today = new Date();
+  const todayStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  const trades = getCompleteTrades();
+  const dayPnl = {};
+  trades.forEach(t => { if (!t.date) return; const [y, m, d] = t.date.split('-').map(Number); if (y === calendarYear && m === calendarMonth+1) dayPnl[d] = (dayPnl[d] || 0) + Number(t.pnl); });
+  const wd = ['ش','ی','د','س','چ','پ','ج'];
+  let html = wd.map(d => `<div class="calendar-day-header">${d}</div>`).join('');
+  for (let i = 0; i < fd; i++) html += '<div class="calendar-day empty"></div>';
+  for (let d = 1; d <= dim; d++) {
+    const dateStr = `${calendarYear}-${String(calendarMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const pnl = dayPnl[d] || 0;
+    let cls = 'calendar-day';
+    if (dateStr === todayStr) cls += ' today';
+    if (pnl > 0) cls += ' profit-day'; else if (pnl < 0) cls += ' loss-day';
+    const pt = pnl !== 0 ? `<div class="day-pnl" style="color:${pnl>0?'var(--profit)':'var(--loss)'}">${pnl>0?'+':''}$${Math.abs(pnl).toFixed(0)}</div>` : '';
+    html += `<div class="${cls}"><div class="day-num">${d}</div>${pt}</div>`;
   }
+  grid.innerHTML = html;
+}
 
-  modal.classList.remove('hidden');
+function renderBadges() {
+  const c = document.getElementById('badges-grid');
+  if (!c) return;
+  const s = calcStats();
+  const p = calcProStats();
+  const badges = [
+    { e:'🎯', n:'اولین معامله', d:'اولین معامله', u:s.completeCount>=1 },
+    { e:'🔥', n:'۵ معامله', d:'۵ معامله کامل', u:s.completeCount>=5 },
+    { e:'💪', n:'۱۰ معامله', d:'۱۰ معامله کامل', u:s.completeCount>=10 },
+    { e:'🏆', n:'۲۵ معامله', d:'۲۵ معامله کامل', u:s.completeCount>=25 },
+    { e:'👑', n:'۵۰ معامله', d:'۵۰ معامله کامل', u:s.completeCount>=50 },
+    { e:'📈', n:'سودده', d:'سود کلی مثبت', u:s.totalPnl>0 },
+    { e:'🎖', n:'Win Rate 50%+', d:'نرخ برد بالای ۵۰٪', u:s.winrate>=50 && s.completeCount>0 },
+    { e:'⭐', n:'Win Rate 70%+', d:'نرخ برد بالای ۷۰٪', u:s.winrate>=70 && s.completeCount>0 },
+    { e:'🚀', n:'استریک ۳', d:'۳ برد پشت‌سرهم', u:p.maxWinStreak>=3 },
+    { e:'🌟', n:'استریک ۵', d:'۵ برد پشت‌سرهم', u:p.maxWinStreak>=5 }
+  ];
+  c.innerHTML = badges.map(b => `<div class="badge-item ${b.u ? 'unlocked' : 'locked'}"><span class="badge-emoji">${b.e}</span><div class="badge-name">${b.n}</div><div class="badge-desc">${b.d}</div></div>`).join('');
+}
+
+function renderAll() {
+  renderStats();
+  renderTable();
+  renderChart();
+  renderBarsChart();
+  renderYearlyHeatmap();
+  renderCalendar();
+  renderBadges();
 }
 
 /* =====================================================
-   فرم ثبت معامله
+   Form Submit
    ===================================================== */
 let currentImages = [];
-
 document.getElementById('drop-zone').addEventListener('click', () => document.getElementById('position-image').click());
-document.getElementById('position-image').addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const r = new FileReader();
-  r.onload = (ev) => { currentImages = [ev.target.result]; renderImagePreview(); };
-  r.readAsDataURL(file);
-});
-document.getElementById('drop-zone').addEventListener('dragover', (e) => {
-  e.preventDefault();
-  document.getElementById('drop-zone').classList.add('dragover');
-});
-document.getElementById('drop-zone').addEventListener('dragleave', () => document.getElementById('drop-zone').classList.remove('dragover'));
-document.getElementById('drop-zone').addEventListener('drop', (e) => {
-  e.preventDefault();
-  document.getElementById('drop-zone').classList.remove('dragover');
-  const file = e.dataTransfer.files[0];
-  if (file && file.type.startsWith('image/')) {
-    const r = new FileReader();
-    r.onload = (ev) => { currentImages = [ev.target.result]; renderImagePreview(); };
-    r.readAsDataURL(file);
-  }
-});
-function renderImagePreview() {
-  document.getElementById('image-preview').innerHTML = currentImages.map(src => `<img src="${src}" alt="">`).join('');
-}
+document.getElementById('position-image').addEventListener('change', (e) => { const file = e.target.files[0]; if (!file) return; const r = new FileReader(); r.onload = (ev) => { currentImages = [ev.target.result]; document.getElementById('image-preview').innerHTML = `<img src="${ev.target.result}" alt="" style="width:70px;height:70px;border-radius:8px;">`; }; r.readAsDataURL(file); });
 
 document.getElementById('trade-form').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -1732,33 +1006,16 @@ document.getElementById('trade-form').addEventListener('submit', (e) => {
   const note = document.getElementById('note').value.trim();
   if (!symbol) { alert('نماد رو وارد کن'); return; }
   const dateStr = entryDate ? entryDate.split('T')[0] : new Date().toISOString().split('T')[0];
-  const trade = {
-    id: Date.now().toString(),
-    symbol, direction,
-    entryDate: entryDate || '', exitDate: exitDate || '',
-    date: dateStr, lot: lot || '',
-    pnl: pnl !== '' ? Number(pnl) : '',
-    entryReason, exitReason, note,
-    image: currentImages[0] || ''
-  };
-  const trades = getTrades();
-  trades.push(trade);
-  saveTrades(trades);
-  document.getElementById('trade-form').reset();
-  currentImages = [];
-  renderImagePreview();
-  const now = new Date();
-  now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
-  document.getElementById('entry-date').value = now.toISOString().slice(0, 16);
+  const trade = { id: Date.now().toString(), symbol, direction, entryDate: entryDate || '', exitDate: exitDate || '', date: dateStr, lot: lot || '', pnl: pnl !== '' ? Number(pnl) : '', entryReason, exitReason, note, image: currentImages[0] || '' };
+  const trades = getTrades(); trades.push(trade); saveTrades(trades);
+  document.getElementById('trade-form').reset(); currentImages = []; document.getElementById('image-preview').innerHTML = '';
+  const now = new Date(); now.setMinutes(now.getMinutes() - now.getTimezoneOffset()); document.getElementById('entry-date').value = now.toISOString().slice(0, 16);
   renderAll();
-  document.getElementById('symbol').focus();
 });
 
 /* =====================================================
-   جزئیات
+   Details
    ===================================================== */
-let currentDetailTradeId = null;
-
 function showTradeDetail(id) {
   document.getElementById('daily-trades-modal').classList.add('hidden');
   const t = getTrades().find(x => x.id === id);
@@ -1779,31 +1036,38 @@ function showTradeDetail(id) {
     ['دلیل خروج', t.exitReason || '—', true],
     ['یادداشت', t.note || '—', true]
   ];
-  let html = rows.map(r => `<div class="detail-row">
-    <span class="detail-label">${r[0]}</span>
-    <span class="detail-value ${r[2] === true ? 'rtl-text' : ''} ${r[2] === 'profit' || r[2] === 'loss' ? r[2] : ''}">${r[1]}</span>
-  </div>`).join('');
+  let html = rows.map(r => `<div class="detail-row"><span class="detail-label">${r[0]}</span><span class="detail-value ${r[2] === true ? 'rtl-text' : ''} ${r[2] === 'profit' || r[2] === 'loss' ? r[2] : ''}">${r[1]}</span></div>`).join('');
   if (t.image) html += `<div style="margin-top:14px;"><img src="${t.image}" style="width:100%;border-radius:12px;cursor:pointer;" onclick="openLightbox('${t.image}')" alt=""></div>`;
-  if (!complete) html += `<div style="margin-top:12px;padding:10px;background:rgba(245,158,11,0.1);border:1px solid var(--warning);border-radius:10px;font-size:0.8rem;color:var(--warning);">⚠️ این معامله ناقصه</div>`;
   document.getElementById('detail-content').innerHTML = html;
   document.getElementById('trade-detail-modal').classList.remove('hidden');
+  document.getElementById('edit-trade-btn').onclick = () => { document.getElementById('trade-detail-modal').classList.add('hidden'); openEditModal(id); };
 }
 
-document.getElementById('close-detail-btn').addEventListener('click', () => document.getElementById('trade-detail-modal').classList.add('hidden'));
-document.getElementById('trade-detail-modal').addEventListener('click', (e) => {
-  if (e.target.id === 'trade-detail-modal') e.currentTarget.classList.add('hidden');
-});
+function openDailyTrades(dateStr) {
+  const trades = getCompleteTrades().filter(t => t.date === dateStr);
+  const modal = document.getElementById('daily-trades-modal');
+  const title = document.getElementById('daily-trades-title');
+  const list = document.getElementById('daily-trades-list');
+  const [y, m, d] = dateStr.split('-');
+  title.textContent = `📅 معاملات ${d}/${m}/${y}`;
+  if (!trades.length) { list.innerHTML = '<div class="empty-msg">در این روز معامله‌ای ثبت نشده است 📭</div>'; }
+  else {
+    list.innerHTML = trades.map(t => {
+      const pnl = Number(t.pnl); const isProfit = pnl >= 0;
+      const dirText = t.direction === 'buy' ? 'BUY 🟢' : t.direction === 'sell' ? 'SELL 🔴' : '—';
+      return `<div class="daily-trade-card" onclick="showTradeDetail('${t.id}')" style="cursor:pointer;"><div class="daily-trade-header"><div class="daily-trade-symbol">${t.symbol || '—'}</div><div class="daily-trade-pnl ${isProfit ? 'profit' : 'loss'}">${isProfit ? '+' : ''}$${pnl.toFixed(2)}</div></div><div style="display:flex; gap:8px; font-size:0.75rem; color:var(--text-dim); direction:rtl;"><span>${dirText}</span><span>|</span><span>لاتیج: ${t.lot || '—'}</span></div>${t.image ? `<img src="${t.image}" class="daily-trade-img" onclick="event.stopPropagation(); openLightbox('${t.image}')" alt="">` : ''}</div>`;
+    }).join('');
+  }
+  modal.classList.remove('hidden');
+}
 
-/* =====================================================
-   ویرایش
-   ===================================================== */
+let currentDetailTradeId = null;
 let editImageData = '';
 
 function openEditModal(id) {
   const t = getTrades().find(x => x.id === id);
   if (!t) return;
   currentDetailTradeId = id;
-  document.getElementById('trade-detail-modal').classList.add('hidden');
   document.getElementById('edit-symbol').value = t.symbol || '';
   document.getElementById('edit-direction').value = t.direction || '';
   document.getElementById('edit-entry-date').value = t.entryDate || '';
@@ -1814,27 +1078,8 @@ function openEditModal(id) {
   document.getElementById('edit-exit-reason').value = t.exitReason || '';
   document.getElementById('edit-note').value = t.note || '';
   editImageData = t.image || '';
-  updateEditImagePreview();
   document.getElementById('edit-modal').classList.remove('hidden');
 }
-
-function updateEditImagePreview() {
-  const prev = document.getElementById('edit-image-preview');
-  const btn = document.getElementById('remove-image-btn');
-  if (editImageData) { prev.innerHTML = `<img src="${editImageData}" alt="">`; btn.style.display = 'block'; }
-  else { prev.innerHTML = ''; btn.style.display = 'none'; }
-}
-
-document.getElementById('edit-trade-btn').addEventListener('click', () => { if (currentDetailTradeId) openEditModal(currentDetailTradeId); });
-document.getElementById('edit-drop-zone').addEventListener('click', () => document.getElementById('edit-image').click());
-document.getElementById('edit-image').addEventListener('change', (e) => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const r = new FileReader();
-  r.onload = (ev) => { editImageData = ev.target.result; updateEditImagePreview(); };
-  r.readAsDataURL(file);
-});
-document.getElementById('remove-image-btn').addEventListener('click', () => { editImageData = ''; updateEditImagePreview(); });
 
 document.getElementById('save-edit-btn').addEventListener('click', () => {
   if (!currentDetailTradeId) return;
@@ -1843,314 +1088,80 @@ document.getElementById('save-edit-btn').addEventListener('click', () => {
   if (idx === -1) return;
   const entryDate = document.getElementById('edit-entry-date').value;
   const dateStr = entryDate ? entryDate.split('T')[0] : trades[idx].date;
-  trades[idx] = {
-    ...trades[idx],
-    symbol: document.getElementById('edit-symbol').value.trim(),
-    direction: document.getElementById('edit-direction').value,
-    entryDate, exitDate: document.getElementById('edit-exit-date').value,
-    date: dateStr,
-    lot: document.getElementById('edit-lot').value,
-    pnl: document.getElementById('edit-pnl').value !== '' ? Number(document.getElementById('edit-pnl').value) : '',
-    entryReason: document.getElementById('edit-entry-reason').value.trim(),
-    exitReason: document.getElementById('edit-exit-reason').value.trim(),
-    note: document.getElementById('edit-note').value.trim(),
-    image: editImageData
-  };
+  trades[idx] = { ...trades[idx], symbol: document.getElementById('edit-symbol').value.trim(), direction: document.getElementById('edit-direction').value, entryDate, exitDate: document.getElementById('edit-exit-date').value, date: dateStr, lot: document.getElementById('edit-lot').value, pnl: document.getElementById('edit-pnl').value !== '' ? Number(document.getElementById('edit-pnl').value) : '', entryReason: document.getElementById('edit-entry-reason').value.trim(), exitReason: document.getElementById('edit-exit-reason').value.trim(), note: document.getElementById('edit-note').value.trim(), image: editImageData };
   saveTrades(trades);
   document.getElementById('edit-modal').classList.add('hidden');
   renderAll();
 });
 document.getElementById('cancel-edit-btn').addEventListener('click', () => document.getElementById('edit-modal').classList.add('hidden'));
 
-/* =====================================================
-   Lightbox
-   ===================================================== */
-function openLightbox(src) {
-  document.getElementById('lightbox-img').src = src;
-  document.getElementById('lightbox').classList.remove('hidden');
-}
+function openLightbox(src) { document.getElementById('lightbox-img').src = src; document.getElementById('lightbox').classList.remove('hidden'); }
 document.getElementById('lightbox').addEventListener('click', () => document.getElementById('lightbox').classList.add('hidden'));
+document.getElementById('close-detail-btn').addEventListener('click', () => document.getElementById('trade-detail-modal').classList.add('hidden'));
+
+/* =====================================================
+   Settings
+   ===================================================== */
+document.getElementById('close-modal-btn').addEventListener('click', () => document.getElementById('settings-modal').classList.add('hidden'));
+document.getElementById('save-balance-btn').addEventListener('click', () => { const val = parseFloat(document.getElementById('settings-balance').value); if (isNaN(val) || val < 0) { alert('عدد معتبر وارد کن'); return; } const settings = getSettings() || {}; settings.initialBalance = val; saveSettings(settings); document.getElementById('settings-modal').classList.add('hidden'); renderAll(); });
+document.getElementById('reset-btn').addEventListener('click', () => { if (!confirm('همه داده‌ها پاک بشه؟')) return; localStorage.removeItem(STORAGE_KEY_SETTINGS); localStorage.removeItem(STORAGE_KEY_TRADES); location.reload(); });
+document.getElementById('settings-modal').addEventListener('click', (e) => { if (e.target.id === 'settings-modal') e.currentTarget.classList.add('hidden'); });
 
 /* =====================================================
    PDF Generator
    ===================================================== */
-let shareRange = 'all';
-
 document.getElementById('share-btn').addEventListener('click', () => document.getElementById('share-modal').classList.remove('hidden'));
 document.getElementById('close-share-btn').addEventListener('click', () => document.getElementById('share-modal').classList.add('hidden'));
-document.getElementById('share-modal').addEventListener('click', (e) => {
-  if (e.target.id === 'share-modal') e.currentTarget.classList.add('hidden');
-});
-
-document.querySelectorAll('.range-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    shareRange = btn.dataset.range;
-    document.getElementById('custom-range').classList.toggle('hidden', shareRange !== 'custom');
-  });
-});
-
 document.getElementById('generate-share-btn').addEventListener('click', async () => {
-  const from = document.getElementById('share-from').value;
-  const to = document.getElementById('share-to').value;
-  let trades = getCompleteTrades();
-  let rangeLabel = 'کل تایم';
-  if (shareRange === 'custom') {
-    if (from) trades = trades.filter(t => t.date >= from);
-    if (to) trades = trades.filter(t => t.date <= to);
-    rangeLabel = (from || 'ابتدا') + ' → ' + (to || 'اکنون');
-  }
+  const trades = getCompleteTrades();
   if (!trades.length) { alert('در این بازه معامله‌ای نیست'); return; }
   document.getElementById('share-modal').classList.add('hidden');
-  await generatePDF(trades, rangeLabel);
+  await generatePDF(trades, 'کل تایم');
 });
 
 async function generatePDF(trades, rangeLabel) {
-  const settings = getSettings() || { initialBalance: 1000 };
-  const initialBalance = settings.initialBalance || 1000;
-  const stats = calcStats(trades);
-  const proStats = calcProStats(trades);
-  const html = buildPDFHTML(trades, rangeLabel, initialBalance, stats, proStats);
-  const renderArea = document.getElementById('pdf-render-area');
-  renderArea.innerHTML = html;
-
   const loadingEl = document.createElement('div');
   loadingEl.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;color:#f5d76e;font-size:1rem;font-weight:700;';
   loadingEl.textContent = '⏳ در حال ساخت PDF...';
   document.body.appendChild(loadingEl);
   await new Promise(r => setTimeout(r, 300));
-
+  
   try {
-    const pages = renderArea.querySelectorAll('.pdf-page');
-    const { jsPDF } = window.jspdf;
-    const pdf = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4' });
-    const pw = pdf.internal.pageSize.getWidth();
-    const ph = pdf.internal.pageSize.getHeight();
+    const html = `
+      <div style="width:794px; padding:40px; background:#0a0a0a; color:#fff; font-family:sans-serif; direction:rtl;">
+        <div style="text-align:center; border-bottom:2px solid #d4af37; padding-bottom:20px; margin-bottom:30px;">
+          <h1 style="color:#d4af37; margin:0; font-size:36px;">DJT JOURNAL</h1>
+          <p style="color:#999; margin-top:10px;">گزارش عملکرد معاملاتی - ${rangeLabel}</p>
+        </div>
+        <div style="text-align:center; color:#666; font-size:12px; margin-top:40px;">تولید شده توسط DJT Journal</div>
+      </div>
+    `;
+    document.getElementById('pdf-render-area').innerHTML = html;
 
-    for (let i = 0; i < pages.length; i++) {
-      const canvas = await html2canvas(pages[i], { backgroundColor: '#050505', scale: 2, useCORS: true, logging: false });
-      const imgData = canvas.toDataURL('image/jpeg', 0.92);
-      const imgW = pw;
-      const imgH = (canvas.height * pw) / canvas.width;
-      if (i > 0) pdf.addPage();
-      pdf.addImage(imgData, 'JPEG', 0, 0, imgW, Math.min(imgH, ph));
+    const element = document.getElementById('pdf-render-area').firstElementChild;
+    const canvas = await html2canvas(element, { scale: 2, backgroundColor: '#0a0a0a' });
+    const imgData = canvas.toDataURL('image/jpeg', 0.95);
+    
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+    pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+    
+    if (tg && tg.downloadFile) {
+      const blob = pdf.output('blob');
+      const reader = new FileReader();
+      reader.onload = function() {
+        tg.downloadFile({ url: reader.result, file_name: 'DJT-Journal.pdf' });
+      };
+      reader.readAsDataURL(blob);
+    } else {
+      pdf.save('DJT-Journal.pdf');
     }
-    pdf.save(`DJT-Journal-${Date.now()}.pdf`);
   } catch (err) {
     console.error(err);
     alert('خطا در ساخت PDF: ' + err.message);
-  } finally {
-    loadingEl.remove();
-    renderArea.innerHTML = '';
   }
-}
-
-function buildPDFHTML(trades, rangeLabel, initialBalance, stats, proStats) {
-  const totalPnl = trades.reduce((s, t) => s + Number(t.pnl), 0);
-  const wins = trades.filter(t => Number(t.pnl) > 0).length;
-  const losses = trades.filter(t => Number(t.pnl) < 0).length;
-  const winrate = trades.length ? Math.round((wins / trades.length) * 100) : 0;
-  const growthSVG = buildGrowthSVG(trades, initialBalance, 700, 250);
-  const donutSVG = buildDonutSVG(wins, losses);
-
-  const tradesPerPage = 6;
-  const tradeChunks = [];
-  for (let i = 0; i < trades.length; i += tradesPerPage) tradeChunks.push(trades.slice(i, i + tradesPerPage));
-
-  let tradesPagesHTML = tradeChunks.map((chunk, pageIdx) => `
-    <div class="pdf-page" style="page-break-after:always;">
-      <div style="padding:40px 40px 20px;background:linear-gradient(135deg,#0a0a0a 0%,#141008 50%,#0a0a0a 100%);min-height:1123px;position:relative;overflow:hidden;">
-        <div style="position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.15),transparent 70%);"></div>
-        <div style="position:relative;z-index:1;">
-          <div style="text-align:center;margin-bottom:24px;">
-            <div style="font-size:2rem;font-weight:900;letter-spacing:6px;background:linear-gradient(135deg,#d4af37,#ffdf7e,#d4af37);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;direction:ltr;">DJT</div>
-            <div style="color:#d4af37;font-size:0.75rem;letter-spacing:8px;margin-top:4px;direction:ltr;">JOURNAL</div>
-            <div style="height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent);margin:14px auto;width:60%;"></div>
-            <div style="color:#9a9a9a;font-size:0.8rem;">صفحه ${pageIdx + 1} از ${tradeChunks.length} — لیست معاملات</div>
-          </div>
-          ${chunk.map(t => {
-            const pnl = Number(t.pnl);
-            const isProfit = pnl >= 0;
-            const dirText = t.direction === 'buy' ? 'BUY' : t.direction === 'sell' ? 'SELL' : '—';
-            const dirColor = t.direction === 'buy' ? '#4ade80' : t.direction === 'sell' ? '#f87171' : '#9a9a9a';
-            return `
-              <div style="background:linear-gradient(135deg,rgba(255,255,255,0.04),rgba(212,175,55,0.02));border:1px solid rgba(212,175,55,0.25);border-radius:14px;padding:14px;margin-bottom:12px;display:flex;gap:14px;">
-                ${t.image ? `<div style="width:110px;height:110px;border-radius:10px;overflow:hidden;border:2px solid #d4af37;flex-shrink:0;"><img src="${t.image}" style="width:100%;height:100%;object-fit:cover;"/></div>` : ''}
-                <div style="flex:1;color:#f5f2ea;font-size:0.8rem;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                    <div style="font-size:1.05rem;font-weight:800;color:#ffdf7e;direction:ltr;">${t.symbol || '—'}</div>
-                    <div style="font-size:0.7rem;color:${dirColor};font-weight:700;padding:3px 10px;border:1px solid ${dirColor};border-radius:6px;direction:ltr;">${dirText}</div>
-                  </div>
-                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;font-size:0.72rem;">
-                    <div><span style="color:#9a9a9a;">تاریخ: </span><span style="direction:ltr;">${t.date || '—'}</span></div>
-                    <div><span style="color:#9a9a9a;">لاتیج: </span><span style="direction:ltr;">${t.lot || '—'}</span></div>
-                    <div><span style="color:#9a9a9a;">ورود: </span><span style="direction:ltr;">${t.entryDate ? t.entryDate.replace('T',' ').slice(0,16) : '—'}</span></div>
-                    <div><span style="color:#9a9a9a;">خروج: </span><span style="direction:ltr;">${t.exitDate ? t.exitDate.replace('T',' ').slice(0,16) : '—'}</span></div>
-                  </div>
-                  <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,0.3);padding:8px 10px;border-radius:8px;border:1px solid ${isProfit ? 'rgba(74,222,128,0.3)' : 'rgba(248,113,113,0.3)'};">
-                    <span style="color:#9a9a9a;font-size:0.7rem;">سود / ضرر</span>
-                    <span style="color:${isProfit ? '#4ade80' : '#f87171'};font-weight:800;font-size:0.95rem;direction:ltr;">${isProfit ? '+' : ''}$${pnl.toFixed(2)}</span>
-                  </div>
-                  ${t.entryReason ? `<div style="margin-top:6px;font-size:0.7rem;"><span style="color:#9a9a9a;">دلیل ورود: </span>${t.entryReason}</div>` : ''}
-                  ${t.exitReason ? `<div style="margin-top:4px;font-size:0.7rem;"><span style="color:#9a9a9a;">دلیل خروج: </span>${t.exitReason}</div>` : ''}
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-        <div style="position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#d4af37;font-size:0.7rem;letter-spacing:3px;direction:ltr;">DJT JOURNAL — PAGE ${pageIdx + 1}</div>
-      </div>
-    </div>
-  `).join('');
-
-  return `
-    <div class="pdf-page">
-      <div style="width:794px;height:1123px;background:linear-gradient(135deg,#050505 0%,#0a0a0a 50%,#050505 100%);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px;">
-        <div style="position:absolute;top:-150px;right:-150px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.2),transparent 70%);"></div>
-        <div style="position:absolute;bottom:-150px;left:-150px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.12),transparent 70%);"></div>
-        <div style="position:relative;z-index:1;text-align:center;">
-          <div style="width:180px;height:180px;margin:0 auto 30px;border-radius:50%;background:radial-gradient(circle,#1a1408,#050505);border:3px solid #d4af37;display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(212,175,55,0.5);">
-            <div style="font-size:3.5rem;font-weight:900;color:#fff;direction:ltr;letter-spacing:2px;">DJT</div>
-          </div>
-          <div style="font-size:3rem;font-weight:900;letter-spacing:12px;background:linear-gradient(135deg,#d4af37,#ffdf7e,#d4af37);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;direction:ltr;margin-bottom:10px;">DJT</div>
-          <div style="color:#d4af37;font-size:1rem;letter-spacing:14px;direction:ltr;margin-bottom:40px;">JOURNAL</div>
-          <div style="height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent);margin:0 auto 40px;width:80%;"></div>
-          <div style="color:#f5f2ea;font-size:1.3rem;font-weight:800;margin-bottom:12px;">گزارش عملکرد معاملاتی</div>
-          <div style="color:#9a9a9a;font-size:0.95rem;margin-bottom:30px;">بازه: ${rangeLabel}</div>
-          <div style="display:inline-block;padding:14px 30px;background:rgba(212,175,55,0.1);border:1px solid #d4af37;border-radius:14px;color:#ffdf7e;font-size:0.9rem;font-weight:700;margin-bottom:30px;">${trades.length} معامله در این بازه</div>
-          <div style="color:#9a9a9a;font-size:0.8rem;margin-top:30px;">ساخته شده در ${new Date().toLocaleDateString('fa-IR')}</div>
-          <div style="color:#d4af37;font-size:0.75rem;letter-spacing:3px;margin-top:20px;direction:ltr;">@dowjones_trading</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pdf-page">
-      <div style="width:794px;padding:50px 40px;background:linear-gradient(135deg,#050505,#0a0a0a);color:#f5f2ea;position:relative;">
-        <div style="position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.12),transparent 70%);"></div>
-        <div style="position:relative;z-index:1;">
-          <div style="text-align:center;margin-bottom:30px;">
-            <div style="font-size:1.6rem;font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,#d4af37,#ffdf7e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;direction:ltr;">DJT JOURNAL</div>
-            <div style="height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent);margin:12px auto;width:50%;"></div>
-            <div style="color:#9a9a9a;font-size:0.85rem;">خلاصه عملکرد — ${rangeLabel}</div>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
-            <div style="background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.3);border-radius:12px;padding:16px;text-align:center;">
-              <div style="color:#9a9a9a;font-size:0.75rem;margin-bottom:6px;">موجودی نهایی</div>
-              <div style="color:#ffdf7e;font-size:1.3rem;font-weight:900;direction:ltr;">$${stats.currentBalance.toFixed(2)}</div>
-            </div>
-            <div style="background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.3);border-radius:12px;padding:16px;text-align:center;">
-              <div style="color:#9a9a9a;font-size:0.75rem;margin-bottom:6px;">سود / ضرر کل</div>
-              <div style="color:${totalPnl >= 0 ? '#4ade80' : '#f87171'};font-size:1.3rem;font-weight:900;direction:ltr;">${totalPnl >= 0 ? '+' : ''}$${totalPnl.toFixed(2)}</div>
-            </div>
-            <div style="background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.3);border-radius:12px;padding:16px;text-align:center;">
-              <div style="color:#9a9a9a;font-size:0.75rem;margin-bottom:6px;">نرخ برد</div>
-              <div style="color:#ffdf7e;font-size:1.3rem;font-weight:900;">${winrate}%</div>
-            </div>
-            <div style="background:rgba(212,175,55,0.08);border:1px solid rgba(212,175,55,0.3);border-radius:12px;padding:16px;text-align:center;">
-              <div style="color:#9a9a9a;font-size:0.75rem;margin-bottom:6px;">معاملات</div>
-              <div style="color:#ffdf7e;font-size:1.3rem;font-weight:900;">${trades.length}</div>
-            </div>
-          </div>
-          <div style="background:rgba(212,175,55,0.04);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:16px;margin-bottom:20px;">
-            <div style="color:#ffdf7e;font-size:0.9rem;font-weight:700;margin-bottom:10px;">📈 نمودار رشد</div>
-            <svg viewBox="0 0 700 250" style="width:100%;height:auto;display:block;">${growthSVG}</svg>
-          </div>
-          <div style="display:flex;justify-content:center;gap:30px;align-items:center;background:rgba(212,175,55,0.04);border:1px solid rgba(212,175,55,0.2);border-radius:14px;padding:20px;">
-            <div>${donutSVG}</div>
-            <div>
-              <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
-                <div style="width:16px;height:16px;border-radius:50%;background:#4ade80;"></div>
-                <div style="color:#f5f2ea;font-size:0.9rem;">برد: <b style="color:#4ade80;">${wins}</b></div>
-              </div>
-              <div style="display:flex;align-items:center;gap:10px;">
-                <div style="width:16px;height:16px;border-radius:50%;background:#f87171;"></div>
-                <div style="color:#f5f2ea;font-size:0.9rem;">باخت: <b style="color:#f87171;">${losses}</b></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="pdf-page">
-      <div style="width:794px;padding:50px 40px;background:linear-gradient(135deg,#050505,#0a0a0a);color:#f5f2ea;">
-        <div style="text-align:center;margin-bottom:30px;">
-          <div style="font-size:1.6rem;font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,#d4af37,#ffdf7e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;direction:ltr;">DJT PRO STATS</div>
-          <div style="height:2px;background:linear-gradient(90deg,transparent,#d4af37,transparent);margin:12px auto;width:50%;"></div>
-          <div style="color:#9a9a9a;font-size:0.85rem;">آمار حرفه‌ای — ${rangeLabel}</div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-          <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.25);border-radius:12px;padding:16px;text-align:center;"><div style="color:#9a9a9a;font-size:0.72rem;margin-bottom:6px;">💼 Profit Factor</div><div style="color:#ffdf7e;font-size:1.2rem;font-weight:900;direction:ltr;">${proStats.profitFactor.toFixed(2)}</div></div>
-          <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.25);border-radius:12px;padding:16px;text-align:center;"><div style="color:#9a9a9a;font-size:0.72rem;margin-bottom:6px;">📉 Max Drawdown</div><div style="color:#f87171;font-size:1.2rem;font-weight:900;direction:ltr;">$${proStats.maxDrawdown.toFixed(2)}</div></div>
-          <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.25);border-radius:12px;padding:16px;text-align:center;"><div style="color:#9a9a9a;font-size:0.72rem;margin-bottom:6px;">✅ میانگین برد</div><div style="color:#4ade80;font-size:1.2rem;font-weight:900;direction:ltr;">$${proStats.avgWin.toFixed(2)}</div></div>
-          <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.25);border-radius:12px;padding:16px;text-align:center;"><div style="color:#9a9a9a;font-size:0.72rem;margin-bottom:6px;">❌ میانگین باخت</div><div style="color:#f87171;font-size:1.2rem;font-weight:900;direction:ltr;">$${proStats.avgLoss.toFixed(2)}</div></div>
-          <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.25);border-radius:12px;padding:16px;text-align:center;"><div style="color:#9a9a9a;font-size:0.72rem;margin-bottom:6px;">🏆 بهترین معامله</div><div style="color:#4ade80;font-size:1.2rem;font-weight:900;direction:ltr;">$${proStats.bestTrade.toFixed(2)}</div></div>
-          <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.25);border-radius:12px;padding:16px;text-align:center;"><div style="color:#9a9a9a;font-size:0.72rem;margin-bottom:6px;">💀 بدترین معامله</div><div style="color:#f87171;font-size:1.2rem;font-weight:900;direction:ltr;">$${proStats.worstTrade.toFixed(2)}</div></div>
-          <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.25);border-radius:12px;padding:16px;text-align:center;"><div style="color:#9a9a9a;font-size:0.72rem;margin-bottom:6px;">🔥 بیشترین استریک برد</div><div style="color:#ffdf7e;font-size:1.2rem;font-weight:900;">${proStats.maxWinStreak}</div></div>
-          <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.25);border-radius:12px;padding:16px;text-align:center;"><div style="color:#9a9a9a;font-size:0.72rem;margin-bottom:6px;">📊 برد / باخت</div><div style="color:#ffdf7e;font-size:1.2rem;font-weight:900;direction:ltr;">${proStats.winsCount} / ${proStats.lossesCount}</div></div>
-        </div>
-        <div style="margin-top:40px;text-align:center;color:#d4af37;font-size:0.7rem;letter-spacing:3px;direction:ltr;">DJT JOURNAL</div>
-      </div>
-    </div>
-
-    ${tradesPagesHTML}
-  `;
-}
-
-function buildDonutSVG(wins, losses) {
-  const total = wins + losses;
-  const cx = 90, cy = 90, r = 65, sw = 26, C = 2 * Math.PI * r;
-  if (total === 0) {
-    return `<svg viewBox="0 0 180 180" style="width:180px;height:180px;"><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="rgba(212,175,55,0.2)" stroke-width="${sw}"/></svg>`;
-  }
-  const winRatio = wins / total;
-  const winLen = C * winRatio, lossLen = C - winLen;
-  return `<svg viewBox="0 0 180 180" style="width:180px;height:180px;">
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f87171" stroke-width="${sw}" stroke-dasharray="${lossLen} ${C}" transform="rotate(-90 ${cx} ${cy})"/>
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ffdf7e" stroke-width="${sw}" stroke-dasharray="${winLen} ${C}" transform="rotate(-90 ${cx} ${cy})"/>
-    <text x="${cx}" y="${cy-2}" text-anchor="middle" fill="#f5f2ea" font-size="22" font-weight="800" font-family="sans-serif">${Math.round(winRatio*100)}%</text>
-    <text x="${cx}" y="${cy+18}" text-anchor="middle" fill="#9a9a9a" font-size="11" font-family="sans-serif">Win Rate</text>
-  </svg>`;
-}
-
-/* =====================================================
-   Settings
-   ===================================================== */
-document.getElementById('menu-settings-btn')?.addEventListener('click', openSettingsModal);
-document.getElementById('close-modal-btn').addEventListener('click', () => document.getElementById('settings-modal').classList.add('hidden'));
-document.getElementById('save-balance-btn').addEventListener('click', () => {
-  const val = parseFloat(document.getElementById('settings-balance').value);
-  if (isNaN(val) || val < 0) { alert('عدد معتبر وارد کن'); return; }
-  const settings = getSettings() || {};
-  settings.initialBalance = val;
-  saveSettings(settings);
-  document.getElementById('settings-modal').classList.add('hidden');
-  renderAll();
-});
-document.getElementById('reset-btn').addEventListener('click', () => {
-  if (!confirm('همه داده‌ها پاک بشه؟')) return;
-  localStorage.removeItem(STORAGE_KEY_SETTINGS);
-  localStorage.removeItem(STORAGE_KEY_TRADES);
-  location.reload();
-});
-document.getElementById('settings-modal').addEventListener('click', (e) => {
-  if (e.target.id === 'settings-modal') e.currentTarget.classList.add('hidden');
-});
-
-function openSettingsModal() {
-  const s = getSettings();
-  if (s) document.getElementById('settings-balance').value = s.initialBalance;
-  document.getElementById('settings-modal').classList.remove('hidden');
-}
-
-function renderAll() {
-  renderStats();
-  renderTable();
-  renderChart();
-  renderBarsChart();
-  renderYearlyHeatmap(); // تابع جدید
-  renderBadges();
+  loadingEl.remove();
+  document.getElementById('pdf-render-area').innerHTML = '';
 }
 </script>
 </body>
