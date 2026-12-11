@@ -390,7 +390,7 @@ tr.incomplete-row { opacity:0.6; }
   .nav-label { font-size:0.55rem; }
 }
 
-/* ================= بخش منتور (جدید) ================= */
+/* ================= بخش منتور ================= */
 /* ===== منتور ===== */
 /* --- پایه تم: عین استایل فایل اصلی، با محدوده #page-mentor تا بخش مستقل هم درست دیده بشه --- */
 #page-mentor{--gold:#d4af37;--gold-light:#f5d76e;--gold-bright:#ffdf7e;--gold-dim:rgba(212,175,55,0.35);--gold-glow:rgba(212,175,55,0.55);--text:#f5f2ea;--text-dim:#9a9a9a;--profit:#4ade80;--loss:#f87171;--warning:#f59e0b;--glass-bg:rgba(255,255,255,0.05);--glass-border:rgba(255,255,255,0.1);font-family:'Segoe UI',Tahoma,sans-serif;color:var(--text);direction:rtl;min-height:100vh;}
@@ -524,6 +524,47 @@ tr.incomplete-row { opacity:0.6; }
 .mt-stud.click:active { border-color:var(--gold); }
 .mt-count { font-size:0.75rem; color:var(--text-dim); margin-bottom:10px; }
 .mt-photo-big { width:100%; max-height:260px; object-fit:cover; border-radius:14px; border:1px solid var(--gold-dim); margin-bottom:14px; }
+
+
+/* --- پنل دانشجوی حرفه‌ای --- */
+.mt-hero-card { padding:20px; background:linear-gradient(145deg,rgba(212,175,55,0.14),rgba(255,255,255,0.03) 45%,rgba(0,0,0,0.25)); border-color:var(--gold-dim); }
+.mt-hero-top { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+.mt-avatar { width:46px; height:46px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:1.2rem; font-weight:800; color:#1a1204; background:linear-gradient(135deg,var(--gold),var(--gold-bright)); box-shadow:0 4px 16px var(--gold-dim); }
+.mt-hero-id { flex:1; min-width:0; text-align:right; }
+.mt-handle { font-size:0.75rem; color:var(--text-dim); direction:ltr; text-align:right; }
+.mt-gear { width:42px; height:42px; border-radius:12px; background:var(--glass-bg); border:1px solid var(--glass-border); font-size:1.15rem; cursor:pointer; color:var(--text); }
+.mt-hero-main { display:flex; align-items:center; gap:16px; margin-bottom:18px; }
+.mt-ring { position:relative; width:96px; height:96px; flex-shrink:0; }
+.mt-ring svg { width:100%; height:100%; }
+.mt-ring-bg { fill:none; stroke:rgba(255,255,255,0.08); stroke-width:3; }
+.mt-ring-fg { fill:none; stroke:var(--gold-bright); stroke-width:3; stroke-linecap:round; transition:stroke-dasharray 0.8s ease; filter:drop-shadow(0 0 4px var(--gold-glow)); }
+.mt-ring-txt { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:1.15rem; font-weight:800; color:var(--gold-light); }
+.mt-hero-level { flex:1; text-align:right; }
+.mt-chip { display:inline-block; padding:3px 10px; border-radius:20px; font-size:0.68rem; font-weight:700; color:var(--gold-light); background:rgba(212,175,55,0.12); border:1px solid var(--gold-dim); margin-bottom:6px; }
+.mt-step { display:flex; align-items:flex-start; gap:12px; padding:12px; margin-top:8px; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:14px; }
+.mt-step.open { cursor:pointer; }
+.mt-step.now { border-color:var(--gold); background:rgba(212,175,55,0.07); }
+.mt-step.lock { opacity:0.45; }
+.mt-step-dot { width:34px; height:34px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.85rem; background:rgba(255,255,255,0.06); border:1px solid var(--glass-border); }
+.mt-step.done .mt-step-dot { background:rgba(74,222,128,0.15); border-color:var(--profit); color:var(--profit); }
+.mt-step.now .mt-step-dot { background:linear-gradient(135deg,var(--gold),var(--gold-bright)); color:#1a1204; border:none; }
+.mt-step-body { flex:1; text-align:right; min-width:0; }
+.mt-step-t { font-weight:700; font-size:0.9rem; }
+.mt-step-d { font-size:0.72rem; color:var(--text-dim); margin:3px 0 8px; line-height:1.6; }
+.mt-logout.wide { width:100%; margin-top:14px; padding:12px; }
+.mt-error.ok { background:rgba(74,222,128,0.12); border-color:var(--profit); color:var(--profit); }
+
+/* --- پنل مدیریت: تب‌ها و ابزارها --- */
+.mt-stack { display:flex; flex-direction:column; gap:16px; }
+.mt-tabs { display:flex; gap:6px; padding:5px; background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:14px; }
+.mt-tab { flex:1; padding:10px 4px; border:none; border-radius:10px; background:transparent; color:var(--text-dim); font-size:0.78rem; font-weight:700; cursor:pointer; }
+.mt-tab.active { background:linear-gradient(135deg,var(--gold),var(--gold-light)); color:#1a1204; }
+.mt-mini { padding:8px 11px; border-radius:10px; border:1px solid var(--gold-dim); background:rgba(212,175,55,0.08); color:var(--gold-light); font-size:0.78rem; font-weight:700; cursor:pointer; flex-shrink:0; }
+.mt-mini.danger { border-color:var(--loss); background:rgba(248,113,113,0.1); color:var(--loss); }
+.mt-actions-row { display:flex; gap:10px; flex-wrap:wrap; }
+.mt-actions-row .mt-mini { flex:1; padding:12px; }
+.mt-cred { margin-top:12px; padding:12px; background:rgba(0,0,0,0.4); border:1px dashed var(--gold-dim); border-radius:12px; color:var(--gold-bright); font-size:0.8rem; line-height:1.9; white-space:pre-wrap; direction:ltr; text-align:left; word-break:break-all; user-select:text; -webkit-user-select:text; }
+.mt-sec-box { font-size:0.78rem; color:var(--text-dim); line-height:1.9; margin-bottom:14px; }
 
 @media (prefers-reduced-motion: reduce) {
   .mt-spinner::before, .mt-spinner img { animation:none; }
@@ -895,7 +936,12 @@ tr.incomplete-row { opacity:0.6; }
         <div class="mt-error" id="mt-men-error" role="alert"></div>
         <form id="mt-men-form" novalidate>
           <div class="input-group">
-            <label for="mt-men-pass">رمز مدیر</label>
+            <label for="mt-men-user">نام کاربری</label>
+            <input type="text" id="mt-men-user" class="mt-input-ltr" placeholder="admin" autocomplete="username" autocapitalize="off" maxlength="30">
+            <div class="mt-hint">مدیر ارشد: admin</div>
+          </div>
+          <div class="input-group">
+            <label for="mt-men-pass">رمز عبور</label>
             <div class="mt-pass-wrap"><input type="password" id="mt-men-pass" class="mt-input-ltr" autocomplete="current-password" maxlength="64"><button type="button" class="mt-pass-toggle" data-target="mt-men-pass" aria-label="نمایش رمز">👁</button></div>
           </div>
           <button type="submit" class="btn-primary" id="mt-men-submit">ورود به پنل مدیریت</button>
@@ -905,26 +951,57 @@ tr.incomplete-row { opacity:0.6; }
 
     <!-- پنل دانشجو -->
     <div id="mt-view-student-panel" class="mt-view hidden">
-      <div class="glass-card">
-        <div class="mt-panel-head">
-          <div><div class="mt-who" id="mt-stu-name">دانشجو</div><div class="mt-role">پنل دانشجو</div></div>
-          <button class="mt-logout" data-logout>خروج</button>
+      <div class="glass-card mt-hero-card">
+        <div class="mt-hero-top">
+          <div class="mt-avatar" id="mt-avatar">د</div>
+          <div class="mt-hero-id"><div class="mt-who" id="mt-stu-name"></div><div class="mt-handle" id="mt-stu-handle"></div></div>
+          <button class="mt-gear" id="mt-open-account" aria-label="تنظیمات حساب">⚙️</button>
         </div>
-      </div>
-      <div class="glass-card"><h3 class="section-title">👤 اطلاعات کاربری</h3><div id="mt-stu-info"></div></div>
-      <div class="glass-card">
-        <h3 class="section-title">🎯 سطح فعلی</h3>
-        <div class="mt-level-now">
-          <div class="mt-level-badge" id="mt-cur-badge">۱</div>
-          <div><div class="mt-level-name" id="mt-cur-level"></div><div class="mt-level-desc" id="mt-cur-desc"></div></div>
+        <div class="mt-hero-main">
+          <div class="mt-ring">
+            <svg viewBox="0 0 36 36" aria-hidden="true"><circle class="mt-ring-bg" cx="18" cy="18" r="15.9155"/><circle class="mt-ring-fg" id="mt-ring-fg" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100" transform="rotate(-90 18 18)"/></svg>
+            <div class="mt-ring-txt" id="mt-ring-txt">۰٪</div>
+          </div>
+          <div class="mt-hero-level">
+            <div class="mt-chip">سطح فعلی</div>
+            <div class="mt-level-name" id="mt-cur-level"></div>
+            <div class="mt-level-desc" id="mt-cur-desc"></div>
+          </div>
         </div>
-        <button class="btn-primary" id="mt-continue" style="margin-top:16px;">ادامه مسیر</button>
+        <button class="btn-primary" id="mt-continue">ادامه مسیر ›</button>
+      </div>
+      <div class="glass-card"><h3 class="section-title">🗺 مسیر آموزشی</h3><div id="mt-level-rows"></div></div>
+      <div class="glass-card">
+        <h3 class="section-title">👤 اطلاعات کاربری</h3>
+        <div id="mt-stu-info"></div>
+        <button class="mt-logout wide" data-logout>خروج از حساب</button>
+      </div>
+    </div>
+
+    <!-- تنظیمات حساب دانشجو -->
+    <div id="mt-view-student-account" class="mt-view hidden">
+      <div class="glass-card">
+        <h3 class="section-title">🔑 تغییر رمز عبور</h3>
+        <div class="mt-error" id="mt-pw-msg" role="alert"></div>
+        <form id="mt-pw-form" novalidate>
+          <div class="input-group"><label for="mt-pw-old">رمز فعلی</label><div class="mt-pass-wrap"><input type="password" id="mt-pw-old" class="mt-input-ltr" autocomplete="current-password" maxlength="64"><button type="button" class="mt-pass-toggle" data-target="mt-pw-old" aria-label="نمایش رمز">👁</button></div></div>
+          <div class="input-group"><label for="mt-pw-new">رمز جدید</label><div class="mt-pass-wrap"><input type="password" id="mt-pw-new" class="mt-input-ltr" autocomplete="new-password" maxlength="64"><button type="button" class="mt-pass-toggle" data-target="mt-pw-new" aria-label="نمایش رمز">👁</button></div><div class="mt-hint">حداقل ۶ کاراکتر</div></div>
+          <div class="input-group"><label for="mt-pw-new2">تکرار رمز جدید</label><input type="password" id="mt-pw-new2" class="mt-input-ltr" autocomplete="new-password" maxlength="64"></div>
+          <button type="submit" class="btn-primary">ذخیره رمز جدید</button>
+        </form>
       </div>
       <div class="glass-card">
-        <h3 class="section-title">📈 پیشرفت</h3>
-        <div class="mt-bar big"><div class="mt-bar-fill" id="mt-overall-bar"></div></div>
-        <div class="mt-bar-cap" id="mt-overall-cap"></div>
-        <div id="mt-level-rows"></div>
+        <h3 class="section-title">🪪 تغییر نام کاربری</h3>
+        <div class="mt-error" id="mt-un-msg" role="alert"></div>
+        <form id="mt-un-form" novalidate>
+          <div class="input-group"><label for="mt-un-new">نام کاربری جدید</label><input type="text" id="mt-un-new" class="mt-input-ltr" autocomplete="off" autocapitalize="off" maxlength="20"><div class="mt-hint">حروف انگلیسی کوچک، عدد و _ (۴ تا ۲۰ کاراکتر)</div></div>
+          <div class="input-group"><label for="mt-un-pass">رمز فعلی (برای تأیید)</label><div class="mt-pass-wrap"><input type="password" id="mt-un-pass" class="mt-input-ltr" autocomplete="current-password" maxlength="64"><button type="button" class="mt-pass-toggle" data-target="mt-un-pass" aria-label="نمایش رمز">👁</button></div></div>
+          <button type="submit" class="btn-primary">ذخیره نام کاربری</button>
+        </form>
+      </div>
+      <div class="glass-card">
+        <h3 class="section-title">🤖 از طریق ربات</h3>
+        <div class="mt-sec-box" style="margin:0;">رمزت رو فراموش کردی؟ تو ربات DJT بنویس:<br><b style="color:var(--gold-light);direction:ltr;display:inline-block;">/newpass</b> ← ساخت رمز جدید<br><b style="color:var(--gold-light);direction:ltr;display:inline-block;">/username new_name</b> ← تغییر نام کاربری</div>
       </div>
     </div>
 
@@ -935,18 +1012,73 @@ tr.incomplete-row { opacity:0.6; }
       <div class="glass-card" id="mt-lv-quiz-card"><h3 class="section-title">📝 آزمون</h3><div id="mt-lv-quiz"></div></div>
     </div>
 
-    <!-- پنل منتور -->
+    <!-- پنل منتور / مدیر ارشد -->
     <div id="mt-view-mentor-panel" class="mt-view hidden">
       <div class="glass-card">
         <div class="mt-panel-head">
-          <div><div class="mt-who">مدیر</div><div class="mt-role">پنل منتور</div></div>
+          <div><div class="mt-who" id="mt-mp-name">مدیر</div><div class="mt-role" id="mt-mp-role">پنل منتور</div></div>
           <button class="mt-logout" data-logout>خروج</button>
         </div>
       </div>
-      <div class="glass-card">
-        <h3 class="section-title">👥 دانشجوها</h3>
-        <div class="mt-count" id="mt-stud-count"></div>
-        <div class="mt-stud-list" id="mt-stud-list"></div>
+      <div class="mt-tabs hidden" id="mt-tabs">
+        <button class="mt-tab active" data-tab="students">👥 دانشجوها</button>
+        <button class="mt-tab hidden" data-tab="admins">🧑‍🏫 مدیرها</button>
+        <button class="mt-tab hidden" data-tab="security">🛡 امنیت</button>
+        <button class="mt-tab hidden" data-tab="me">🔑 رمز من</button>
+      </div>
+
+      <div id="mt-tab-students" class="mt-stack">
+        <div class="glass-card">
+          <h3 class="section-title">👥 دانشجوها</h3>
+          <div class="mt-count" id="mt-stud-count"></div>
+          <div class="mt-stud-list" id="mt-stud-list"></div>
+        </div>
+      </div>
+
+      <div id="mt-tab-admins" class="mt-stack hidden">
+        <div class="glass-card"><h3 class="section-title">🧑‍🏫 مدیرها</h3><div class="mt-stud-list" id="mt-adm-list"></div></div>
+        <div class="glass-card">
+          <h3 class="section-title">➕ ساخت مدیر جدید</h3>
+          <div class="mt-error" id="mt-adm-msg" role="alert"></div>
+          <form id="mt-adm-form" novalidate>
+            <div class="form-grid">
+              <div class="input-group"><label for="mt-adm-user">نام کاربری</label><input type="text" id="mt-adm-user" class="mt-input-ltr" autocapitalize="off" maxlength="20"></div>
+              <div class="input-group"><label for="mt-adm-name">نام نمایشی</label><input type="text" id="mt-adm-name" maxlength="40"></div>
+            </div>
+            <div class="input-group"><label for="mt-adm-pass">رمز (اختیاری)</label><input type="text" id="mt-adm-pass" class="mt-input-ltr" maxlength="64" autocomplete="off"><div class="mt-hint">خالی بذاری، رمز رندوم ساخته میشه.</div></div>
+            <button type="submit" class="btn-primary">ساخت مدیر</button>
+          </form>
+          <pre class="mt-cred hidden" id="mt-adm-out"></pre>
+        </div>
+      </div>
+
+      <div id="mt-tab-security" class="mt-stack hidden">
+        <div class="glass-card">
+          <h3 class="section-title">🛡 ریست رمزها</h3>
+          <div class="mt-sec-box">با ریست، رمز قبلی از کار می‌افته و همه از حساب‌شون خارج میشن. رمز جدید دانشجوها از طریق ربات براشون میره و اگه پیام نرسید، همین‌جا بهت نشون داده میشه.</div>
+          <div class="mt-actions-row">
+            <button class="mt-mini danger" id="mt-reset-admins">🔑 ریست رمز همه مدیرها</button>
+            <button class="mt-mini danger" id="mt-reset-students">🔑 ریست رمز همه دانشجوها</button>
+          </div>
+          <div class="mt-bar-cap" id="mt-sec-status" style="margin-top:12px;"></div>
+          <pre class="mt-cred hidden" id="mt-sec-out"></pre>
+        </div>
+        <div class="glass-card">
+          <h3 class="section-title">👑 رمز مدیر ارشد</h3>
+          <div class="mt-sec-box" style="margin:0;">رمز خودت (نام کاربری admin) تو Cloudflare ذخیره‌ست: Worker ← Settings ← Variables and Secrets ← <b style="direction:ltr;display:inline-block;">MENTOR_PASSWORD</b>. بعد از عوض کردنش و Deploy، همه نشست‌های قبلی مدیر ارشد خودکار بسته میشن.</div>
+        </div>
+      </div>
+
+      <div id="mt-tab-me" class="mt-stack hidden">
+        <div class="glass-card">
+          <h3 class="section-title">🔑 تغییر رمز من</h3>
+          <div class="mt-error" id="mt-me-msg" role="alert"></div>
+          <form id="mt-me-form" novalidate>
+            <div class="input-group"><label for="mt-me-old">رمز فعلی</label><input type="password" id="mt-me-old" class="mt-input-ltr" autocomplete="current-password" maxlength="64"></div>
+            <div class="input-group"><label for="mt-me-new">رمز جدید</label><input type="password" id="mt-me-new" class="mt-input-ltr" autocomplete="new-password" maxlength="64"><div class="mt-hint">حداقل ۶ کاراکتر</div></div>
+            <button type="submit" class="btn-primary">ذخیره</button>
+          </form>
+        </div>
       </div>
     </div>
 
@@ -958,6 +1090,14 @@ tr.incomplete-row { opacity:0.6; }
         <div class="mt-bar big"><div class="mt-bar-fill" id="mt-ms-bar"></div></div>
         <div class="mt-bar-cap" id="mt-ms-cap"></div>
         <div id="mt-ms-levels"></div>
+      </div>
+      <div class="glass-card hidden" id="mt-ms-actions">
+        <h3 class="section-title">⚙️ مدیریت دانشجو</h3>
+        <div class="mt-actions-row">
+          <button class="mt-mini" id="mt-ms-reset">🔑 ریست رمز</button>
+          <button class="mt-mini danger hidden" id="mt-ms-del">🗑 حذف دانشجو</button>
+        </div>
+        <pre class="mt-cred hidden" id="mt-ms-out"></pre>
       </div>
     </div>
 
@@ -1688,10 +1828,20 @@ async function generatePDF(trades, rangeLabel) {
       }
       return Promise.resolve({ ok: true, name: st ? st.name : u });
     },
-    loginMentor: function (p) { return http('/mentor-login', { password: p }); },
+    loginMentor: function (u, p) { return http('/mentor-login', { username: u, password: p }); },
     students: function () { return http('/students'); },
     student: function (u) { return http('/student?u=' + encodeURIComponent(u)); },
-    progress: function (st) { return http('/progress', { level: st.level, videos: st.videos, quiz: st.quiz, pct: overall(st) }); }
+    progress: function (st) { return http('/progress', { level: st.level, videos: st.videos, quiz: st.quiz, pct: overall(st) }); },
+    changePassword: function (o, n) { return http('/change-password', { oldPassword: o, newPassword: n }); },
+    changeUsername: function (pw, nu) { return http('/change-username', { password: pw, newUsername: nu }); },
+    adminChangePassword: function (o, n) { return http('/admin-change-password', { oldPassword: o, newPassword: n }); },
+    studentReset: function (u) { return http('/student-reset', { username: u }); },
+    studentDelete: function (u) { return http('/student-delete', { username: u }); },
+    admins: function () { return http('/admins'); },
+    adminCreate: function (o) { return http('/admin-create', o); },
+    adminDelete: function (u) { return http('/admin-delete', { username: u }); },
+    adminReset: function (u) { return http('/admin-reset', { username: u }); },
+    resetAll: function (scope, offset) { return http('/reset-all', { scope: scope, offset: offset }); }
   };
 
   /* اجازه پیام دادن ربات به کاربر (برای ارسال نام کاربری و رمز) */
@@ -1732,7 +1882,8 @@ async function generatePDF(trades, rangeLabel) {
       return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
     });
   }
-  function showError(id, msg) { var el = $(id); el.textContent = msg; el.classList.toggle('show', !!msg); }
+  function showError(id, msg) { var e = $(id); e.textContent = msg; e.classList.remove('ok'); e.classList.toggle('show', !!msg); }
+  function showOk(id, msg) { var e = $(id); e.textContent = msg; e.classList.add('ok', 'show'); }
   function normalizePhone(s) {
     var map = { '۰':'0','۱':'1','۲':'2','۳':'3','۴':'4','۵':'5','۶':'6','۷':'7','۸':'8','۹':'9','٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9' };
     return s.replace(/[۰-۹٠-٩]/g, function (c) { return map[c]; }).replace(/[\s\-()]/g, '');
@@ -1772,10 +1923,11 @@ async function generatePDF(trades, rangeLabel) {
     'mentor-login':  { title: '🧑‍🏫 ورود منتور',   back: true },
     'student-panel': { title: '🎓 پنل دانشجو',      back: false },
     'student-level': { title: '🎯 مسیر آموزشی',     back: true },
+    'student-account': { title: '⚙️ تنظیمات حساب', back: true },
     'mentor-panel':  { title: '🧑‍🏫 پنل مدیریت',   back: false },
     'mentor-student':{ title: '👤 پرونده دانشجو',   back: true }
   };
-  var BACK = { 'student-level': 'student-panel', 'mentor-student': 'mentor-panel' };
+  var BACK = { 'student-level': 'student-panel', 'student-account': 'student-panel', 'mentor-student': 'mentor-panel' };
   var pollTimer = null;
 
   function show(name) {
@@ -1791,7 +1943,7 @@ async function generatePDF(trades, rangeLabel) {
   function route() {
     var session = Store.get('session');
     if (session && session.role === 'student') return renderStudentPanel();
-    if (session && session.role === 'mentor') return renderMentorPanel();
+    if (session && (session.role === 'mentor' || session.role === 'super')) return renderMentorPanel();
     var req = Store.get('request');
     if (req) return showWait();
     show('home');
@@ -1844,7 +1996,11 @@ async function generatePDF(trades, rangeLabel) {
       if (!saved) throw new Error('storage');
       showWait();
     }).catch(function (err) {
-      showError('mt-reg-error', err && err.status === 401 ? 'ثبت‌نام فقط از داخل تلگرام ممکنه. برنامه رو از ربات باز کن.' : 'ثبت انجام نشد. اتصال یا فضای گوشی رو چک کن و دوباره امتحان کن.');
+      showError('mt-reg-error', err && err.status === 401
+        ? (initData()
+            ? 'کد خطا ۲: تلگرام هویتت رو فرستاده ولی سرور قبولش نکرد (احتمالاً توکن ربات توی Cloudflare با رباتی که اپ رو باز کرده یکی نیست).'
+            : 'کد خطا ۱: اپ بدون اطلاعات تلگرام باز شده. باید از دکمه «باز کردن برنامه» یا دکمه منوی ربات باز بشه، نه از لینک معمولی یا مرورگر.')
+        : 'ثبت انجام نشد. اتصال یا فضای گوشی رو چک کن و دوباره امتحان کن.');
     }).then(function () { btn.disabled = false; btn.textContent = 'ثبت اطلاعات ✅'; });
   });
 
@@ -1937,9 +2093,9 @@ async function generatePDF(trades, rangeLabel) {
     var pass = $('mt-men-pass').value;
     if (!pass) return showError('mt-men-error', 'رمز رو وارد کن.');
     if (API_URL) {
-      Api.loginMentor(pass).then(function (res) {
+      Api.loginMentor(($('mt-men-user').value || 'admin').trim().toLowerCase(), pass).then(function (res) {
         if (!res.ok) return showError('mt-men-error', 'رمز اشتباهه.');
-        Store.set('session', { role: 'mentor', token: res.token });
+        Store.set('session', { role: res.role || 'mentor', token: res.token, name: res.name, username: res.username });
         $('mt-men-pass').value = '';
         route();
       }).catch(function (e) { showError('mt-men-error', e && e.status === 429 ? 'تلاش زیاد. چند دقیقه دیگه امتحان کن.' : 'اتصال برقرار نشد.'); });
@@ -2031,26 +2187,27 @@ async function generatePDF(trades, rangeLabel) {
     var sess = Store.get('session'), st = sess && findStudent(sess.username);
     if (!st) { Store.del('session'); return show('home'); }
     $('mt-stu-name').textContent = st.name;
+    $('mt-stu-handle').textContent = '@' + st.username;
+    $('mt-avatar').textContent = (st.name || '?').trim().charAt(0);
     var info = $('mt-stu-info'); info.innerHTML = '';
-    info.appendChild(infoRow('نام کاربری', st.username));
     info.appendChild(infoRow('آیدی تلگرام', st.telegram || '—'));
     info.appendChild(infoRow('شماره تماس', st.phone || '—'));
     info.appendChild(infoRow('تاریخ عضویت', new Date(st.createdAt).toLocaleDateString('fa-IR'), true));
-    var L = LEVELS[st.level - 1];
-    $('mt-cur-badge').textContent = fa(L.id);
+    var L = LEVELS[st.level - 1], ov = overall(st);
     $('mt-cur-level').textContent = 'سطح ' + fa(L.id) + ' — ' + L.name;
     $('mt-cur-desc').textContent = L.desc;
-    var ov = overall(st);
-    $('mt-overall-bar').style.width = ov + '%';
-    $('mt-overall-cap').textContent = fa(ov) + '٪ از مسیر آموزشی تکمیل شده';
+    $('mt-ring-fg').setAttribute('stroke-dasharray', ov + ' 100');
+    $('mt-ring-txt').textContent = fa(ov) + '٪';
     var rows = $('mt-level-rows'); rows.innerHTML = '';
     LEVELS.forEach(function (lv) {
-      var p = levelProg(st, lv), stt = levelStatus(st, lv);
-      var row = el('div', 'mt-lrow ' + (lv.id <= st.level ? 'open' : 'locked'));
-      var top = el('div', 'mt-lrow-top'); top.appendChild(el('span', '', 'سطح ' + fa(lv.id) + ' — ' + lv.name));
-      top.appendChild(el('span', 'mt-pill ' + (stt === 'تکمیل' ? 'approved' : stt === 'قفل' ? 'rejected' : 'pending'), stt));
-      row.appendChild(top);
-      if (lv.questions.length) { var bar = el('div', 'mt-bar'), fill = el('div', 'mt-bar-fill'); fill.style.width = p.pct + '%'; bar.appendChild(fill); row.appendChild(bar); }
+      var p = levelProg(st, lv), state = lv.id < st.level ? 'done' : lv.id === st.level ? 'now' : 'lock';
+      var row = el('div', 'mt-step ' + state + (lv.id <= st.level ? ' open' : ''));
+      row.appendChild(el('div', 'mt-step-dot', state === 'done' ? '✓' : state === 'now' ? fa(lv.id) : '🔒'));
+      var body = el('div', 'mt-step-body');
+      body.appendChild(el('div', 'mt-step-t', 'سطح ' + fa(lv.id) + ' — ' + lv.name));
+      body.appendChild(el('div', 'mt-step-d', state === 'lock' ? 'با تکمیل سطح قبل باز میشه' : lv.questions.length ? fa(p.watched) + ' از ' + fa(p.total) + ' ویدیو · ' + (p.passed ? 'آزمون قبول' : 'آزمون در انتظار') : lv.desc));
+      if (lv.questions.length && state !== 'lock') { var bar = el('div', 'mt-bar'), fill = el('div', 'mt-bar-fill'); fill.style.width = p.pct + '%'; bar.appendChild(fill); body.appendChild(bar); }
+      row.appendChild(body);
       if (lv.id <= st.level) row.addEventListener('click', function () { openLevel(lv.id); });
       rows.appendChild(row);
     });
@@ -2137,6 +2294,14 @@ async function generatePDF(trades, rangeLabel) {
   /* ---------------- پنل منتور ---------------- */
   var STATUS_TEXT = { pending: 'در انتظار', approved: 'تأیید شده', rejected: 'رد شده' };
   function renderMentorPanel() {
+    var sess = Store.get('session') || {}, sup = sess.role === 'super';
+    $('mt-mp-name').textContent = sess.name || 'مدیر';
+    $('mt-mp-role').textContent = sup ? 'مدیر ارشد' : 'پنل منتور';
+    $('mt-tabs').classList.toggle('hidden', !API_URL);
+    section.querySelector('.mt-tab[data-tab="admins"]').classList.toggle('hidden', !sup);
+    section.querySelector('.mt-tab[data-tab="security"]').classList.toggle('hidden', !sup);
+    section.querySelector('.mt-tab[data-tab="me"]').classList.toggle('hidden', sup);
+    setTab('students');
     if (!API_URL) {
       var req = Store.get('request');
       return renderMentorList(
@@ -2173,6 +2338,10 @@ async function generatePDF(trades, rangeLabel) {
     Api.student(username).then(function (r) { renderMentorStudent(r.student, r.photo); }).catch(function (e) { if (e && e.status === 401) route(); });
   }
   function renderMentorStudent(st, photo) {
+    curMs = st.username;
+    $('mt-ms-actions').classList.toggle('hidden', !API_URL);
+    $('mt-ms-del').classList.toggle('hidden', (Store.get('session') || {}).role !== 'super');
+    $('mt-ms-out').classList.add('hidden');
     var ph = $('mt-ms-photo'); ph.innerHTML = '';
     if (photo) { var im = el('img', 'mt-photo-big'); im.alt = ''; im.src = photo; ph.appendChild(im); }
     var info = $('mt-ms-info'); info.innerHTML = '';
@@ -2199,6 +2368,141 @@ async function generatePDF(trades, rangeLabel) {
     show('mentor-student');
   }
 
+  /* ---------------- ابزارهای مشترک حساب‌ها ---------------- */
+  var curMs = '';
+  function ask(msg, yes) {
+    try { if (WA && WA.showConfirm && WA.isVersionAtLeast && WA.isVersionAtLeast('6.2')) return WA.showConfirm(msg, function (ok) { if (ok) yes(); }); } catch (e) {}
+    if (window.confirm(msg)) yes();
+  }
+  function showCred(id, text) { var o = $(id); o.textContent = text; o.classList.remove('hidden'); }
+  function netErr(id) {
+    return function (e) {
+      if (e && e.status === 401) return route();
+      showError(id, e && e.status === 429 ? 'تلاش زیاد. چند دقیقه دیگه امتحان کن.' : 'اتصال برقرار نشد. دوباره امتحان کن.');
+    };
+  }
+  function sessUpdate(patch) { var x = Store.get('session') || {}; Object.keys(patch).forEach(function (k) { x[k] = patch[k]; }); Store.set('session', x); }
+  var NEED_SERVER = 'این قابلیت فقط وقتی به سرور وصلی کار می‌کنه.';
+  var ACC_ERR = { old: 'رمز فعلی اشتباهه.', password: 'رمز فعلی اشتباهه.', weak: 'رمز جدید باید حداقل ۶ کاراکتر باشه.', format: 'نام کاربری معتبر نیست (حروف انگلیسی کوچک، عدد و _).', taken: 'این نام کاربری قبلاً گرفته شده.', same: 'این همون نام کاربری فعلیته.' };
+
+  /* ---------------- تنظیمات حساب دانشجو ---------------- */
+  $('mt-open-account').addEventListener('click', function () { showError('mt-pw-msg', ''); showError('mt-un-msg', ''); show('student-account'); });
+  $('mt-pw-form').addEventListener('submit', function (e) {
+    e.preventDefault(); var form = e.target;
+    var o = $('mt-pw-old').value, n = $('mt-pw-new').value, n2 = $('mt-pw-new2').value;
+    if (!API_URL) return showError('mt-pw-msg', NEED_SERVER);
+    if (!o || !n) return showError('mt-pw-msg', 'همه فیلدها رو پر کن.');
+    if (n.length < 6) return showError('mt-pw-msg', ACC_ERR.weak);
+    if (n !== n2) return showError('mt-pw-msg', 'تکرار رمز جدید یکی نیست.');
+    Api.changePassword(o, n).then(function (r) {
+      if (!r.ok) return showError('mt-pw-msg', ACC_ERR[r.error] || 'انجام نشد.');
+      sessUpdate({ token: r.token }); form.reset(); showOk('mt-pw-msg', 'رمز با موفقیت تغییر کرد ✅');
+    }).catch(netErr('mt-pw-msg'));
+  });
+  $('mt-un-form').addEventListener('submit', function (e) {
+    e.preventDefault(); var form = e.target;
+    var nu = $('mt-un-new').value.trim().toLowerCase(), pw = $('mt-un-pass').value;
+    if (!API_URL) return showError('mt-un-msg', NEED_SERVER);
+    if (!nu || !pw) return showError('mt-un-msg', 'همه فیلدها رو پر کن.');
+    Api.changeUsername(pw, nu).then(function (r) {
+      if (!r.ok) return showError('mt-un-msg', ACC_ERR[r.error] || 'انجام نشد.');
+      var old = (Store.get('session') || {}).username;
+      saveStudents(getStudents().map(function (x) { if (x.username === old) x.username = r.username; return x; }));
+      sessUpdate({ token: r.token, username: r.username }); form.reset(); showOk('mt-un-msg', 'نام کاربری جدید: ' + r.username + ' ✅');
+    }).catch(netErr('mt-un-msg'));
+  });
+
+  /* ---------------- پنل مدیریت: تب‌ها ---------------- */
+  function setTab(t) {
+    ['students', 'admins', 'security', 'me'].forEach(function (k) { $('mt-tab-' + k).classList.toggle('hidden', k !== t); });
+    Array.prototype.forEach.call(section.querySelectorAll('.mt-tab'), function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === t); });
+    if (t === 'admins') renderAdmins();
+  }
+  Array.prototype.forEach.call(section.querySelectorAll('.mt-tab'), function (b) {
+    b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
+  });
+
+  /* مدیرها (فقط مدیر ارشد) */
+  function renderAdmins() {
+    var list = $('mt-adm-list'); list.innerHTML = '';
+    list.appendChild(el('div', 'mt-count', 'در حال دریافت...'));
+    Api.admins().then(function (r) {
+      list.innerHTML = '';
+      var arr = r.admins || [];
+      if (!arr.length) list.appendChild(el('div', 'empty-msg', 'هنوز مدیری نساختی.'));
+      arr.forEach(function (a) {
+        var row = el('div', 'mt-stud'), body = el('div', 'mt-stud-body');
+        body.appendChild(el('div', 'mt-stud-name', a.name)); body.appendChild(el('div', 'mt-stud-meta', '@' + a.username));
+        var rs = el('button', 'mt-mini', '🔑'), dl = el('button', 'mt-mini danger', '🗑');
+        rs.setAttribute('aria-label', 'ریست رمز'); dl.setAttribute('aria-label', 'حذف مدیر');
+        rs.addEventListener('click', function () {
+          ask('رمز ' + a.name + ' ریست بشه؟', function () {
+            Api.adminReset(a.username).then(function (x) { showCred('mt-adm-out', 'رمز جدید ' + a.username + ':\n' + x.password); }).catch(netErr('mt-adm-msg'));
+          });
+        });
+        dl.addEventListener('click', function () {
+          ask('مدیر ' + a.name + ' حذف بشه؟ همین لحظه از حسابش خارج میشه.', function () {
+            Api.adminDelete(a.username).then(renderAdmins).catch(netErr('mt-adm-msg'));
+          });
+        });
+        row.appendChild(body); row.appendChild(rs); row.appendChild(dl); list.appendChild(row);
+      });
+    }).catch(function (e) { list.innerHTML = ''; netErr('mt-adm-msg')(e); });
+  }
+  $('mt-adm-form').addEventListener('submit', function (e) {
+    e.preventDefault(); var form = e.target; showError('mt-adm-msg', '');
+    Api.adminCreate({ username: $('mt-adm-user').value.trim().toLowerCase(), name: $('mt-adm-name').value.trim(), password: $('mt-adm-pass').value }).then(function (r) {
+      if (!r.ok) return showError('mt-adm-msg', ACC_ERR[r.error] || 'ساخته نشد.');
+      form.reset();
+      showCred('mt-adm-out', 'مدیر ساخته شد ✅\nنام کاربری: ' + r.username + '\nرمز: ' + r.password + '\n(این رمز دوباره نشون داده نمیشه؛ همین الان براش بفرست.)');
+      renderAdmins();
+    }).catch(netErr('mt-adm-msg'));
+  });
+
+  /* امنیت: ریست رمز همه (دسته‌ای) */
+  function runResetAll(scope) {
+    ask('رمز ' + (scope === 'admins' ? 'همه مدیرها' : 'همه دانشجوها') + ' عوض بشه؟ رمز قبلی از کار میفته و همه از حساب‌شون خارج میشن.', function () {
+      var out = $('mt-sec-out'), st = $('mt-sec-status'), all = [], off = 0;
+      out.classList.add('hidden');
+      (function step() {
+        Api.resetAll(scope, off).then(function (r) {
+          all = all.concat(r.list || []); off = r.next;
+          st.textContent = 'در حال انجام: ' + fa(Math.min(off, r.total)) + ' از ' + fa(r.total);
+          if (!r.done) return step();
+          st.textContent = r.total ? '✅ تموم شد (' + fa(r.total) + ' حساب)' : 'حسابی برای تغییر نبود.';
+          if (all.length) showCred('mt-sec-out', (scope === 'admins' ? 'رمزهای جدید مدیرها:\n' : 'این دانشجوها پیام ربات رو نگرفتن؛ رمزشون رو خودت برسون:\n') + all.map(function (x) { return (x.name ? x.name + ' ' : '') + '@' + x.username + ' → ' + x.password; }).join('\n'));
+        }).catch(function (e) { st.textContent = e && e.status === 401 ? 'نشستت منقضی شده؛ دوباره وارد شو.' : 'اتصال قطع شد؛ ممکنه بعضی حساب‌ها عوض شده باشن.'; });
+      })();
+    });
+  }
+  $('mt-reset-admins').addEventListener('click', function () { runResetAll('admins'); });
+  $('mt-reset-students').addEventListener('click', function () { runResetAll('students'); });
+
+  /* رمز خود منتور */
+  $('mt-me-form').addEventListener('submit', function (e) {
+    e.preventDefault(); var form = e.target;
+    var o = $('mt-me-old').value, n = $('mt-me-new').value;
+    if (!o || n.length < 6) return showError('mt-me-msg', 'رمز فعلی و رمز جدید (حداقل ۶ کاراکتر) رو وارد کن.');
+    Api.adminChangePassword(o, n).then(function (r) {
+      if (!r.ok) return showError('mt-me-msg', ACC_ERR[r.error] || 'انجام نشد.');
+      sessUpdate({ token: r.token }); form.reset(); showOk('mt-me-msg', 'رمز با موفقیت تغییر کرد ✅');
+    }).catch(netErr('mt-me-msg'));
+  });
+
+  /* اکشن‌های پرونده دانشجو */
+  $('mt-ms-reset').addEventListener('click', function () {
+    ask('رمز این دانشجو ریست بشه و رمز جدید براش فرستاده بشه؟', function () {
+      Api.studentReset(curMs).then(function (r) {
+        showCred('mt-ms-out', 'رمز جدید: ' + r.password + (r.sent ? '\n(برای دانشجو هم ارسال شد)' : '\n(ارسال به دانشجو ممکن نشد؛ خودت براش بفرست)'));
+      }).catch(function (e) { if (e && e.status === 401) route(); });
+    });
+  });
+  $('mt-ms-del').addEventListener('click', function () {
+    ask('این دانشجو و همه اطلاعاتش برای همیشه حذف بشه؟', function () {
+      Api.studentDelete(curMs).then(renderMentorPanel).catch(function (e) { if (e && e.status === 401) route(); });
+    });
+  });
+
   /* ---------------- خروج / دکمه‌ها ---------------- */
   Array.prototype.forEach.call(section.querySelectorAll('[data-logout]'), function (b) {
     b.addEventListener('click', function () { Store.del('session'); if (API_URL) Store.del('students'); route(); });
@@ -2218,7 +2522,7 @@ async function generatePDF(trades, rangeLabel) {
   $('mt-go-mentor').addEventListener('click', function () { show('mentor-login'); });
   $('mt-back').addEventListener('click', function () {
     var cur = ''; Object.keys(VIEWS).forEach(function (k) { if (!$('mt-view-' + k).classList.contains('hidden')) cur = k; });
-    if (cur === 'student-level') return renderStudentPanel();
+    if (cur === 'student-level' || cur === 'student-account') return renderStudentPanel();
     if (cur === 'mentor-student') return renderMentorPanel();
     show('home');
   });
