@@ -491,6 +491,31 @@ tr.incomplete-row { opacity:0.6; }
 .mt-pill.rejected { background:rgba(248,113,113,0.15); color:var(--loss); }
 
 
+/* --- پرسش و پاسخ --- */
+.mt-qa-box { display:flex; flex-direction:column; gap:10px; max-height:55vh; overflow-y:auto; padding:4px 2px; }
+.mt-msg { max-width:86%; padding:10px 12px; border-radius:14px; font-size:0.85rem; line-height:1.8; white-space:pre-wrap; word-break:break-word; }
+.mt-msg.me { align-self:flex-start; background:rgba(212,175,55,0.16); border:1px solid var(--gold-dim); border-bottom-right-radius:4px; }
+.mt-msg.other { align-self:flex-end; background:rgba(255,255,255,0.06); border:1px solid var(--glass-border); border-bottom-left-radius:4px; }
+.mt-msg .mt-by { font-size:0.68rem; color:var(--gold-light); font-weight:700; margin-bottom:2px; }
+.mt-msg .mt-time { font-size:0.62rem; color:var(--text-dim); margin-top:4px; }
+.mt-msg img { display:block; max-width:100%; border-radius:10px; margin-top:6px; cursor:zoom-in; }
+.mt-qa-form textarea { width:100%; min-height:70px; padding:12px 14px; background:rgba(0,0,0,0.35); border:1px solid var(--glass-border); border-radius:12px; color:var(--text); font-size:0.9rem; font-family:inherit; outline:none; resize:vertical; box-sizing:border-box; }
+.mt-qa-form textarea:focus { border-color:var(--gold); }
+.mt-qa-tools { display:flex; gap:10px; align-items:center; margin-top:10px; }
+.mt-qa-tools .btn-primary { flex:1; padding:12px; }
+.mt-qa-prev { position:relative; margin-top:10px; display:none; }
+.mt-qa-prev.show { display:block; }
+.mt-qa-prev img { max-height:120px; border-radius:10px; border:1px solid var(--gold-dim); }
+.mt-qa-prev button { position:absolute; top:-8px; right:-8px; width:24px; height:24px; border-radius:50%; border:none; background:var(--loss); color:#fff; cursor:pointer; }
+.mt-note { font-size:0.72rem; color:var(--text-dim); line-height:1.8; text-align:center; margin-top:10px; }
+.mt-pend-actions { display:flex; gap:8px; margin-top:10px; }
+.mt-pend-actions .mt-mini { flex:1; padding:10px; }
+.mt-pend { padding:12px; background:rgba(255,255,255,0.03); border:1px solid var(--glass-border); border-radius:14px; }
+.mt-pend-id { display:flex; align-items:center; gap:10px; }
+.mt-pend-id img { width:46px; height:46px; border-radius:50%; object-fit:cover; border:1px solid var(--gold-dim); }
+.mt-pend-photo { width:100%; border-radius:12px; margin-top:10px; }
+.mt-badge { background:var(--warning); color:#1a1204; border-radius:10px; padding:1px 7px; font-size:0.68rem; font-weight:800; margin-right:4px; }
+
 /* --- پنل‌ها: اطلاعات، سطح، پیشرفت، آزمون --- */
 .mt-row { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.85rem; }
 .mt-row:last-child { border-bottom:none; }
@@ -970,6 +995,11 @@ tr.incomplete-row { opacity:0.6; }
         </div>
         <button class="btn-primary" id="mt-continue">ادامه مسیر ›</button>
       </div>
+      <button class="mt-option" id="mt-open-qa">
+        <span class="mt-opt-icon">💬</span>
+        <span class="mt-opt-text"><b>سوالات من</b><small>سوالت رو بپرس؛ یکی از مدیرها جواب می‌ده</small></span>
+        <span class="mt-opt-arrow">‹</span>
+      </button>
       <div class="glass-card"><h3 class="section-title">🗺 مسیر آموزشی</h3><div id="mt-level-rows"></div></div>
       <div class="glass-card">
         <h3 class="section-title">👤 اطلاعات کاربری</h3>
@@ -1022,6 +1052,7 @@ tr.incomplete-row { opacity:0.6; }
       </div>
       <div class="mt-tabs hidden" id="mt-tabs">
         <button class="mt-tab active" data-tab="students">👥 دانشجوها</button>
+        <button class="mt-tab" data-tab="qa">💬 سوالات</button>
         <button class="mt-tab hidden" data-tab="admins">🧑‍🏫 مدیرها</button>
         <button class="mt-tab hidden" data-tab="security">🛡 امنیت</button>
         <button class="mt-tab hidden" data-tab="me">🔑 رمز من</button>
@@ -1032,6 +1063,15 @@ tr.incomplete-row { opacity:0.6; }
           <h3 class="section-title">👥 دانشجوها</h3>
           <div class="mt-count" id="mt-stud-count"></div>
           <div class="mt-stud-list" id="mt-stud-list"></div>
+        </div>
+      </div>
+
+      <div id="mt-tab-qa" class="mt-stack hidden">
+        <div class="glass-card">
+          <h3 class="section-title">💬 سوالات دانشجوها</h3>
+          <div class="mt-count" id="mt-qa-count"></div>
+          <div class="mt-stud-list" id="mt-qa-list"></div>
+          <div class="mt-note">هر گفتگو بعد از ۷ روز خودکار پاک میشه.</div>
         </div>
       </div>
 
@@ -1098,6 +1138,43 @@ tr.incomplete-row { opacity:0.6; }
           <button class="mt-mini danger hidden" id="mt-ms-del">🗑 حذف دانشجو</button>
         </div>
         <pre class="mt-cred hidden" id="mt-ms-out"></pre>
+      </div>
+    </div>
+
+    <!-- سوالات (دانشجو) -->
+    <div id="mt-view-student-qa" class="mt-view hidden">
+      <div class="glass-card">
+        <h3 class="section-title">💬 سوالات من</h3>
+        <div class="mt-qa-box" id="mt-sqa-box"></div>
+        <div class="mt-note">پیام‌ها و عکس‌ها بعد از ۷ روز خودکار پاک میشن.</div>
+      </div>
+      <div class="glass-card mt-qa-form">
+        <div class="mt-error" id="mt-sqa-err" role="alert"></div>
+        <textarea id="mt-sqa-text" maxlength="1000" placeholder="سوالت رو بنویس..."></textarea>
+        <div class="mt-qa-prev" id="mt-sqa-prev"><img alt=""><button type="button" aria-label="حذف عکس">×</button></div>
+        <div class="mt-qa-tools">
+          <button type="button" class="mt-mini" id="mt-sqa-photo">📷 عکس</button>
+          <button type="button" class="btn-primary" id="mt-sqa-send">ارسال</button>
+        </div>
+        <input type="file" id="mt-sqa-file" accept="image/*" hidden>
+      </div>
+    </div>
+
+    <!-- سوالات (مدیر) -->
+    <div id="mt-view-mentor-qa" class="mt-view hidden">
+      <div class="glass-card">
+        <h3 class="section-title" id="mt-mqa-title">💬 گفتگو</h3>
+        <div class="mt-qa-box" id="mt-mqa-box"></div>
+      </div>
+      <div class="glass-card mt-qa-form">
+        <div class="mt-error" id="mt-mqa-err" role="alert"></div>
+        <textarea id="mt-mqa-text" maxlength="1000" placeholder="جواب رو بنویس..."></textarea>
+        <div class="mt-qa-prev" id="mt-mqa-prev"><img alt=""><button type="button" aria-label="حذف عکس">×</button></div>
+        <div class="mt-qa-tools">
+          <button type="button" class="mt-mini" id="mt-mqa-photo">📷 عکس</button>
+          <button type="button" class="btn-primary" id="mt-mqa-send">ارسال پاسخ</button>
+        </div>
+        <input type="file" id="mt-mqa-file" accept="image/*" hidden>
       </div>
     </div>
 
@@ -1841,7 +1918,16 @@ async function generatePDF(trades, rangeLabel) {
     adminCreate: function (o) { return http('/admin-create', o); },
     adminDelete: function (u) { return http('/admin-delete', { username: u }); },
     adminReset: function (u) { return http('/admin-reset', { username: u }); },
-    resetAll: function (scope, offset) { return http('/reset-all', { scope: scope, offset: offset }); }
+    resetAll: function (scope, offset) { return http('/reset-all', { scope: scope, offset: offset }); },
+    qa: function () { return http('/qa'); },
+    qaSend: function (text, photo) { return http('/qa-send', { text: text, photo: photo || undefined }); },
+    qaInbox: function () { return http('/qa-inbox'); },
+    qaThread: function (u) { return http('/qa-thread?u=' + encodeURIComponent(u)); },
+    qaReply: function (u, text, photo) { return http('/qa-reply', { username: u, text: text, photo: photo || undefined }); },
+    qaPhoto: function (id) { return http('/qa-photo?id=' + encodeURIComponent(id)); },
+    request: function (id) { return http('/request?id=' + encodeURIComponent(id)); },
+    requestApprove: function (id) { return http('/request-approve', { id: id }); },
+    requestReject: function (id) { return http('/request-reject', { id: id }); }
   };
 
   /* اجازه پیام دادن ربات به کاربر (برای ارسال نام کاربری و رمز) */
@@ -1925,7 +2011,9 @@ async function generatePDF(trades, rangeLabel) {
     'student-level': { title: '🎯 مسیر آموزشی',     back: true },
     'student-account': { title: '⚙️ تنظیمات حساب', back: true },
     'mentor-panel':  { title: '🧑‍🏫 پنل مدیریت',   back: false },
-    'mentor-student':{ title: '👤 پرونده دانشجو',   back: true }
+    'mentor-student':{ title: '👤 پرونده دانشجو',   back: true },
+    'student-qa':    { title: '💬 سوالات من',       back: true },
+    'mentor-qa':     { title: '💬 گفتگو',           back: true }
   };
   var BACK = { 'student-level': 'student-panel', 'student-account': 'student-panel', 'mentor-student': 'mentor-panel' };
   var pollTimer = null;
@@ -2319,7 +2407,8 @@ async function generatePDF(trades, rangeLabel) {
   function renderMentorList(studs, pends) {
     var list = $('mt-stud-list'); list.innerHTML = '';
     $('mt-stud-count').textContent = fa(studs.length) + ' دانشجوی فعال' + (pends.length ? ' + ' + fa(pends.length) + ' ثبت‌نام در انتظار' : '');
-    pends.forEach(function (p) { var st = p.status || 'pending'; list.appendChild(studRow(p.photo, p.name, p.telegram + ' · ' + p.phone, STATUS_TEXT[st], st, null)); });
+    var isSup = (Store.get('session') || {}).role === 'super';
+    pends.forEach(function (p) { list.appendChild(API_URL && p.id ? pendRow(p, isSup) : studRow(p.photo, p.name, p.telegram + ' · ' + p.phone, STATUS_TEXT[p.status || 'pending'], p.status || 'pending', null)); });
     studs.forEach(function (x) { list.appendChild(studRow(x.photo, x.name, x.username + ' · سطح ' + fa(x.level) + ' · ' + fa(x.pct || 0) + '٪', 'سطح ' + fa(x.level), 'approved', x.username)); });
     if (!studs.length && !pends.length) list.appendChild(el('div', 'empty-msg', 'هنوز دانشجویی ثبت‌نام نکرده 📭'));
     show('mentor-panel');
@@ -2412,11 +2501,152 @@ async function generatePDF(trades, rangeLabel) {
     }).catch(netErr('mt-un-msg'));
   });
 
+
+  /* ---------------- ثبت‌نام‌های در انتظار (تأیید/رد توسط مدیر ارشد) ---------------- */
+  function pendRow(p, isSup) {
+    var box = el('div', 'mt-pend'), top = el('div', 'mt-pend-id');
+    top.appendChild(el('div', 'mt-opt-icon', '🪪'));
+    var body = el('div', 'mt-stud-body');
+    body.appendChild(el('div', 'mt-stud-name', p.name));
+    body.appendChild(el('div', 'mt-stud-meta', p.telegram + ' · ' + p.phone));
+    top.appendChild(body); top.appendChild(el('span', 'mt-pill pending', 'در انتظار'));
+    box.appendChild(top);
+    var out = el('pre', 'mt-cred hidden'), photoBox = el('div'), acts = el('div', 'mt-pend-actions');
+    var bPhoto = el('button', 'mt-mini', '🪪 عکس'); bPhoto.type = 'button';
+    bPhoto.addEventListener('click', function () {
+      if (photoBox.firstChild) { photoBox.innerHTML = ''; return; }
+      bPhoto.disabled = true;
+      Api.request(p.id).then(function (r) {
+        bPhoto.disabled = false;
+        if (r.photo) { var im = el('img', 'mt-pend-photo'); im.alt = ''; im.src = r.photo; photoBox.appendChild(im); }
+        else photoBox.appendChild(el('div', 'mt-note', 'عکسی پیدا نشد.'));
+      }).catch(function (e) { bPhoto.disabled = false; if (e && e.status === 401) route(); });
+    });
+    acts.appendChild(bPhoto);
+    if (isSup) {
+      var bOk = el('button', 'mt-mini', '✅ تأیید'), bNo = el('button', 'mt-mini danger', '❌ رد');
+      bOk.type = bNo.type = 'button';
+      function lock() { bOk.disabled = bNo.disabled = true; }
+      bOk.addEventListener('click', function () {
+        ask('ثبت‌نام ' + p.name + ' تأیید بشه؟', function () {
+          lock();
+          Api.requestApprove(p.id).then(function (r) {
+            if (!r.ok) { bOk.disabled = bNo.disabled = false; return showCred2(out, r.error === 'done' ? 'قبلاً بررسی شده.' : 'انجام نشد.'); }
+            top.querySelector('.mt-pill').className = 'mt-pill approved'; top.querySelector('.mt-pill').textContent = 'تأیید شد';
+            acts.classList.add('hidden');
+            showCred2(out, '✅ تأیید شد\nنام کاربری: ' + r.username + (r.sent ? '\n(رمز برای دانشجو تو ربات فرستاده شد)' : '\nرمز: ' + r.password + '\n⚠️ پیام به دانشجو نرسید؛ خودت براش بفرست.'));
+          }).catch(function (e) { bOk.disabled = bNo.disabled = false; if (e && e.status === 401) route(); else showCred2(out, 'اتصال برقرار نشد. دوباره امتحان کن.'); });
+        });
+      });
+      bNo.addEventListener('click', function () {
+        ask('ثبت‌نام ' + p.name + ' رد بشه؟', function () {
+          lock();
+          Api.requestReject(p.id).then(function (r) {
+            top.querySelector('.mt-pill').className = 'mt-pill rejected'; top.querySelector('.mt-pill').textContent = 'رد شد';
+            acts.classList.add('hidden');
+          }).catch(function (e) { bOk.disabled = bNo.disabled = false; if (e && e.status === 401) route(); });
+        });
+      });
+      acts.appendChild(bOk); acts.appendChild(bNo);
+    }
+    box.appendChild(acts); box.appendChild(photoBox); box.appendChild(out);
+    return box;
+  }
+  function showCred2(pre, text) { pre.textContent = text; pre.classList.remove('hidden'); }
+
+  /* ---------------- پرسش و پاسخ ---------------- */
+  var qaPhotos = { s: '', m: '' }, curQaUser = '';
+  function fmtTime(ts) { var d = new Date(ts); return d.toLocaleDateString('fa-IR') + ' ' + d.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }); }
+  function bindPhoto(key, btnId, fileId, prevId) {
+    var prev = $(prevId), img = prev.querySelector('img');
+    $(btnId).addEventListener('click', function () { $(fileId).click(); });
+    $(fileId).addEventListener('change', function (e) {
+      var f = e.target.files[0]; e.target.value = '';
+      if (!f) return;
+      compressImage(f).then(function (d) { qaPhotos[key] = d; img.src = d; prev.classList.add('show'); });
+    });
+    prev.querySelector('button').addEventListener('click', function () { qaPhotos[key] = ''; prev.classList.remove('show'); });
+  }
+  function clearQaForm(key, textId, prevId) { qaPhotos[key] = ''; $(textId).value = ''; $(prevId).classList.remove('show'); }
+  function renderMsgs(boxId, msgs, mineFrom) {
+    var box = $(boxId); box.innerHTML = '';
+    if (!msgs.length) box.appendChild(el('div', 'empty-msg', 'هنوز پیامی نیست 💬'));
+    msgs.forEach(function (m) {
+      var b = el('div', 'mt-msg ' + (m.from === mineFrom ? 'me' : 'other'));
+      if (m.from !== mineFrom || mineFrom === 'staff') b.appendChild(el('div', 'mt-by', m.from === 'staff' ? '🧑‍🏫 ' + m.by : '🎓 ' + m.by));
+      if (m.text) b.appendChild(el('div', '', m.text));
+      if (m.ph) {
+        var im = el('img'); im.alt = ''; b.appendChild(im);
+        Api.qaPhoto(m.ph).then(function (r) { if (r.photo) im.src = r.photo; else im.remove(); }).catch(function () { im.remove(); });
+        im.addEventListener('click', function () { if (im.src) window.open(im.src, '_blank'); });
+      }
+      b.appendChild(el('div', 'mt-time', fmtTime(m.ts)));
+      box.appendChild(b);
+    });
+    box.scrollTop = box.scrollHeight;
+  }
+  var qaErr = { rate: 'پیام‌های زیادی فرستادی. کمی صبر کن.', invalid: 'پیام یا عکس معتبر نیست.' };
+  function qaFail(id) { return function (e) { if (e && e.status === 401) return route(); showError(id, e && e.status === 429 ? qaErr.rate : e && e.status === 400 ? qaErr.invalid : 'اتصال برقرار نشد.'); }; }
+
+  /* دانشجو */
+  function loadStudentQa() {
+    Api.qa().then(function (r) { renderMsgs('mt-sqa-box', r.messages || [], 'student'); }).catch(function (e) { if (e && e.status === 401) route(); });
+  }
+  $('mt-open-qa').addEventListener('click', function () {
+    if (!API_URL) return;
+    showError('mt-sqa-err', ''); show('student-qa'); loadStudentQa();
+    pollTimer = setInterval(loadStudentQa, POLL_MS);
+  });
+  bindPhoto('s', 'mt-sqa-photo', 'mt-sqa-file', 'mt-sqa-prev');
+  $('mt-sqa-send').addEventListener('click', function () {
+    var t = $('mt-sqa-text').value.trim(); showError('mt-sqa-err', '');
+    if (!t && !qaPhotos.s) return showError('mt-sqa-err', 'متن یا عکس بفرست.');
+    var btn = $('mt-sqa-send'); btn.disabled = true;
+    Api.qaSend(t, qaPhotos.s).then(function () { btn.disabled = false; clearQaForm('s', 'mt-sqa-text', 'mt-sqa-prev'); loadStudentQa(); }).catch(function (e) { btn.disabled = false; qaFail('mt-sqa-err')(e); });
+  });
+
+  /* مدیر: صندوق سوالات (تفکیک‌شده برای هر دانشجو) */
+  function renderQaInbox() {
+    var list = $('mt-qa-list'); list.innerHTML = ''; $('mt-qa-count').textContent = 'در حال دریافت...';
+    Api.qaInbox().then(function (r) {
+      var th = r.threads || [], waiting = th.filter(function (x) { return x.from === 'student'; }).length;
+      $('mt-qa-count').textContent = fa(th.length) + ' گفتگو' + (waiting ? ' · ' + fa(waiting) + ' منتظر پاسخ' : '');
+      list.innerHTML = '';
+      if (!th.length) list.appendChild(el('div', 'empty-msg', 'سوالی نیست 📭'));
+      th.forEach(function (x) {
+        var row = el('div', 'mt-stud click'), body = el('div', 'mt-stud-body');
+        row.appendChild(el('div', 'mt-opt-icon', '🎓'));
+        body.appendChild(el('div', 'mt-stud-name', x.name));
+        var meta = el('div', 'mt-stud-meta', x.last); meta.style.direction = 'rtl'; body.appendChild(meta);
+        row.appendChild(body);
+        row.appendChild(el('span', 'mt-pill ' + (x.from === 'student' ? 'pending' : 'approved'), x.from === 'student' ? 'منتظر پاسخ' : 'پاسخ داده شد'));
+        row.addEventListener('click', function () { openMentorQa(x.username, x.name); });
+        list.appendChild(row);
+      });
+    }).catch(function (e) { if (e && e.status === 401) return route(); $('mt-qa-count').textContent = 'اتصال برقرار نشد.'; });
+  }
+  function loadMentorQa() {
+    Api.qaThread(curQaUser).then(function (r) { renderMsgs('mt-mqa-box', r.messages || [], 'staff'); }).catch(function (e) { if (e && e.status === 401) route(); });
+  }
+  function openMentorQa(u, name) {
+    curQaUser = u; $('mt-mqa-title').textContent = '💬 ' + name; showError('mt-mqa-err', '');
+    show('mentor-qa'); loadMentorQa();
+    pollTimer = setInterval(loadMentorQa, POLL_MS);
+  }
+  bindPhoto('m', 'mt-mqa-photo', 'mt-mqa-file', 'mt-mqa-prev');
+  $('mt-mqa-send').addEventListener('click', function () {
+    var t = $('mt-mqa-text').value.trim(); showError('mt-mqa-err', '');
+    if (!t && !qaPhotos.m) return showError('mt-mqa-err', 'متن یا عکس بفرست.');
+    var btn = $('mt-mqa-send'); btn.disabled = true;
+    Api.qaReply(curQaUser, t, qaPhotos.m).then(function () { btn.disabled = false; clearQaForm('m', 'mt-mqa-text', 'mt-mqa-prev'); loadMentorQa(); }).catch(function (e) { btn.disabled = false; qaFail('mt-mqa-err')(e); });
+  });
+
   /* ---------------- پنل مدیریت: تب‌ها ---------------- */
   function setTab(t) {
-    ['students', 'admins', 'security', 'me'].forEach(function (k) { $('mt-tab-' + k).classList.toggle('hidden', k !== t); });
+    ['students', 'qa', 'admins', 'security', 'me'].forEach(function (k) { $('mt-tab-' + k).classList.toggle('hidden', k !== t); });
     Array.prototype.forEach.call(section.querySelectorAll('.mt-tab'), function (b) { b.classList.toggle('active', b.getAttribute('data-tab') === t); });
     if (t === 'admins') renderAdmins();
+    if (t === 'qa') renderQaInbox();
   }
   Array.prototype.forEach.call(section.querySelectorAll('.mt-tab'), function (b) {
     b.addEventListener('click', function () { setTab(b.getAttribute('data-tab')); });
@@ -2524,6 +2754,8 @@ async function generatePDF(trades, rangeLabel) {
     var cur = ''; Object.keys(VIEWS).forEach(function (k) { if (!$('mt-view-' + k).classList.contains('hidden')) cur = k; });
     if (cur === 'student-level' || cur === 'student-account') return renderStudentPanel();
     if (cur === 'mentor-student') return renderMentorPanel();
+    if (cur === 'student-qa') return renderStudentPanel();
+    if (cur === 'mentor-qa') { renderMentorPanel(); return setTab('qa'); }
     show('home');
   });
 
